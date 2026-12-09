@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>6</LangVersion>
+    <PlatformTarget>x64</PlatformTarget>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <SpaceEngineersBin Condition="'$(SpaceEngineersBin)' == ''">$(MSBuildProgramFiles32)\Steam\steamapps\common\SpaceEngineers\Bin64</SpaceEngineersBin>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="Mod/Data/Scripts/DonJThermal/**/*.cs" />
+    <PackageReference Include="Mal.Mdk2.ModAnalyzers" Version="[2.2.0]" PrivateAssets="all" />
+    <GameAssembly Include="Sandbox.Common;Sandbox.Game;Sandbox.Graphics;SpaceEngineers.Game;SpaceEngineers.ObjectBuilders;VRage;VRage.Game;VRage.Input;VRage.Library;VRage.Math;VRage.Render;VRage.Scripting;VRage.UserInterface;ProtoBuf.Net;ProtoBuf.Net.Core" />
+    <Reference Include="@(GameAssembly->'$(SpaceEngineersBin)\%(Identity).dll')">
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <Target Name="VerifySpaceEngineersReferences" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(SpaceEngineersBin)\Sandbox.Game.dll') or !Exists('$(SpaceEngineersBin)\VRage.Game.dll')"
+           Text="DLL Space Engineers introuvables dans $(SpaceEngineersBin). Renseigner -p:SpaceEngineersBin avec le dossier Bin64 de Steam." />
+  </Target>
+</Project>

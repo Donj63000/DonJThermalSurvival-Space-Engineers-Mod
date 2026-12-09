@@ -1,0 +1,152 @@
+{
+  "VersionJeu": "1.211.019",
+  "BuildSteam": "26815036",
+  "Source": "Content/Data/Hud/Default.sbc",
+  "SourceSHA256": "2E21EBA8AB473F5E0B0367D9B06AFD123223930E275DDBEB83438BA77308695D",
+  "Definition": "HudDefinition/Default",
+  "Sortie": "Mod/Data/Hud/Default.sbc",
+  "SortieSHA256": "9E506430F94FF385400041F5C74EC961979DCD5AB5CF7971A3E1E949AC16A61D",
+  "StylesOxygeneConserves": 12,
+  "Diff": [
+    {
+      "Operation": "Suppression",
+      "XPath": "/Definitions/Definition/StatControls/StatControl[4]/StatStyles/StatStyle[8]",
+      "StatId": "environment_temperature_level",
+      "Visual": "TemperatureIcon",
+      "ConditionsThermiques": 2
+    },
+    {
+      "Operation": "Suppression",
+      "XPath": "/Definitions/Definition/StatControls/StatControl[4]/StatStyles/StatStyle[9]",
+      "StatId": "environment_temperature_level",
+      "Visual": "{LOC:TemperatureFreeze}",
+      "ConditionsThermiques": 2
+    },
+    {
+      "Operation": "Suppression",
+      "XPath": "/Definitions/Definition/StatControls/StatControl[4]/StatStyles/StatStyle[10]",
+      "StatId": "environment_temperature_level",
+      "Visual": "TemperatureIcon",
+      "ConditionsThermiques": 3
+    },
+    {
+      "Operation": "Suppression",
+      "XPath": "/Definitions/Definition/StatControls/StatControl[4]/StatStyles/StatStyle[11]",
+      "StatId": "environment_temperature_level",
+      "Visual": "{LOC:TemperatureCold}",
+      "ConditionsThermiques": 3
+    },
+    {
+      "Operation": "Suppression",
+      "XPath": "/Definitions/Definition/StatControls/StatControl[4]/StatStyles/StatStyle[12]",
+      "StatId": "environment_temperature_level",
+      "Visual": "TemperatureIcon",
+      "ConditionsThermiques": 3
+    },
+    {
+      "Operation": "Suppression",
+      "XPath": "/Definitions/Definition/StatControls/StatControl[4]/StatStyles/StatStyle[13]",
+      "StatId": "environment_temperature_level",
+      "Visual": "{LOC:TemperatureWarm}",
+      "ConditionsThermiques": 3
+    },
+    {
+      "Operation": "Suppression",
+      "XPath": "/Definitions/Definition/StatControls/StatControl[4]/StatStyles/StatStyle[14]",
+      "StatId": "environment_temperature_level",
+      "Visual": "TemperatureIcon",
+      "ConditionsThermiques": 3
+    },
+    {
+      "Operation": "Suppression",
+      "XPath": "/Definitions/Definition/StatControls/StatControl[4]/StatStyles/StatStyle[15]",
+      "StatId": "environment_temperature_level",
+      "Visual": "{LOC:TemperatureHot}",
+      "ConditionsThermiques": 3
+    },
+    {
+      "Operation": "Suppression",
+      "XPath": "/Definitions/Definition/StatControls/StatControl[4]/StatStyles/StatStyle[16]",
+      "StatId": "environment_temperature_level",
+      "Visual": "TemperatureIcon",
+      "ConditionsThermiques": 1
+    },
+    {
+      "Operation": "Suppression",
+      "XPath": "/Definitions/Definition/StatControls/StatControl[4]/StatStyles/StatStyle[17]",
+      "StatId": "environment_temperature_level",
+      "Visual": "{LOC:TemperatureInferno}",
+      "ConditionsThermiques": 1
+    },
+    {
+      "Operation": "Suppression",
+      "XPath": "/Definitions/Definition/StatControls/StatControl[5]/StatStyles/StatStyle[8]",
+      "StatId": "environment_temperature_level",
+      "Visual": "TemperatureIcon",
+      "ConditionsThermiques": 1
+    },
+    {
+      "Operation": "Suppression",
+      "XPath": "/Definitions/Definition/StatControls/StatControl[5]/StatStyles/StatStyle[9]",
+      "StatId": "environment_temperature_level",
+      "Visual": "{LOC:TemperatureFreeze}",
+      "ConditionsThermiques": 1
+    },
+    {
+      "Operation": "Suppression",
+      "XPath": "/Definitions/Definition/StatControls/StatControl[5]/StatStyles/StatStyle[10]",
+      "StatId": "environment_temperature_level",
+      "Visual": "TemperatureIcon",
+      "ConditionsThermiques": 2
+    },
+    {
+      "Operation": "Suppression",
+      "XPath": "/Definitions/Definition/StatControls/StatControl[5]/StatStyles/StatStyle[11]",
+      "StatId": "environment_temperature_level",
+      "Visual": "{LOC:TemperatureCold}",
+      "ConditionsThermiques": 2
+    },
+    {
+      "Operation": "Suppression",
+      "XPath": "/Definitions/Definition/StatControls/StatControl[5]/StatStyles/StatStyle[12]",
+      "StatId": "environment_temperature_level",
+      "Visual": "TemperatureIcon",
+      "ConditionsThermiques": 2
+    },
+    {
+      "Operation": "Suppression",
+      "XPath": "/Definitions/Definition/StatControls/StatControl[5]/StatStyles/StatStyle[13]",
+      "StatId": "environment_temperature_level",
+      "Visual": "{LOC:TemperatureWarm}",
+      "ConditionsThermiques": 2
+    },
+    {
+      "Operation": "Suppression",
+      "XPath": "/Definitions/Definition/StatControls/StatControl[5]/StatStyles/StatStyle[14]",
+      "StatId": "environment_temperature_level",
+      "Visual": "TemperatureIcon",
+      "ConditionsThermiques": 2
+    },
+    {
+      "Operation": "Suppression",
+      "XPath": "/Definitions/Definition/StatControls/StatControl[5]/StatStyles/StatStyle[15]",
+      "StatId": "environment_temperature_level",
+      "Visual": "{LOC:TemperatureHot}",
+      "ConditionsThermiques": 2
+    },
+    {
+      "Operation": "Suppression",
+      "XPath": "/Definitions/Definition/StatControls/StatControl[5]/StatStyles/StatStyle[16]",
+      "StatId": "environment_temperature_level",
+      "Visual": "TemperatureIcon",
+      "ConditionsThermiques": 1
+    },
+    {
+      "Operation": "Suppression",
+      "XPath": "/Definitions/Definition/StatControls/StatControl[5]/StatStyles/StatStyle[17]",
+      "StatId": "environment_temperature_level",
+      "Visual": "{LOC:TemperatureInferno}",
+      "ConditionsThermiques": 1
+    }
+  ]
+}

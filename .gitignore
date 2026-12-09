@@ -1,0 +1,6 @@
+bin/
+obj/
+TestResults/
+/artifacts/
+/Mod/Data/Hud/Default.sbc
+*.user

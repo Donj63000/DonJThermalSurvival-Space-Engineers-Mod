@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "dependencies": {
+    ".NETFramework,Version=v4.8": {
+      "Mal.Mdk2.ModAnalyzers": {
+        "type": "Direct",
+        "requested": "[2.2.0, 2.2.0]",
+        "resolved": "2.2.0",
+        "contentHash": "wwM9GBY5wxsYZWRKQv/R7V70KJHuB5QNQqEMTlXbcTh2yAijYCjeZRBqX0gxz5vAAd00SxSfV4v54JbeGa9YVw=="
+      }
+    }
+  }
+}

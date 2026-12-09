@@ -1,0 +1,115 @@
+# DonJ Thermal Survival
+
+DonJ Thermal Survival simule l’évolution thermique du personnage dans **Space Engineers 1**. Le HUD indique la température de l’air, une estimation de la surface locale, l’équilibre passif estimé ainsi que les températures de la combinaison et du corps. Le chauffage et le refroidissement puisent dans la batterie de la combinaison. Quand la charge s’épuise, les échanges passifs continuent et la température corporelle évolue progressivement.
+
+La version de référence est **Space Engineers 1.211.019 sur Steam, build 26815036**. Le paquet cible une partie locale en **Survie** avec le HUD standard. Les essais effectivement réalisés et leurs limites figurent dans [le relevé de validation](docs/Validation.md). Le multijoueur et le serveur dédié sont **NON VALIDÉS**.
+
+## Installer sur une copie de monde
+
+1. Téléchargez **Source code (zip)** dans la [dernière version GitHub](https://github.com/Donj63000/DonJThermalSurvival/releases/latest) et extrayez l’archive.
+2. Ouvrez PowerShell 7 à la racine du dossier extrait. Générez le HUD adapté au mod depuis votre installation Steam. Ajustez `$jeu` si votre bibliothèque Steam se trouve ailleurs.
+
+   ```powershell
+   $jeu = 'C:\Program Files (x86)\Steam\steamapps\common\SpaceEngineers'
+   pwsh -NoProfile -File .\tools\Build-HudOverride.ps1 -GameRoot $jeu -GameVersion '1.211.019'
+   ```
+
+3. Copiez le contenu du dossier `Mod` dans `%APPDATA%\SpaceEngineers\Mods\DonJThermalSurvival`. Vérifiez que `Data\Hud\Default.sbc` et `Data\Scripts` se trouvent sous `DonJThermalSurvival`. Le jeu compile les scripts C# au chargement. [Guide des mods locaux de Keen](https://www.spaceengineersgame.com/modding-guides/modding/)
+4. Dans Space Engineers, créez un monde de test ou utilisez **Enregistrer sous** pour créer une copie d’une sauvegarde. Sélectionnez **Survie**, puis ajoutez `DonJThermalSurvival` dans la liste des **Mods** actifs et chargez le monde. [Écran de chargement dans le wiki officiel](https://spaceengineers.wiki.gg/wiki/Load_screen)
+5. Vérifiez que le panneau thermique et l’indicateur d’oxygène apparaissent sur le HUD. Passez du Soleil à l’ombre pour observer la variation du rayonnement direct et la réaction progressive de la combinaison et du corps.
+
+DonJ Thermal Survival est un mod indépendant pour *Space Engineers*, jeu de Keen Software House. Le générateur adapte localement la définition du HUD standard de Keen. [Conditions de Keen](https://www.spaceengineersgame.com/eula/)
+
+### Lire le HUD
+
+Dans la position par défaut, le panneau est ancré près du bord gauche avec les mesures sur une seule colonne. La température corporelle et sa tendance sont en tête. La jauge couvre **34 à 40 °C**, avec une zone normale de **36 à 38 °C**. Son curseur s’arrête aux extrémités, tandis que le chiffre continue à afficher la température mesurée. Le fond est plus marqué lors d’une alerte. L’accent est cyan en situation normale, ambre pour une alerte ou une batterie vide et rouge en cas de danger. Le texte en bas précise l’état de régulation et l’alerte éventuelle.
+
+| Indication | Signification |
+| --- | --- |
+| Air | Température du gaz présent, qu’il soit respirable ou non. Dans le vide, le panneau indique `Air : absent · Vide`. |
+| Surface | Température estimée de la surface touchée en priorité, sinon du terrain planétaire proche. |
+| Équilibre passif | Température estimée à laquelle une enveloppe ayant les propriétés extérieures de la combinaison équilibrerait les échanges avec l’environnement. |
+| Combinaison | Température moyenne de l’enveloppe extérieure. |
+| Corps | Température interne simulée, affichée au dixième de degré. |
+| Intérieur | Température de la pièce ou de la cabine reconnue comme entretenue. |
+
+La combinaison réelle peut rester éloignée de cet équilibre théorique grâce à son inertie, à ses échanges avec le corps et à la régulation électrique. Le panneau indique aussi l’exposition au Soleil, la tendance du corps et l’état de régulation. Une alerte signale un refroidissement sous 36 °C ou une surchauffe au-dessus de 38 °C. Les dégâts augmentent progressivement sous 35 °C ou au-dessus de 39 °C, avec un plafond de 2 points par seconde de simulation. Ces seuils sont des règles de jeu.
+
+## Profils climatiques
+
+Les valeurs du tableau sont des références de jeu à l’équateur, au niveau du rayon moyen et sans correction météorologique. La température du terrain suit l’éclairement en quatrième puissance des kelvins. Celle de l’air suit une interpolation plus douce. Le gradient du sol dépend de l’élévation du terrain et celui de l’air de l’altitude du personnage. Une ombre locale coupe aussitôt le flux direct sur la combinaison. La température de la surface suit le cycle planétaire à l’échelle du terrain.
+
+| `SubtypeId` | Air nuit / jour (°C) | Surface nuit / jour (°C) | Flux local (W/m²) |
+| --- | ---: | ---: | --- |
+| `EarthLike` | +5 / +25 | 0 / +45 | 1 361 |
+| `Mars` | −83 / −13 | −93 / +17 | 586 |
+| `Moon` | Calibration gazeuse générique si localement présent | −173 / +127 | 1 361 |
+| `Europa` | −200 / −160 | −220 / −140 | 50 |
+| `Titan` | −183 / −177 | −185 / −175 | 15 |
+| `Triton` | −238 / −233 | −240 / −230 | 1,5 |
+| `Pertam` | +15 / +50 | +5 / +80 | 1 361 |
+| `Alien` | +5 / +40 | −5 / +65 | 1 361 |
+| Profil générique | −30 / +25 | −50 / +50 | 1 361 |
+
+Une densité positive renvoyée par le jeu suffit à indiquer le gaz. Un identifiant de générateur inconnu utilise `GenericProfile` et affiche « Profil générique ». Le générateur Workshop observé `RSS_Europa` utilise le profil `Europa` en l’absence d’un profil défini sous son propre identifiant. Les références physiques inspirent la calibration de jeu, avec des observations de surface pour Mars, la Lune et Europa. [Mars, relevés autour de Perseverance](https://science.nasa.gov/solar-system/temperatures-across-our-solar-system/) · [Lune, températures de surface](https://science.nasa.gov/moon/facts/) · [Europa, fiche du JPL](https://www.jpl.nasa.gov/press-kits/europa-clipper/quick-facts/)
+
+## Régler un monde
+
+Le mod crée `Storage\DonJThermalSurvival_DonJThermal\ThermalConfiguration.xml` dans le dossier du monde au premier démarrage en Survie. Quittez la partie avant de modifier ce fichier, puis rechargez le monde. Utilisez le point dans les valeurs décimales du XML. Les températures de référence des profils sont en degrés Celsius. Les écarts, les températures suffixées `K` et les coefficients de transfert utilisent les unités indiquées par les noms des champs.
+
+Le paquet contient un [exemple des valeurs initiales](Mod/ThermalConfiguration.example.xml). Pour repartir de ces valeurs, conservez une copie de votre fichier actuel et copiez l’exemple sous le nom `ThermalConfiguration.xml` dans le stockage du monde.
+
+Au premier chargement avec la version 2, le mod vérifie la configuration migrée puis conserve une copie du XML original. Il met à jour les groupes de réglages encore conformes aux paramètres historiques et conserve chaque groupe personnalisé dans son ensemble. Les profils standard manquants sont ajoutés. Le journal indique l’origine de la configuration, les identifiants de générateur rencontrés et les réglages réellement utilisés. `DisableAtmosphericExchange` permet de désactiver les échanges atmosphériques tout en conservant l’indication d’un gaz présent. Ce réglage reprend l’intention des anciens profils personnalisés à `HasAir=false`.
+
+| Paramètres | Valeurs initiales | Effet |
+| --- | --- | --- |
+| `SuitEnergyEquivalentWh` | 100 Wh | Équivalent choisi pour une barre pleine. Les dépenses réelles du modèle sont converties en fraction de charge. |
+| `ShelterTemperatureC`, `ShelterConvectionWm2K` | 20 °C, 5 W/m²/K | Température et coefficient de convection d’un abri entretenu. |
+| `MinimumShelterPressure`, `ShelterMemorySeconds` | 0,7, 3 s | Seuil de pression normalisée et durée de conservation du dernier état fiable pendant un recalcul. |
+| `MaximumWeatherCorrectionK`, `WeatherAdjustmentScaleK` | 30 K, 25 K par profil | Borne de correction et conversion de l’indice météorologique en écart de température. |
+| `ClimateAxisX`, `ClimateAxisY`, `ClimateAxisZ` | `(0, 1, 0)` | Axe climatique utilisé pour calculer la latitude. |
+| `UseProfileSolarFlux`, `SolarFluxWm2` | `true`, valeurs locales indiquées pour chaque profil | Les régions d’influence se mélangent continûment. Hors de ces régions, le flux de référence vaut 1 361 W/m². |
+| `ConvectionReferenceWm2K`, `DensityReference` | EarthLike 5 W/m²/K, Mars 0,5 W/m²/K. Densité de référence 1 par défaut, 1,2 pour Alien. | La convection naturelle dépend de la racine de la densité relative. Le vent peut renforcer cet échange. |
+| `RaycastDistanceMeters`, `PlanetInfluenceFalloffMeters` | 2 000 m, 15 000 m | Portée de référence du terrain affiché et transition du flux solaire local. Le rayonnement d’un corps géométriquement visible reste pris en compte au-delà. |
+| `UnconditionedSpaceWallK` | 230 K | Température radiative estimée des parois exposées au vide profond. |
+| `HudX`, `HudY`, `HudScale` | 0,02, 0,72, 0,8 | Position et taille. La position par défaut ancre le panneau au bord gauche de la fenêtre, au-dessus des commandes de combinaison. Une position personnalisée indique le coin supérieur gauche souhaité dans la zone sûre du jeu. X et Y sont compris entre 0 et 0,95. La taille est comprise entre 0,35 et 1,5. |
+
+Les profils sont modifiables dans `Profiles` et `GenericProfile`. `AirNightC`, `AirDayC`, `SurfaceNightC` et `SurfaceDayC` fixent les références. Les champs `LatitudeCoolingK`, `LapseKPerKm`, `Max…AltitudeCoolingK` et `WeatherWeight`, déclinés pour l’air et le sol, modulent la réponse locale. `AtmosphericSolarTransmission` et `SkyCoolingK` règlent la transmission solaire et la température radiative du ciel. Gardez les `SubtypeId` uniques et les températures calculées dans les limites du modèle. La [validation de la configuration](Mod/Data/Scripts/DonJThermal/Configuration/ThermalConfiguration.cs) précise les plages autorisées.
+
+`ThermalState0.xml` et `ThermalState1.xml` conservent deux générations de l’état du monde. Chaque entrée associe l’identité du joueur, l’identifiant du personnage et ses deux températures. Quand le corps correspond encore, le mod reprend ses températures enregistrées. Un nouveau corps commence à 37 °C avec une combinaison à 20 °C. Le temps passé hors simulation est ignoré. Si la dernière génération est illisible, le mod peut reprendre la précédente. Si aucune génération n’est exploitable ou si la configuration est invalide, il suspend le suivi et journalise la cause afin de conserver les fichiers disponibles pour récupération.
+
+## Approximations du modèle
+
+- Le terrain suit une estimation macroscopique de l’éclairement. Le calcul actuel omet le retard thermique après le coucher du Soleil. Les températures des grilles et des parois proviennent d’une approximation par le climat local ou par une référence pour les structures dans le vide. Le contact utilise une conductance de 3 W/K.
+- En orbite, les planètes contribuent au rayonnement selon leur taille apparente. Une planète entièrement masquée par un corps plus proche est retirée du calcul. Chaque disque visible reçoit une température représentative uniforme et le modèle omet l’occultation partielle entre disques.
+- Le flux solaire combine les profils d’influence et la référence spatiale par une convention adaptée à l’échelle de la carte. La transmission du gaz, la météo et l’ombre modulent ensuite le flux reçu.
+- Une pièce étanche et suffisamment pressurisée est entretenue si une ventilation en fonctionnement alimente cette même pièce. Une cabine fermée doit être fonctionnelle et suffisamment pressurisée. Une grotte ou une construction ouverte peut faire de l’ombre. Le modèle n’attribue la température intérieure qu’après vérification des conditions d’abri.
+- Le corps et l’enveloppe ont des capacités thermiques de 245 000 et 12 000 J/K. Le modèle prélève jusqu’à 200 W électriques et rejette vers l’enveloppe la chaleur extraite du corps par le refroidissement. À titre d’échelle, une perte corporelle nette et constante de 300 W demande environ 27 minutes pour abaisser le corps de 2 K.
+- Le calcul fonctionne côté autoritaire à 2 Hz, avec des sous-pas d’au plus 0,25 seconde. Ce lot couvre le personnage et son environnement immédiat. La thermique détaillée des blocs et bâtiments, les incendies et les saisons orbitales restent hors périmètre.
+- Le HUD reçoit ses températures et son flux solaire du serveur. Le protocole v2 exige la même révision des deux côtés.
+
+## Compatibilité et désinstallation
+
+- Le paquet remplace les contrôles thermiques de la définition `HudDefinition/Default`. Un autre mod qui remplace cette même définition peut entrer en conflit. Après une mise à jour du jeu, contrôlez la définition source et régénérez le remplacement avant de réutiliser le paquet. [Diff sémantique du HUD](docs/HudOverride.diff.json)
+- Le suivi concerne les personnages compatibles avec le remplacement thermique. Le mod filtre les dégâts natifs de type `Temperature` pour les corps suivis et remplace le facteur de consommation thermique de leur définition. Les dégâts liés à l’oxygène, à la chute ou au combat continuent d’être gérés par le jeu. Une définition partagée peut concerner plusieurs personnages. En cas de facteur inattendu, le mod journalise un conflit et suspend le suivi concerné.
+- Pour désinstaller, quittez le monde, retirez `DonJThermalSurvival` de ses mods actifs puis rechargez. Vérifiez le retour de l’indicateur et des mécanismes thermiques natifs. Au déchargement, le mod désactive son filtre et restaure le facteur de consommation si la valeur est encore celle qu’il avait installée. Les fichiers XML du monde peuvent être conservés pour une réinstallation.
+
+## Compiler et vérifier
+
+Le projet de développement utilise **C# 6**, **.NET Framework 4.8** et les analyseurs de mod MDK². Les DLL de référence proviennent du dossier `Bin64` de l’installation Steam. Le projet de tests indépendant du moteur s’exécute sous .NET 8. Depuis la racine du dépôt, avec l’installation Steam par défaut, lancez les commandes suivantes.
+
+```powershell
+dotnet build .\DonJThermalSurvival.sln -c Release
+dotnet test .\tests\DonJThermal.CoreTests\DonJThermal.CoreTests.csproj -c Release
+```
+
+Pour une bibliothèque Steam située ailleurs, transmettez `-p:SpaceEngineersBin='D:\SteamLibrary\steamapps\common\SpaceEngineers\Bin64'` à `dotnet build`. Pour vérifier ou régénérer le HUD, utilisez le chemin réel et la version relevée dans le jeu.
+
+```powershell
+$jeu = 'C:\Program Files (x86)\Steam\steamapps\common\SpaceEngineers'
+pwsh -NoProfile -File .\tests\Test-NativeThermalBridge.ps1 -GameRoot $jeu
+powershell -NoProfile -File .\tests\Test-HudOverride.ps1 -GameRoot $jeu
+powershell -NoProfile -File .\tools\Build-HudOverride.ps1 -GameRoot $jeu -GameVersion '1.211.019'
+```
+
+Le générateur lit les données d’origine et écrit le résultat dans le projet. Le contrôle final des scripts se fait dans Space Engineers, en chargeant la copie de monde avec les scripts du paquet. [Relevé de validation](docs/Validation.md)
