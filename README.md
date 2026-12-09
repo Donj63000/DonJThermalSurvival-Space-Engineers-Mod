@@ -1,4 +1,4 @@
-# DonJ Thermal Survival
+# DonJ Thermal Survival (Space Engineers mod)
 
 DonJ Thermal Survival simule l’évolution thermique du personnage dans **Space Engineers 1**. Le HUD indique la température de l’air, une estimation de la surface locale, l’équilibre passif estimé ainsi que les températures de la combinaison et du corps. Le chauffage et le refroidissement puisent dans la batterie de la combinaison. Quand la charge s’épuise, les échanges passifs continuent et la température corporelle évolue progressivement.
 
@@ -6,7 +6,7 @@ La version de référence est **Space Engineers 1.211.019 sur Steam, build 26815
 
 ## Installer sur une copie de monde
 
-1. Téléchargez **Source code (zip)** dans la [dernière version GitHub](https://github.com/Donj63000/DonJThermalSurvival/releases/latest) et extrayez l’archive.
+1. Téléchargez **Source code (zip)** dans la [dernière version GitHub](https://github.com/Donj63000/DonJThermalSurvival-Space-Engineers-Mod/releases/latest) et extrayez l’archive.
 2. Ouvrez PowerShell 7 à la racine du dossier extrait. Générez le HUD adapté au mod depuis votre installation Steam. Ajustez `$jeu` si votre bibliothèque Steam se trouve ailleurs.
 
    ```powershell
