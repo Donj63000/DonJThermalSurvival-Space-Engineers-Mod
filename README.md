@@ -44,6 +44,14 @@ Le générateur `DonJVenus` ajoute les reliefs Magellan, trois matériaux basalt
 
 [Guide de Vénus, sources et limites du rendu](docs/Venus.md)
 
+### Captures en jeu
+
+| À pied et en vue subjective | À pied et en vue extérieure |
+| :---: | :---: |
+| ![Le HUD affiche 39,5 °C pour le corps et une alerte de surchauffe sur Vénus.](docs/images/venus-hud.webp) | ![Un astronaute en combinaison se tient sur le terrain rocheux de Vénus.](docs/images/venus-surface.webp) |
+| **Vénus depuis l’espace** | **Croissant de Vénus face au Soleil** |
+| ![Le disque de Vénus, éclairé à gauche, se détache sur le ciel étoilé.](docs/images/venus-espace.webp) | ![Vénus en croissant à droite et le Soleil à gauche.](docs/images/venus-croissant.webp) |
+
 ## HUD et combinaison
 
 ### Lire le HUD
