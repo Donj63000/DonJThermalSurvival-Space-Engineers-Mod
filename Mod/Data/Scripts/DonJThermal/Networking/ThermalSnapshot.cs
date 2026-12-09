@@ -15,9 +15,9 @@ namespace DonJThermal.Networking
 
     internal struct ThermalSnapshot
     {
-        public const int PacketSize = 100;
-        private const byte Version = 2;
-        private const int KnownFlags = 15;
+        public const int PacketSize = 108;
+        private const byte Version = 3;
+        private const int KnownFlags = 31;
 
         public long Sequence;
         public long CharacterId;
@@ -31,10 +31,12 @@ namespace DonJThermal.Networking
         public double HudScale;
         public double ExposureK;
         public double SolarWm2;
+        public double PressurePa;
         public bool HasAir;
         public bool HasSurface;
         public bool InSun;
         public bool GenericProfile;
+        public bool IsVenusAtmosphere;
         public ShelterStatus Shelter;
         public ThermalRegulation Regulation;
 
@@ -43,7 +45,7 @@ namespace DonJThermal.Networking
             var data = new byte[PacketSize];
             data[0] = Version;
             data[1] = (byte)((HasAir ? 1 : 0) | (HasSurface ? 2 : 0)
-                | (InSun ? 4 : 0) | (GenericProfile ? 8 : 0));
+                | (InSun ? 4 : 0) | (GenericProfile ? 8 : 0) | (IsVenusAtmosphere ? 16 : 0));
             data[2] = (byte)Shelter;
             data[3] = (byte)Regulation;
             WriteLong(data, 4, Sequence);
@@ -58,6 +60,7 @@ namespace DonJThermal.Networking
             WriteDouble(data, 76, HudScale);
             WriteDouble(data, 84, ExposureK);
             WriteDouble(data, 92, SolarWm2);
+            WriteDouble(data, 100, PressurePa);
             return data;
         }
 
@@ -86,10 +89,12 @@ namespace DonJThermal.Networking
                 HudScale = ReadDouble(data, 76),
                 ExposureK = ReadDouble(data, 84),
                 SolarWm2 = ReadDouble(data, 92),
+                PressurePa = ReadDouble(data, 100),
                 HasAir = (data[1] & 1) != 0,
                 HasSurface = (data[1] & 2) != 0,
                 InSun = (data[1] & 4) != 0,
                 GenericProfile = (data[1] & 8) != 0,
+                IsVenusAtmosphere = (data[1] & 16) != 0,
                 Shelter = (ShelterStatus)data[2],
                 Regulation = (ThermalRegulation)data[3]
             };
@@ -99,6 +104,10 @@ namespace DonJThermal.Networking
                 || !IsTemperature(snapshot.AirK) || !IsTemperature(snapshot.SurfaceK)
                 || !InRange(snapshot.ExposureK, 1.0, 1300.0)
                 || !InRange(snapshot.SolarWm2, 0.0, 20000.0)
+                || !InRange(snapshot.PressurePa, 0.0, VenusAtmosphere.MaximumPressurePa)
+                || (snapshot.IsVenusAtmosphere && (!snapshot.HasAir
+                    || snapshot.Shelter == ShelterStatus.Maintained || snapshot.PressurePa <= 0.0))
+                || (!snapshot.IsVenusAtmosphere && snapshot.PressurePa != 0.0)
                 || !InRange(snapshot.CoreTrendKPerMinute, -100.0, 100.0)
                 || !InRange(snapshot.HudX, 0.0, 1.0) || !InRange(snapshot.HudY, 0.0, 1.0)
                 || !InRange(snapshot.HudScale, 0.05, 4.0))

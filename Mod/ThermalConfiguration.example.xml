@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ThermalConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-  <ConfigurationVersion>2</ConfigurationVersion>
+  <ConfigurationVersion>3</ConfigurationVersion>
   <SuitEnergyEquivalentWh>100</SuitEnergyEquivalentWh>
   <ShelterTemperatureC>20</ShelterTemperatureC>
   <ShelterConvectionWm2K>5</ShelterConvectionWm2K>
@@ -201,6 +201,30 @@
       <AtmosphericSolarTransmission>0.8</AtmosphericSolarTransmission>
       <SkyCoolingK>20</SkyCoolingK>
       <SolarFluxWm2>1361</SolarFluxWm2>
+    </ClimateProfile>
+    <ClimateProfile>
+      <SubtypeId>DonJVenus</SubtypeId>
+      <HasAir>true</HasAir>
+      <DisableAtmosphericExchange>false</DisableAtmosphericExchange>
+      <UseVenusAtmosphere>true</UseVenusAtmosphere>
+      <AirNightC>465.95</AirNightC>
+      <AirDayC>465.95</AirDayC>
+      <SurfaceNightC>465.95</SurfaceNightC>
+      <SurfaceDayC>465.95</SurfaceDayC>
+      <AirLatitudeCoolingK>0</AirLatitudeCoolingK>
+      <SurfaceLatitudeCoolingK>0</SurfaceLatitudeCoolingK>
+      <AirLapseKPerKm>0</AirLapseKPerKm>
+      <SurfaceLapseKPerKm>0</SurfaceLapseKPerKm>
+      <MaxAirAltitudeCoolingK>0</MaxAirAltitudeCoolingK>
+      <MaxSurfaceAltitudeCoolingK>0</MaxSurfaceAltitudeCoolingK>
+      <AirWeatherWeight>0</AirWeatherWeight>
+      <SurfaceWeatherWeight>0</SurfaceWeatherWeight>
+      <WeatherAdjustmentScaleK>0</WeatherAdjustmentScaleK>
+      <DensityReference>53.289795918367346</DensityReference>
+      <ConvectionReferenceWm2K>40</ConvectionReferenceWm2K>
+      <AtmosphericSolarTransmission>0.025</AtmosphericSolarTransmission>
+      <SkyCoolingK>0</SkyCoolingK>
+      <SolarFluxWm2>2601.3</SolarFluxWm2>
     </ClimateProfile>
   </Profiles>
   <GenericProfile>

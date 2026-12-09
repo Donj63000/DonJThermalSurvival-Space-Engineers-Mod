@@ -24,7 +24,7 @@ public sealed class ThermalConfigurationMigrationTests
         Assert.Equal(originalNight, europa.SurfaceNightC);
         Assert.Equal(-72.0, europa.SurfaceDayC);
         Assert.Equal(originalLapse, europa.SurfaceLapseKPerKm);
-        Assert.Equal(2, configuration.ConfigurationVersion);
+        Assert.Equal(ThermalConfiguration.CurrentConfigurationVersion, configuration.ConfigurationVersion);
         configuration.Validate();
     }
 
@@ -49,7 +49,7 @@ public sealed class ThermalConfigurationMigrationTests
     [Fact]
     public void FutureVersionIsRejectedWithoutChangingTheConfiguration()
     {
-        var configuration = new ThermalConfiguration { ConfigurationVersion = 3 };
+        var configuration = new ThermalConfiguration { ConfigurationVersion = ThermalConfiguration.CurrentConfigurationVersion + 1 };
         string before = Serialize(configuration);
 
         Assert.Throws<InvalidOperationException>(() => ThermalConfigurationMigration.Upgrade(configuration));
@@ -73,7 +73,7 @@ public sealed class ThermalConfigurationMigrationTests
         Assert.True(ThermalConfigurationMigration.Upgrade(configuration));
         configuration.Validate();
 
-        Assert.Equal(9, configuration.Profiles.Length);
+        Assert.Equal(10, configuration.Profiles.Length);
         Assert.Equal(-220.0, configuration.GetProfile("Europa").SurfaceNightC);
         Assert.Same(custom, configuration.GetProfile("EuropaRevisited"));
         Assert.Equal(10.0, custom.SurfaceDayC);

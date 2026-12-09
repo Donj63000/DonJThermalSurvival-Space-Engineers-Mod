@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <Definition xsi:type="PlanetGeneratorDefinition">
+    <Id>
+      <TypeId>PlanetGeneratorDefinition</TypeId>
+      <SubtypeId>DonJVenus</SubtypeId>
+    </Id>
+    <DisplayName>Vénus</DisplayName>
+    <Description>Vénus : reliefs Magellan, atmosphère de dioxyde de carbone, nuages opaques et climat extrême.</Description>
+    <FolderName>DonJVenus</FolderName>
+    <PlanetMaps Material="true" Ores="false" Biome="true" Occlusion="false" />
+    <HillParams Min="-0.000495785820525533" Max="0.001983143282102132" />
+    <SurfaceGravity>0.904179409</SurfaceGravity>
+    <GravityFalloffPower>2</GravityFalloffPower>
+    <DefaultSurfaceMaterial Material="MoonRocks" MaxDepth="6" />
+    <DefaultSubSurfaceMaterial Material="Stone" />
+    <CustomMaterialTable>
+      <Material Material="MoonRocks" Value="10" MaxDepth="6" />
+      <Material Material="MoonSoil" Value="30" MaxDepth="1" />
+      <Material Material="Stone" Value="50" MaxDepth="12" />
+    </CustomMaterialTable>
+    <MaterialsMinDepth Min="1" Max="1" />
+    <MaterialsMaxDepth Min="12" Max="12" />
+    <SectorDensity>0</SectorDensity>
+    <EnvironmentItems />
+    <HasAtmosphere>true</HasAtmosphere>
+    <Atmosphere>
+      <Breathable>false</Breathable>
+      <OxygenDensity>0</OxygenDensity>
+      <Density>1</Density>
+      <LimitAltitude>16.666666667</LimitAltitude>
+      <MaxWindSpeed>1</MaxWindSpeed>
+    </Atmosphere>
+    <DefaultSurfaceTemperature>ExtremeHot</DefaultSurfaceTemperature>
+    <AtmosphereSettings>
+      <RayleighScattering>
+        <X>14</X>
+        <Y>36</Y>
+        <Z>115</Z>
+      </RayleighScattering>
+      <MieScattering>50</MieScattering>
+      <MieColorScattering>
+        <X>32</X>
+        <Y>48</Y>
+        <Z>90</Z>
+      </MieColorScattering>
+      <RayleighHeight>9</RayleighHeight>
+      <RayleighHeightSpace>9</RayleighHeightSpace>
+      <RayleighTransitionModifier>1</RayleighTransitionModifier>
+      <MieHeight>100</MieHeight>
+      <MieG>0.85</MieG>
+      <Intensity>12</Intensity>
+      <FogIntensity>3</FogIntensity>
+      <SeaLevelModifier>0.9894445072</SeaLevelModifier>
+      <AtmosphereTopModifier>0.5808721109</AtmosphereTopModifier>
+      <Scale>1</Scale>
+    </AtmosphereSettings>
+    <CloudLayers>
+      <CloudLayer>
+        <Model>Models/Environment/Sky/CloudSphere.mwm</Model>
+        <Textures>
+          <Texture>Textures/DonJVenus/Clouds.dds</Texture>
+        </Textures>
+        <RelativeAltitude>7.3333333333</RelativeAltitude>
+        <RotationAxis>
+          <X>0</X>
+          <Y>-1</Y>
+          <Z>0</Z>
+        </RotationAxis>
+        <AngularVelocity>0.0000030300855</AngularVelocity>
+        <InitialRotation>0</InitialRotation>
+        <ScalingEnabled>false</ScalingEnabled>
+        <FadeOutRelativeAltitudeStart>0</FadeOutRelativeAltitudeStart>
+        <FadeOutRelativeAltitudeEnd>0</FadeOutRelativeAltitudeEnd>
+        <ApplyFogRelativeDistance>0.008</ApplyFogRelativeDistance>
+      </CloudLayer>
+      <CloudLayer>
+        <Model>Models/Environment/Sky/CloudSphere.mwm</Model>
+        <Textures>
+          <Texture>Textures/DonJVenus/Clouds.dds</Texture>
+        </Textures>
+        <RelativeAltitude>10.6666666667</RelativeAltitude>
+        <RotationAxis>
+          <X>0</X>
+          <Y>-1</Y>
+          <Z>0</Z>
+        </RotationAxis>
+        <AngularVelocity>0.0000030300855</AngularVelocity>
+        <InitialRotation>0.32</InitialRotation>
+        <ScalingEnabled>false</ScalingEnabled>
+        <FadeOutRelativeAltitudeStart>0</FadeOutRelativeAltitudeStart>
+        <FadeOutRelativeAltitudeEnd>0</FadeOutRelativeAltitudeEnd>
+        <ApplyFogRelativeDistance>0.008</ApplyFogRelativeDistance>
+      </CloudLayer>
+    </CloudLayers>
+  </Definition>
+</Definitions>

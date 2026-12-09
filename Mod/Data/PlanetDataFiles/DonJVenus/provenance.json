@@ -1,0 +1,135 @@
+{
+  "planet_subtype": "DonJVenus",
+  "heightmap_resolution": 2048,
+  "heightmap_bits": 16,
+  "reference_radius_m": 6051000.0,
+  "height_range_m": [
+    -3000.0,
+    12000.0
+  ],
+  "vertical_exaggeration": 1.0,
+  "latitude": "planetocentric; +Y is north",
+  "longitude": "positive east; 0 degrees is +Z; 90 degrees east is +X",
+  "cubemap_sampling": "endpoints; u=2*x/(resolution-1)-1; v=2*y/(resolution-1)-1",
+  "source": {
+    "identifier": "urn:nasa:pds:magellan_gxdr:data:gtdr_sinus::1.0",
+    "url": "https://pds-geosciences.wustl.edu/mgn/urn-nasa-pds-magellan_gxdr/data/sinusoidal/gtdr_sinus.img",
+    "sha256": "13ca7a232bbe31762f5503896e4f7ba88fc4cd521576788c690be7f98e85772e",
+    "bytes": 67108864,
+    "shape": [
+      4096,
+      8192
+    ],
+    "encoding": "unsigned 16-bit little endian; row major; no header",
+    "nodata": 0,
+    "projection": "sinusoidal; central meridian 0 degrees; radius 6051000 m",
+    "pixel_size_m": 4641.0589,
+    "radius_m": "DN + 6039999",
+    "pixel_center": "row=2047.5-latitude_rad*R/pixel_size; column=4095.5+longitude_rad*cos(latitude_rad)*R/pixel_size",
+    "observed_elevation_range_m": [
+      -2993.0,
+      11579.0
+    ],
+    "missing_footprint_pixels": 553455,
+    "footprint_pixels": 21361464,
+    "gap_fill": "8 nearest valid boundary samples on the unit sphere; inverse squared chord-distance weighting; 8 constrained normalized Gaussian relaxation passes with sigma 3 source pixels on missing samples only; observed samples preserved",
+    "resampling": "bilinear; valid-weight normalization at sinusoidal footprint edges",
+    "coordinate_reference": "https://pds-geosciences.wustl.edu/mgn/mgn-v-gxdr-v1/mg_3002/label/dsmap.lbl"
+  },
+  "appearance": {
+    "materials": {
+      "10": "MoonRocks",
+      "30": "MoonSoil",
+      "50": "Stone"
+    },
+    "material_placement": "artist approximation from elevation and deterministic sediment patches; not measured surface color or mapped geology",
+    "cloud_texture": "deterministic procedural pale cream cloud field; not a true-color observational mosaic",
+    "cloud_texture_seed": 20261209,
+    "cloud_texture_size": [
+      2048,
+      1024
+    ],
+    "cloud_texture_format": "BC3/DXT5 with complete mip chain",
+    "cloud_heights_m": [
+      50000,
+      70000
+    ]
+  },
+  "assets": [
+    {
+      "path": "Data/PlanetDataFiles/DonJVenus/back.png",
+      "bytes": 5713702,
+      "sha256": "e760c819c6f9f0e55c99e4883df3bc0bce2a28abba403e80b70be6eb9f7adde2"
+    },
+    {
+      "path": "Data/PlanetDataFiles/DonJVenus/back_mat.png",
+      "bytes": 70079,
+      "sha256": "c76c644a1be94914ae04fb69096ca5c33d109810f6df77937d83cdab8b43f29b"
+    },
+    {
+      "path": "Data/PlanetDataFiles/DonJVenus/down.png",
+      "bytes": 5627294,
+      "sha256": "89f9ab6a081ad508fcedb07da1edd5a3118119ca9e12dfe4d8226951b30c3f37"
+    },
+    {
+      "path": "Data/PlanetDataFiles/DonJVenus/down_mat.png",
+      "bytes": 73122,
+      "sha256": "422b402315dfa70b3f83cd0cae6dfc82c8b89288f2ad877c7edc3c8d1b52aca8"
+    },
+    {
+      "path": "Data/PlanetDataFiles/DonJVenus/front.png",
+      "bytes": 6001255,
+      "sha256": "b876816d21b2cea2c03f7a0ad545b0bd0c90ddeaadb79422f43b292a00f45753"
+    },
+    {
+      "path": "Data/PlanetDataFiles/DonJVenus/front_mat.png",
+      "bytes": 89508,
+      "sha256": "657a302d1708f5df5560469bbe5ccd431578119ca86b238dc4424703d03f62fc"
+    },
+    {
+      "path": "Data/PlanetDataFiles/DonJVenus/left.png",
+      "bytes": 6127268,
+      "sha256": "5141f11db7f469df60bcd2fa14d8467b2ca3e2b1327b125eb37bfb88f79c620f"
+    },
+    {
+      "path": "Data/PlanetDataFiles/DonJVenus/left_mat.png",
+      "bytes": 103001,
+      "sha256": "6e1935328267ad6b93d7e20fb15f1018f2adee32e5208113ab7a3d8da05ae357"
+    },
+    {
+      "path": "Data/PlanetDataFiles/DonJVenus/right.png",
+      "bytes": 5975184,
+      "sha256": "9cc96ccccbf37e9c40e42a54680c84116722a448cb940cce598a77c9be4a1899"
+    },
+    {
+      "path": "Data/PlanetDataFiles/DonJVenus/right_mat.png",
+      "bytes": 75418,
+      "sha256": "b9551c1f743fb2f4ed72eb03911e2bf7bf7f67c7402fd0fb83680185589e6dac"
+    },
+    {
+      "path": "Data/PlanetDataFiles/DonJVenus/up.png",
+      "bytes": 5987356,
+      "sha256": "0a6a5771b7e8e8492644c1dcd18a54e536734b9c82b894875058b18f8dad9afe"
+    },
+    {
+      "path": "Data/PlanetDataFiles/DonJVenus/up_mat.png",
+      "bytes": 90715,
+      "sha256": "57accd3b9c32a400003feceff803506dd76ca09e1178f49856e2523df616c6b6"
+    },
+    {
+      "path": "Textures/DonJVenus/Clouds_alphamask.dds",
+      "bytes": 2796368,
+      "sha256": "f49d2fc332d23d9c28c38fc0061741231c9655512131b48fd2a0752aa3174709"
+    },
+    {
+      "path": "Textures/DonJVenus/Clouds_cm.dds",
+      "bytes": 2796368,
+      "sha256": "8b08a103fa720711da7faa6427c588c5cf43999356d088467dedbf0788478ce7"
+    },
+    {
+      "path": "Textures/DonJVenus/Clouds_ng.dds",
+      "bytes": 2796368,
+      "sha256": "8739c242860e824e6f20d203f3bb03f753a3bfba81e677758f9628a22fe8af40"
+    }
+  ]
+}

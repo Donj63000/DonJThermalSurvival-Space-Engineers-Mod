@@ -198,7 +198,7 @@ public sealed class ClimateModelTests
             var restored = (ThermalConfiguration)serializer.Deserialize(stream);
             restored.Validate();
 
-            Assert.Equal(8, restored.Profiles.Length);
+            Assert.Equal(9, restored.Profiles.Length);
             Assert.Equal(110.0, restored.SuitEnergyEquivalentWh);
             Assert.Equal(13.0, restored.GetProfile("Mars").WeatherAdjustmentScaleK);
             restored.Profiles[0].SubtypeId = "Mars";

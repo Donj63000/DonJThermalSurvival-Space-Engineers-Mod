@@ -13,11 +13,13 @@ namespace DonJThermal.Presentation
         public double SurfaceK;
         public double ExposureK;
         public double SolarWm2;
+        public double PressurePa;
         public double CoreTrendKPerMinute;
         public bool HasAir;
         public bool HasSurface;
         public bool InSun;
         public bool GenericProfile;
+        public bool IsVenusAtmosphere;
         public ShelterStatus Shelter;
         public ThermalRegulation Regulation;
     }
@@ -99,7 +101,8 @@ namespace DonJThermal.Presentation
                 return Pending;
 
             string medium = data.HasAir
-                ? (data.Shelter == ShelterStatus.Maintained ? "Intérieur : " : "Air : ")
+                ? (data.Shelter == ShelterStatus.Maintained ? "Intérieur : "
+                    : data.IsVenusAtmosphere ? "CO₂ : " : "Air : ")
                     + FormatCelsius(data.AirK, "+0;−0;0")
                 : "Air : absent · Vide";
             string surface = data.HasSurface
@@ -109,6 +112,8 @@ namespace DonJThermal.Presentation
                 + FormatCelsius(data.ExposureK, "+0;−0;0");
             string environment = data.InSun ? "Soleil" : "Ombre";
             string profileNote = data.GenericProfile ? "Profil générique" : null;
+            if (data.IsVenusAtmosphere)
+                profileNote = "Vénus · " + FormatPressure(data.PressurePa) + " · Non respirable";
             string shelterNote = data.Shelter == ShelterStatus.Indeterminate ? "Abri indéterminé" : null;
 
             ThermalHudSeverity severity;
@@ -193,6 +198,14 @@ namespace DonJThermal.Presentation
         {
             return (kelvin - CelsiusZeroK).ToString(pattern, CultureInfo.InvariantCulture)
                 .Replace('.', ',') + " °C";
+        }
+
+        private static string FormatPressure(double pressurePa)
+        {
+            double pressureBar = pressurePa / 100000.0;
+            return pressureBar >= 0.01
+                ? pressureBar.ToString("0.00", CultureInfo.InvariantCulture).Replace('.', ',') + " bar"
+                : pressurePa.ToString("0.###", CultureInfo.InvariantCulture).Replace('.', ',') + " Pa";
         }
 
         private static double ToKelvin(double celsius)

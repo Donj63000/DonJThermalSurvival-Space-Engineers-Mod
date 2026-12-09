@@ -48,6 +48,8 @@ namespace DonJThermal.Core
         public bool SunVisible;
         public string ProfileSubtypeId;
         public ShelterStatus ShelterStatus;
+        public bool IsVenusAtmosphere;
+        public double PressurePa;
 
         public bool IsMaintainedShelter { get { return ShelterStatus == ShelterStatus.Maintained; } }
     }
@@ -75,6 +77,9 @@ namespace DonJThermal.Core
             double groundK = input.HasGroundReference ? input.GroundK : SpaceRadiantK;
             double skyK = SpaceRadiantK;
             double convection = 0.0;
+            double pressurePa = 0.0;
+            double venusInfraredOpacity = 0.0;
+            bool isVenusAtmosphere = false;
             double solarWm2 = configuration.UseProfileSolarFlux ? input.IncidentSolarWm2 : SpaceSolarFluxWm2;
             bool genericProfile = input.HasGenericPlanetCalibration
                 || (input.HasGroundReference && ReferenceEquals(
@@ -86,15 +91,37 @@ namespace DonJThermal.Core
                 ClimateProfile profile = requestedProfile.HasAir ? requestedProfile : configuration.GenericProfile;
                 genericProfile |= ReferenceEquals(profile, configuration.GenericProfile);
                 airK = CalculateAirTemperatureK(profile, input, configuration.MaximumWeatherCorrectionK);
+                VenusAtmosphereState venus = default(VenusAtmosphereState);
+                if (profile.UseVenusAtmosphere)
+                {
+                    venus = VenusAtmosphere.Evaluate(input.AltitudeMeters);
+                    pressurePa = venus.PressurePa;
+                    hasGas = pressurePa > 0.0;
+                    isVenusAtmosphere = hasGas;
+                    if (!hasGas)
+                        airK = SpaceRadiantK;
+                }
                 if (!requestedProfile.DisableAtmosphericExchange && !profile.DisableAtmosphericExchange)
                 {
-                    double normalizedDensity = input.AtmosphericDensity / profile.DensityReference;
-                    double atmosphere = Math.Min(1.0, normalizedDensity);
-                    skyK = Math.Sqrt(Math.Sqrt(Interpolate(ThermalKernel.Pow4(SpaceRadiantK),
-                        ThermalKernel.Pow4(airK - profile.SkyCoolingK), atmosphere)));
-                    convection = ConvectionCoefficient(profile, normalizedDensity, input.WindFactor);
-                    solarWm2 *= Interpolate(1.0, profile.AtmosphericSolarTransmission, atmosphere)
-                        * Interpolate(1.0, input.WeatherSolarTransmission, atmosphere);
+                    if (profile.UseVenusAtmosphere)
+                    {
+                        double normalizedDensity = venus.DensityKgM3 / VenusAtmosphere.StandardAirDensityKgM3
+                            / profile.DensityReference;
+                        venusInfraredOpacity = VenusAtmosphere.InfraredOpacity(pressurePa);
+                        convection = ConvectionCoefficient(profile, normalizedDensity, input.WindFactor);
+                        solarWm2 *= VenusAtmosphere.SolarTransmission(input.AltitudeMeters,
+                            profile.AtmosphericSolarTransmission);
+                    }
+                    else
+                    {
+                        double normalizedDensity = input.AtmosphericDensity / profile.DensityReference;
+                        double atmosphere = Math.Min(1.0, normalizedDensity);
+                        skyK = Math.Sqrt(Math.Sqrt(Interpolate(ThermalKernel.Pow4(SpaceRadiantK),
+                            ThermalKernel.Pow4(airK - profile.SkyCoolingK), atmosphere)));
+                        convection = ConvectionCoefficient(profile, normalizedDensity, input.WindFactor);
+                        solarWm2 *= Interpolate(1.0, profile.AtmosphericSolarTransmission, atmosphere)
+                            * Interpolate(1.0, input.WeatherSolarTransmission, atmosphere);
+                    }
                 }
             }
 
@@ -112,6 +139,9 @@ namespace DonJThermal.Core
             {
                 radiantK = RadiativeEnvironment.ComposeTemperatureK(input.PlanetRadiation ?? NoPlanetRadiation,
                     skyK, input.WallViewFraction, input.WallK);
+                if (venusInfraredOpacity > 0.0)
+                    radiantK = Math.Sqrt(Math.Sqrt(Interpolate(ThermalKernel.Pow4(radiantK),
+                        ThermalKernel.Pow4(airK), venusInfraredOpacity)));
             }
 
             return new ClimateResult
@@ -133,7 +163,9 @@ namespace DonJThermal.Core
                 IsGenericProfile = genericProfile,
                 ProfileSubtypeId = input.GroundSubtypeId ?? input.AtmosphereSubtypeId,
                 SunVisible = sunVisible,
-                ShelterStatus = input.ShelterStatus
+                ShelterStatus = input.ShelterStatus,
+                IsVenusAtmosphere = isVenusAtmosphere,
+                PressurePa = pressurePa
             };
         }
 
@@ -161,6 +193,9 @@ namespace DonJThermal.Core
             ThermalLimits.Require(
                 maximumWeatherCorrectionK, 0.0, 50.0,
                 "maximumWeatherCorrectionK");
+
+            if (profile.UseVenusAtmosphere)
+                return VenusAtmosphere.Evaluate(surfaceElevationMeters).TemperatureK;
 
             double latitude =
                 Math.Abs(Math.Asin(latitudeAxisDot)) / (Math.PI * 0.5);
@@ -221,6 +256,9 @@ namespace DonJThermal.Core
         private static double CalculateAirTemperatureK(
             ClimateProfile profile, ClimateInputs input, double maximumWeatherCorrectionK)
         {
+            if (profile.UseVenusAtmosphere)
+                return VenusAtmosphere.Evaluate(input.AltitudeMeters).TemperatureK;
+
             double day = (1.0 + input.SunRadialDot) * 0.5;
             double latitude = Math.Abs(Math.Asin(input.LatitudeAxisDot)) / (Math.PI * 0.5);
             double altitudeKm = Math.Max(0.0, input.AltitudeMeters) / 1000.0;

@@ -40,9 +40,9 @@ public sealed class SessionContractTests
         byte[] packet = original.Encode();
         ThermalSnapshot received;
 
-        Assert.Equal(100, packet.Length);
+        Assert.Equal(108, packet.Length);
         Assert.True(packet.Length < 512);
-        Assert.Equal(2, packet[0]);
+        Assert.Equal(3, packet[0]);
         Assert.Equal(BitConverter.DoubleToInt64Bits(original.ExposureK),
             BinaryPrimitives.ReadInt64LittleEndian(packet.AsSpan(84, 8)));
         Assert.Equal(BitConverter.DoubleToInt64Bits(original.SolarWm2),

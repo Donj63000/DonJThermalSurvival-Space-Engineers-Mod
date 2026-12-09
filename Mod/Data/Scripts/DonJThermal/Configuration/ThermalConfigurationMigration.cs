@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using DonJThermal.Core;
 
 namespace DonJThermal.Configuration
 {
@@ -27,16 +28,19 @@ namespace DonJThermal.Configuration
             {
                 if (profile == null)
                     throw new InvalidOperationException("Un profil planétaire est absent.");
-                UpgradeProfile(profile, historical.FindProfile(profile.SubtypeId), target.FindProfile(profile.SubtypeId));
+                if (version < 2)
+                    UpgradeProfile(profile, historical.FindProfile(profile.SubtypeId), target.FindProfile(profile.SubtypeId));
             }
 
             foreach (ClimateProfile profile in target.Profiles)
             {
-                if (configuration.FindProfile(profile.SubtypeId) == null)
+                if ((version < 2 || profile.SubtypeId == VenusAtmosphere.SubtypeId)
+                    && configuration.FindProfile(profile.SubtypeId) == null)
                     profiles.Add(profile);
             }
 
-            UpgradeProfile(configuration.GenericProfile, historical.GenericProfile, target.GenericProfile);
+            if (version < 2)
+                UpgradeProfile(configuration.GenericProfile, historical.GenericProfile, target.GenericProfile);
             configuration.Profiles = profiles.ToArray();
             configuration.ConfigurationVersion = ThermalConfiguration.CurrentConfigurationVersion;
             return true;
@@ -63,6 +67,8 @@ namespace DonJThermal.Configuration
                 overrides.Add("échanges atmosphériques désactivés");
             if (!ExchangeMatches(profile, standard))
                 overrides.Add("paramètres d'échange");
+            if (profile.UseVenusAtmosphere != standard.UseVenusAtmosphere)
+                overrides.Add("modèle atmosphérique");
             return overrides.Count == 0 ? "aucune" : string.Join(", ", overrides.ToArray());
         }
 

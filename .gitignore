@@ -4,3 +4,5 @@ TestResults/
 /artifacts/
 /Mod/Data/Hud/Default.sbc
 *.user
+__pycache__/
+*.pyc

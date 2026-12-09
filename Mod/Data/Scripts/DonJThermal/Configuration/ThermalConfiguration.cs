@@ -5,8 +5,8 @@ namespace DonJThermal.Configuration
 {
     public sealed class ThermalConfiguration
     {
-        public const int CurrentConfigurationVersion = 2;
-        public const string ClimateModelRevision = "2";
+        public const int CurrentConfigurationVersion = 3;
+        public const string ClimateModelRevision = "3";
 
         // L'absence du champ dans un ancien XML doit donner 0.
         public int ConfigurationVersion;
@@ -69,7 +69,8 @@ namespace DonJThermal.Configuration
                 CreateProfile("Pertam", true, 15, 50, 5, 80, 3.0),
                 CreateProfile(
                     "Alien", true, 5, 40, -5, 65, 5.0,
-                    densityReference: 1.2)
+                    densityReference: 1.2),
+                CreateVenusProfile()
             };
 
             configuration.ConfigurationVersion = CurrentConfigurationVersion;
@@ -146,6 +147,27 @@ namespace DonJThermal.Configuration
             }
         }
 
+        private static ClimateProfile CreateVenusProfile()
+        {
+            double referenceC = VenusAtmosphere.Evaluate(0.0).TemperatureK - 273.15;
+            ClimateProfile profile = CreateProfile(VenusAtmosphere.SubtypeId, true,
+                referenceC, referenceC, referenceC, referenceC, 40.0, 2601.3,
+                VenusAtmosphere.ReferenceDensityKgM3 / VenusAtmosphere.StandardAirDensityKgM3);
+            profile.UseVenusAtmosphere = true;
+            profile.AirLatitudeCoolingK = 0.0;
+            profile.SurfaceLatitudeCoolingK = 0.0;
+            profile.AirLapseKPerKm = 0.0;
+            profile.SurfaceLapseKPerKm = 0.0;
+            profile.MaxAirAltitudeCoolingK = 0.0;
+            profile.MaxSurfaceAltitudeCoolingK = 0.0;
+            profile.AirWeatherWeight = 0.0;
+            profile.SurfaceWeatherWeight = 0.0;
+            profile.WeatherAdjustmentScaleK = 0.0;
+            profile.AtmosphericSolarTransmission = 0.025;
+            profile.SkyCoolingK = 0.0;
+            return profile;
+        }
+
         private static ClimateProfile CreateColdProfile(
             string subtypeId,
             double airNightC,
@@ -206,6 +228,7 @@ namespace DonJThermal.Configuration
         // Ce champ désigne la calibration du profil. La densité du moteur détermine la présence de gaz.
         public bool HasAir = true;
         public bool DisableAtmosphericExchange;
+        public bool UseVenusAtmosphere;
         public double AirNightC;
         public double AirDayC;
         public double SurfaceNightC;
@@ -229,6 +252,8 @@ namespace DonJThermal.Configuration
         {
             if (string.IsNullOrWhiteSpace(SubtypeId))
                 throw new ArgumentException("Il manque le SubtypeId du profil planétaire.", "SubtypeId");
+            if (UseVenusAtmosphere && !HasAir)
+                throw new ArgumentException("Le modèle de Vénus exige une atmosphère.", "UseVenusAtmosphere");
 
             ValidateBand(AirNightC, AirDayC, AirLatitudeCoolingK, AirLapseKPerKm,
                 MaxAirAltitudeCoolingK, AirWeatherWeight, maximumWeatherCorrectionK, "Air");

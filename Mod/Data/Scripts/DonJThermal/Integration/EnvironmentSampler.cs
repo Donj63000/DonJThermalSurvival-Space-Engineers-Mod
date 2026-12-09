@@ -231,7 +231,13 @@ namespace DonJThermal.Integration
                     }
                 }
 
-                double density = planet.HasAtmosphere ? planet.GetAirDensity(position) : 0.0;
+                double density = 0.0;
+                if (planet.HasAtmosphere)
+                    density = profile.UseVenusAtmosphere
+                        ? VenusAtmosphere.Evaluate(VenusAtmosphere.ScaleAltitudeMeters(
+                            distance - planet.AverageRadius, planet.AverageRadius)).DensityKgM3
+                            / VenusAtmosphere.StandardAirDensityKgM3
+                        : planet.GetAirDensity(position);
                 if (!IsFinite(density) || density < 0.0)
                     throw new InvalidOperationException("La densité atmosphérique du moteur est invalide.");
                 if (density > 0.0 && (atmosphere == null || density > bestDensity
@@ -277,7 +283,10 @@ namespace DonJThermal.Integration
             input.AtmosphereSubtypeId = planet.Generator.Id.SubtypeName;
             input.SunRadialDot = Clamp(Vector3D.Dot(normal, sun), -1.0, 1.0);
             input.LatitudeAxisDot = Clamp(Vector3D.Dot(normal, _climateAxis), -1.0, 1.0);
-            input.AltitudeMeters = Math.Max(0.0, distance - planet.AverageRadius);
+            ClimateProfile profile = _configuration.GetProfile(input.AtmosphereSubtypeId);
+            input.AltitudeMeters = profile.UseVenusAtmosphere
+                ? VenusAtmosphere.ScaleAltitudeMeters(distance - planet.AverageRadius, planet.AverageRadius)
+                : Math.Max(0.0, distance - planet.AverageRadius);
 
             IMyWeatherEffects weather = MyAPIGateway.Session.WeatherEffects;
             if (weather == null)
@@ -309,7 +318,9 @@ namespace DonJThermal.Integration
                 {
                     ViewFraction = disk.ViewFraction,
                     // J'utilise le niveau de référence pour le disque entier, indépendamment du terrain affiché.
-                    TemperatureK = SurfaceTemperature(disk.Profile, -disk.Direction, sun, 0.0, localWeather)
+                    TemperatureK = disk.Profile.UseVenusAtmosphere
+                        ? VenusAtmosphere.DiskRadiationTemperatureK
+                        : SurfaceTemperature(disk.Profile, -disk.Direction, sun, 0.0, localWeather)
                 });
                 if (disk.Profile == _configuration.GenericProfile)
                     input.HasGenericPlanetCalibration = true;
@@ -340,8 +351,11 @@ namespace DonJThermal.Integration
         {
             Vector3D outward = point - planet.WorldMatrix.Translation;
             double radius = outward.Length();
-            return SurfaceTemperature(_configuration.GetProfile(planet.Generator.Id.SubtypeName),
-                outward / radius, sun, Math.Max(0.0, radius - planet.AverageRadius), temperatureIndex);
+            ClimateProfile profile = _configuration.GetProfile(planet.Generator.Id.SubtypeName);
+            double elevation = profile.UseVenusAtmosphere
+                ? VenusAtmosphere.ScaleAltitudeMeters(radius - planet.AverageRadius, planet.AverageRadius)
+                : Math.Max(0.0, radius - planet.AverageRadius);
+            return SurfaceTemperature(profile, outward / radius, sun, elevation, temperatureIndex);
         }
 
         private double SurfaceTemperature(ClimateProfile profile, Vector3D outward, Vector3D sun,
