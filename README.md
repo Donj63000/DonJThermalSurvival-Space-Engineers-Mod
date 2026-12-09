@@ -44,6 +44,18 @@ Le générateur `DonJVenus` ajoute les reliefs Magellan, trois matériaux basalt
 
 [Guide de Vénus, sources et limites du rendu](docs/Venus.md)
 
+### Combinaison renforcée Vénus
+
+En mode Survie, ouvrez le vestiaire d’une salle médicale et sélectionnez **Combinaison renforcée Vénus** dans la liste des modèles de personnage. [Vestiaire de la salle médicale](https://spaceengineers.wiki.gg/wiki/Modding/Reference/Blocks/MedicalRoom)
+
+![La combinaison renforcée à la surface de Vénus, avec son casque et son bloc dorsal.](docs/images/tenue-renforcee-venus.webp)
+
+[Voir la démonstration en jeu (MP4, 20 s)](docs/videos/tenue-renforcee-venus.mp4) · Modèle réalisé avec GPT et Blender.
+
+- **Protection thermique.** La coque chauffe plus lentement et transmet moins de chaleur au corps. Le refroidissement actif peut retirer jusqu’à **800 W** de chaleur corporelle. Quand la batterie est vide, le refroidissement s’arrête et la surchauffe reste possible.
+- **Batterie.** La réserve simulée vaut **800 Wh par défaut**, soit huit fois celle de la tenue standard. Un changement de tenue conserve l’énergie disponible dans la limite de la nouvelle capacité, ce qui peut modifier le pourcentage affiché.
+- **Déplacements.** La marche avant est limitée à **1,8 m/s**. La course, le sprint, le saut et le jetpack sont désactivés.
+
 ### Captures en jeu
 
 | À pied et en vue subjective | À pied et en vue extérieure |
@@ -126,7 +138,7 @@ Les profils sont modifiables dans `Profiles` et `GenericProfile`. `AirNightC`, `
 - En orbite, les planètes contribuent au rayonnement selon leur taille apparente. Une planète entièrement masquée par un corps plus proche est retirée du calcul. Chaque disque visible reçoit une température représentative uniforme et le modèle omet l’occultation partielle entre disques.
 - Le flux solaire combine les profils d’influence et la référence spatiale par une convention adaptée à l’échelle de la carte. La transmission du gaz, la météo et l’ombre modulent ensuite le flux reçu.
 - Une pièce étanche et suffisamment pressurisée est entretenue si une ventilation en fonctionnement alimente cette même pièce. Une cabine fermée doit être fonctionnelle et suffisamment pressurisée. Une grotte ou une construction ouverte peut faire de l’ombre. Le modèle n’attribue la température intérieure qu’après vérification des conditions d’abri.
-- Le corps et l’enveloppe ont des capacités thermiques de 245 000 et 12 000 J/K. Le modèle prélève jusqu’à 200 W électriques et rejette vers l’enveloppe la chaleur extraite du corps par le refroidissement. À titre d’échelle, une perte corporelle nette et constante de 300 W demande environ 27 minutes pour abaisser le corps de 2 K.
+- Le corps a une capacité thermique de 245 000 J/K. Pour la combinaison standard, l’enveloppe a une capacité de 12 000 J/K et la régulation prélève jusqu’à 200 W électriques. Le refroidissement rejette vers l’enveloppe la chaleur extraite du corps. À titre d’échelle, une perte corporelle nette et constante de 300 W demande environ 27 minutes pour abaisser le corps de 2 K.
 - Le calcul fonctionne côté autoritaire à 2 Hz, avec des sous-pas d’au plus 0,25 seconde. Ce lot couvre le personnage et son environnement immédiat. La thermique détaillée des blocs et bâtiments, les incendies et les saisons orbitales restent hors périmètre.
 - Le HUD reçoit ses températures et son flux solaire du serveur. Le protocole v3 exige la même révision des deux côtés.
 
