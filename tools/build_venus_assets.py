@@ -286,6 +286,164 @@ def build_clouds(directory):
     print("Textures nuageuses générées avec tous les niveaux de détail.", flush=True)
 
 
+def periodic_surface_noise(size, grid, random):
+    samples = random.standard_normal((grid, grid)).astype(np.float32)
+    axis = np.arange(size, dtype=np.float32) * (grid / float(size))
+    x, y = np.meshgrid(axis, axis)
+    result = ndimage.map_coordinates(samples, (y, x), order=3, mode="grid-wrap")
+    result -= result.mean()
+    result /= max(float(result.std()) * 3.0, 1.0e-8)
+    return np.clip(result, -1.0, 1.0)
+
+
+def fracture_field(size, count, random, warp_x, warp_y, tile_meters):
+    centers = random.random((count, 2))
+    tree = cKDTree(centers, boxsize=1.0)
+    axis = np.arange(size, dtype=np.float64) / size
+    gaps = np.empty((size, size), dtype=np.float32)
+    cells = np.empty((size, size), dtype=np.int32)
+    for first in range(0, size, 64):
+        count_rows = min(64, size - first)
+        x, y = np.meshgrid(axis, axis[first:first + count_rows])
+        x = (x + warp_x[first:first + count_rows] * 0.012) % 1.0
+        y = (y + warp_y[first:first + count_rows] * 0.012) % 1.0
+        distances, indices = tree.query(np.column_stack((x.ravel(), y.ravel())), k=2, workers=1)
+        gaps[first:first + count_rows] = ((distances[:, 1] - distances[:, 0]) * tile_meters * 0.5).reshape(count_rows, size)
+        cells[first:first + count_rows] = indices[:, 0].reshape(count_rows, size)
+    return gaps, cells
+
+
+def surface_maps(name, size=2048):
+    settings = {
+        "Basalt": (20261210, 64, 8.0, (103.0, 97.0, 84.0), 0.034),
+        "Regolith": (20261211, 280, 4.0, (94.0, 86.0, 71.0), 0.010),
+        "Highlands": (20261212, 104, 8.0, (105.0, 100.0, 90.0), 0.044)
+    }
+    if name not in settings or size < 8 or size & (size - 1):
+        raise ValueError("Matériau ou résolution de surface invalide.")
+    seed, count, tile_meters, base_color, thickness = settings[name]
+    random = np.random.default_rng(seed)
+    broad = periodic_surface_noise(size, 7, random)
+    medium = periodic_surface_noise(size, 29, random)
+    fine = periodic_surface_noise(size, max(8, size // 6), random)
+    grain = random.standard_normal((size, size)).astype(np.float32)
+    grain = ndimage.gaussian_filter(grain, sigma=0.65, mode="wrap")
+    warp = periodic_surface_noise(size, 13, random)
+    gap, cells = fracture_field(size, count, random, medium, warp, tile_meters)
+    bevel = np.clip(gap / (0.055 if name != "Regolith" else 0.018), 0.0, 1.0)
+    bevel = bevel * bevel * (3.0 - 2.0 * bevel)
+    crack = np.exp(-gap / (0.012 if name != "Regolith" else 0.004))
+    plate = random.uniform(0.55, 1.45, count).astype(np.float32)[cells]
+    tone = random.uniform(-0.09, 0.09, count).astype(np.float32)[cells]
+    if name == "Regolith":
+        fragments = np.clip((medium + 0.12) * 2.4, 0.0, 1.0)
+        height = thickness * plate * bevel * fragments + 0.0025 * medium + 0.0014 * fine + 0.0007 * grain
+        crack *= fragments
+        variation = 1.0 + 0.12 * broad + 0.07 * medium + 0.09 * fine + 0.035 * grain + tone * fragments
+    else:
+        height = thickness * plate * bevel + 0.006 * medium + 0.0028 * fine + 0.0008 * grain
+        second_gap, second_cells = fracture_field(size, count * 3, random, warp, broad, tile_meters)
+        fractures = np.exp(-second_gap / 0.006) * np.clip((broad + 0.35) * 1.7, 0.0, 1.0)
+        height -= 0.009 * fractures
+        crack = np.maximum(crack, fractures * 0.6)
+        variation = 1.0 + tone + 0.13 * broad + 0.055 * medium + 0.06 * fine + 0.025 * grain
+        if name == "Highlands":
+            axis = np.arange(size, dtype=np.float32) / size
+            x, y = np.meshgrid(axis, axis)
+            folds = np.sin(2.0 * np.pi * (9.0 * x + 5.0 * y + medium * 0.14))
+            height += 0.008 * folds
+            variation += 0.04 * folds
+    variation -= 0.18 * crack
+    color = np.zeros((size, size, 4), dtype=np.uint8)
+    for channel, center in enumerate(base_color):
+        color[:, :, channel] = np.rint(np.clip(center * variation, 20.0, 170.0)).astype(np.uint8)
+    pixel_meters = tile_meters / size
+    dx = (np.roll(height, -1, axis=1) - np.roll(height, 1, axis=1)) / (2.0 * pixel_meters)
+    dy = (np.roll(height, -1, axis=0) - np.roll(height, 1, axis=0)) / (2.0 * pixel_meters)
+    vectors = np.stack((-dx, dy, np.ones_like(height)), axis=2)
+    vectors /= np.linalg.norm(vectors, axis=2, keepdims=True)
+    normal = np.empty_like(color)
+    normal[:, :, :3] = np.rint((vectors * 0.5 + 0.5) * 255.0).astype(np.uint8)
+    gloss = (34.0 if name == "Regolith" else 49.0) + 10.0 * medium - 16.0 * crack
+    normal[:, :, 3] = np.rint(np.clip(gloss, 12.0, 70.0)).astype(np.uint8)
+    extension = np.zeros_like(color)
+    ao = np.clip(0.96 - 0.28 * crack - 0.04 * np.abs(fine), 0.55, 1.0)
+    extension[:, :, 0] = np.rint((1.055 * ao ** (1.0 / 2.4) - 0.055) * 255.0).astype(np.uint8)
+    extension[:, :, 2] = 255
+    return {"cm": Image.fromarray(color), "ng": Image.fromarray(normal), "add": Image.fromarray(extension)}
+
+
+def resize_material_mip(image, kind):
+    pixels = np.asarray(image, dtype=np.float32) / 255.0
+    if kind == "normal":
+        pixels[:, :, :3] = pixels[:, :, :3] * 2.0 - 1.0
+    else:
+        rgb = pixels[:, :, :3]
+        pixels[:, :, :3] = np.where(rgb <= 0.04045, rgb / 12.92, ((rgb + 0.055) / 1.055) ** 2.4)
+    if image.height > 1:
+        pixels = (pixels[::2] + pixels[1::2]) * 0.5
+    if image.width > 1:
+        pixels = (pixels[:, ::2] + pixels[:, 1::2]) * 0.5
+    if kind == "normal":
+        vectors = pixels[:, :, :3]
+        length = np.linalg.norm(vectors, axis=2, keepdims=True)
+        zero = length[:, :, 0] < 1.0e-8
+        vectors /= np.maximum(length, 1.0e-8)
+        vectors[zero] = (0.0, 0.0, 1.0)
+        pixels[:, :, :3] = vectors * 0.5 + 0.5
+    else:
+        rgb = pixels[:, :, :3]
+        pixels[:, :, :3] = np.where(rgb <= 0.0031308, rgb * 12.92, 1.055 * np.maximum(rgb, 0.0) ** (1.0 / 2.4) - 0.055)
+    return Image.fromarray(np.rint(np.clip(pixels, 0.0, 1.0) * 255.0).astype(np.uint8))
+
+
+def save_bc7_mipmaps(image, destination, kind):
+    import ispc_texcomp
+
+    if kind not in ("color", "normal", "extension"):
+        raise ValueError("Type de matériau DDS inconnu.")
+    image = image.convert("RGBA")
+    width, height = image.size
+    if width < 1 or height < 1 or width & (width - 1) or height & (height - 1):
+        raise ValueError("Les textures DDS doivent avoir des dimensions puissance de deux.")
+    settings = ispc_texcomp.BC7EncSettings.from_profile("alpha_basic")
+    payloads = []
+    while True:
+        pixels = np.asarray(image)
+        pad_y, pad_x = max(0, 4 - image.height), max(0, 4 - image.width)
+        if pad_y or pad_x:
+            pixels = np.pad(pixels, ((0, pad_y), (0, pad_x), (0, 0)), mode="edge")
+        surface = ispc_texcomp.RGBASurface(pixels.tobytes(), pixels.shape[1], pixels.shape[0])
+        data = ispc_texcomp.compress_blocks_bc7(surface, settings)
+        expected = max(1, (image.width + 3) // 4) * max(1, (image.height + 3) // 4) * 16
+        if len(data) != expected:
+            raise ValueError("Bloc BC7 de taille incorrecte.")
+        payloads.append(data)
+        if image.size == (1, 1):
+            break
+        image = resize_material_mip(image, kind)
+    header = bytearray(148)
+    header[:4] = b"DDS "
+    struct.pack_into("<7I", header, 4, 124, 0xA1007, height, width, len(payloads[0]), 0, len(payloads))
+    struct.pack_into("<2I", header, 76, 32, 4)
+    header[84:88] = b"DX10"
+    struct.pack_into("<I", header, 108, 0x401008)
+    struct.pack_into("<5I", header, 128, 98 if kind == "normal" else 99, 3, 0, 1, 0)
+    with Path(destination).open("wb") as stream:
+        stream.write(header)
+        for data in payloads:
+            stream.write(data)
+
+
+def build_surface(directory):
+    directory.mkdir(parents=True, exist_ok=True)
+    for name in ("Basalt", "Regolith", "Highlands"):
+        maps = surface_maps(name)
+        for suffix, kind in (("cm", "color"), ("ng", "normal"), ("add", "extension")):
+            save_bc7_mipmaps(maps[suffix], directory / (name + "_" + suffix + ".dds"), kind)
+        print("Matériau basaltique généré : " + name, flush=True)
+
+
 def build_manifest(topography, output, size):
     files = sorted(path for path in output.rglob("*") if path.is_file())
     manifest = {
@@ -318,8 +476,17 @@ def build_manifest(topography, output, size):
             "coordinate_reference": "https://pds-geosciences.wustl.edu/mgn/mgn-v-gxdr-v1/mg_3002/label/dsmap.lbl"
         },
         "appearance": {
-            "materials": {"10": "MoonRocks", "30": "MoonSoil", "50": "Stone"},
+            "materials": {"10": "DonJVenusBasalt", "30": "DonJVenusRegolith", "50": "DonJVenusHighlands"},
             "material_placement": "artist approximation from elevation and deterministic sediment patches; not measured surface color or mapped geology",
+            "surface_texture": "original deterministic procedural fractured basalt slabs, regolith grains and tessera-inspired highlands; not an observational color mosaic",
+            "surface_texture_seeds": {"Basalt": 20261210, "Regolith": 20261211, "Highlands": 20261212},
+            "surface_texture_size": [2048, 2048],
+            "surface_texture_formats": {"cm": "BC7_UNORM_SRGB", "ng": "BC7_UNORM", "add": "BC7_UNORM_SRGB"},
+            "surface_texture_mips": "complete chain; linear-light color filtering; independently filtered packed alpha; renormalized normal vectors",
+            "surface_reference": "https://ntrs.nasa.gov/citations/19840015391",
+            "surface_detail": {"native_texture": "Data/PlanetDataFiles/Extra/material_detail_4", "size_m": 96.0, "scale_m": 2.5, "origin": "native repeated geometric detail; not measured Magellan topography"},
+            "surface_rocks": "native GPU pebbles plus sparse collidable voxel rocks through DonJVenusEnvironment; original custom material textures",
+            "surface_lighting": "per-planet native DonJVenusHaze persistent weather and warm atmospheric scattering; visual approximation, not calibrated true-color radiative transfer",
             "cloud_texture": "deterministic procedural pale cream cloud field; not a true-color observational mosaic",
             "cloud_texture_seed": 20261209,
             "cloud_texture_size": [2048, 1024],
@@ -348,6 +515,7 @@ def main(argv=None):
         staging = Path(directory)
         build_faces(topography, staging / MAP_DIRECTORY, args.resolution)
         build_clouds(staging / TEXTURE_DIRECTORY)
+        build_surface(staging / TEXTURE_DIRECTORY / "Surface")
         build_manifest(topography, staging, args.resolution)
         files = sorted(path for path in staging.rglob("*") if path.is_file())
         manifest_path = staging / MAP_DIRECTORY / "provenance.json"

@@ -38,11 +38,36 @@
   },
   "appearance": {
     "materials": {
-      "10": "MoonRocks",
-      "30": "MoonSoil",
-      "50": "Stone"
+      "10": "DonJVenusBasalt",
+      "30": "DonJVenusRegolith",
+      "50": "DonJVenusHighlands"
     },
     "material_placement": "artist approximation from elevation and deterministic sediment patches; not measured surface color or mapped geology",
+    "surface_texture": "original deterministic procedural fractured basalt slabs, regolith grains and tessera-inspired highlands; not an observational color mosaic",
+    "surface_texture_seeds": {
+      "Basalt": 20261210,
+      "Regolith": 20261211,
+      "Highlands": 20261212
+    },
+    "surface_texture_size": [
+      2048,
+      2048
+    ],
+    "surface_texture_formats": {
+      "cm": "BC7_UNORM_SRGB",
+      "ng": "BC7_UNORM",
+      "add": "BC7_UNORM_SRGB"
+    },
+    "surface_texture_mips": "complete chain; linear-light color filtering; independently filtered packed alpha; renormalized normal vectors",
+    "surface_reference": "https://ntrs.nasa.gov/citations/19840015391",
+    "surface_detail": {
+      "native_texture": "Data/PlanetDataFiles/Extra/material_detail_4",
+      "size_m": 96.0,
+      "scale_m": 2.5,
+      "origin": "native repeated geometric detail; not measured Magellan topography"
+    },
+    "surface_rocks": "native GPU pebbles plus sparse collidable voxel rocks through DonJVenusEnvironment; original custom material textures",
+    "surface_lighting": "per-planet native DonJVenusHaze persistent weather and warm atmospheric scattering; visual approximation, not calibrated true-color radiative transfer",
     "cloud_texture": "deterministic procedural pale cream cloud field; not a true-color observational mosaic",
     "cloud_texture_seed": 20261209,
     "cloud_texture_size": [
@@ -130,6 +155,51 @@
       "path": "Textures/DonJVenus/Clouds_ng.dds",
       "bytes": 2796368,
       "sha256": "8739c242860e824e6f20d203f3bb03f753a3bfba81e677758f9628a22fe8af40"
+    },
+    {
+      "path": "Textures/DonJVenus/Surface/Basalt_add.dds",
+      "bytes": 5592580,
+      "sha256": "69d775a7008265fb36adfa914c5d8855acbec05178c704c92e33b6ff5b4f9a7b"
+    },
+    {
+      "path": "Textures/DonJVenus/Surface/Basalt_cm.dds",
+      "bytes": 5592580,
+      "sha256": "d7a2363e40e63c9fba9fbd38aa0dadd71ff57ae667ef695057f8699a59a5562a"
+    },
+    {
+      "path": "Textures/DonJVenus/Surface/Basalt_ng.dds",
+      "bytes": 5592580,
+      "sha256": "15171c8e7d3fdd2168070c1f06118850a381ee5c70c1d0afb3e0ce932fcaba15"
+    },
+    {
+      "path": "Textures/DonJVenus/Surface/Highlands_add.dds",
+      "bytes": 5592580,
+      "sha256": "c44ff68204eef63bf379a021bc8d5f3e90aeab94e1edaa358aa7336bd1909aa4"
+    },
+    {
+      "path": "Textures/DonJVenus/Surface/Highlands_cm.dds",
+      "bytes": 5592580,
+      "sha256": "34dbb1df0205a101a3fe9d442fd514f40104372329543e729190bf35ef9a9686"
+    },
+    {
+      "path": "Textures/DonJVenus/Surface/Highlands_ng.dds",
+      "bytes": 5592580,
+      "sha256": "ca7c53d84ae7f1035fcd517b1bfbc2a1b8f1c4ecef7f1ff446d54bb94f62a181"
+    },
+    {
+      "path": "Textures/DonJVenus/Surface/Regolith_add.dds",
+      "bytes": 5592580,
+      "sha256": "0f977696628dad93563be2d3b510f42df347bbfdc356a7db34a839c00cbe9fa8"
+    },
+    {
+      "path": "Textures/DonJVenus/Surface/Regolith_cm.dds",
+      "bytes": 5592580,
+      "sha256": "5a6d72d1986fc3d5fa7ae1c0e46358a353aa22df4d228cf9e2910c19546fe59c"
+    },
+    {
+      "path": "Textures/DonJVenus/Surface/Regolith_ng.dds",
+      "bytes": 5592580,
+      "sha256": "23b93d62a2eaef234538dc27f99b790edc829802c54292a839fa21c1c2e035dd"
     }
   ]
 }

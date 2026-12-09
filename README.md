@@ -20,6 +20,10 @@ La version de référence est **Space Engineers 1.211.019 sur Steam, build 26815
 
 DonJ Thermal Survival est un mod indépendant pour *Space Engineers*, jeu de Keen Software House. Le générateur adapte localement la définition du HUD standard de Keen. [Conditions de Keen](https://www.spaceengineersgame.com/eula/)
 
+### Vénus
+
+Le générateur `DonJVenus` ajoute les reliefs Magellan, trois matériaux basaltiques dédiés, des dalles fissurées, des galets géométriques, des rochers physiques et une brume ambrée permanente. Les nuages opaques restent visibles depuis l'espace. Une nouvelle instance de la planète est nécessaire pour évaluer l'ensemble des changements de terrain et de météo ; une planète déjà sauvegardée peut conserver ses anciennes données. Le diamètre conseillé pour cette restitution est **120 km**. Les petits galets utilisent le réglage graphique de densité des détails/de l'herbe, même si Vénus n'a aucune végétation. [Installation, ressources et limites de la restitution](docs/Venus.md)
+
 ### Lire le HUD
 
 Dans la position par défaut, le panneau est ancré près du bord gauche avec les mesures sur une seule colonne. La température corporelle et sa tendance sont en tête. La jauge couvre **34 à 40 °C**, avec une zone normale de **36 à 38 °C**. Son curseur s’arrête aux extrémités, tandis que le chiffre continue à afficher la température mesurée. Le fond est plus marqué lors d’une alerte. L’accent est cyan en situation normale, ambre pour une alerte ou une batterie vide et rouge en cas de danger. Le texte en bas précise l’état de régulation et l’alerte éventuelle.
@@ -34,6 +38,14 @@ Dans la position par défaut, le panneau est ancré près du bord gauche avec le
 | Intérieur | Température de la pièce ou de la cabine reconnue comme entretenue. |
 
 La combinaison réelle peut rester éloignée de cet équilibre théorique grâce à son inertie, à ses échanges avec le corps et à la régulation électrique. Le panneau indique aussi l’exposition au Soleil, la tendance du corps et l’état de régulation. Une alerte signale un refroidissement sous 36 °C ou une surchauffe au-dessus de 38 °C. Les dégâts augmentent progressivement sous 35 °C ou au-dessus de 39 °C, avec un plafond de 2 points par seconde de simulation. Ces seuils sont des règles de jeu.
+
+### Changer de tenue à l'intérieur
+
+Un changement effectif de modèle de combinaison dans un abri entretenu remplace la température de l'ancienne enveloppe par celle de la pièce, soit **20 °C par défaut** selon `ShelterTemperatureC`. La température du corps, les dégâts accumulés et la batterie restent suivis normalement. Sans changement de modèle, la combinaison conserve sa chaleur et refroidit progressivement.
+
+Le contrôle utilise les deux observations serveur encadrant le changement, espacées de 0,5 seconde. Toutes deux doivent confirmer une pièce étanche et suffisamment pressurisée avec une ventilation en fonctionnement, ou une cabine reconnue comme entretenue. Un état d'abri provisoirement conservé en cache ne suffit pas. Changer de modèle dehors puis rentrer ne déclenche pas de remise à température différée.
+
+Une couleur différente ne constitue pas un nouveau modèle. Les skins Steam qui conservent le même modèle de personnage ne déclenchent pas ce remplacement. Le premier relevé après chargement, reconnexion ou réapparition sert uniquement de référence et ne remet pas les températures restaurées à zéro. Le contrôle réutilise la simulation autoritaire et le réseau existants ; le comportement complet du vestiaire et du multijoueur reste à vérifier dans le jeu.
 
 ## Profils climatiques
 
@@ -86,7 +98,7 @@ Les profils sont modifiables dans `Profiles` et `GenericProfile`. `AirNightC`, `
 - Une pièce étanche et suffisamment pressurisée est entretenue si une ventilation en fonctionnement alimente cette même pièce. Une cabine fermée doit être fonctionnelle et suffisamment pressurisée. Une grotte ou une construction ouverte peut faire de l’ombre. Le modèle n’attribue la température intérieure qu’après vérification des conditions d’abri.
 - Le corps et l’enveloppe ont des capacités thermiques de 245 000 et 12 000 J/K. Le modèle prélève jusqu’à 200 W électriques et rejette vers l’enveloppe la chaleur extraite du corps par le refroidissement. À titre d’échelle, une perte corporelle nette et constante de 300 W demande environ 27 minutes pour abaisser le corps de 2 K.
 - Le calcul fonctionne côté autoritaire à 2 Hz, avec des sous-pas d’au plus 0,25 seconde. Ce lot couvre le personnage et son environnement immédiat. La thermique détaillée des blocs et bâtiments, les incendies et les saisons orbitales restent hors périmètre.
-- Le HUD reçoit ses températures et son flux solaire du serveur. Le protocole v2 exige la même révision des deux côtés.
+- Le HUD reçoit ses températures et son flux solaire du serveur. Le protocole v3 exige la même révision des deux côtés.
 
 ## Compatibilité et désinstallation
 

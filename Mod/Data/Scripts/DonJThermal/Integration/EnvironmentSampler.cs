@@ -110,12 +110,13 @@ namespace DonJThermal.Integration
             if (!IsFinite(chest.LengthSquared()))
                 throw new InvalidOperationException("La position du personnage est invalide.");
 
+            bool maintainedShelterVerified;
             var input = new ClimateInputs
             {
                 MetabolicW = RestMetabolicW,
                 WindFactor = 1.0,
                 WeatherSolarTransmission = 1.0,
-                ShelterStatus = _shelter.Detect(character, chest, simulationSeconds)
+                ShelterStatus = _shelter.Detect(character, chest, simulationSeconds, out maintainedShelterVerified)
             };
 
             Vector3D sun = MyVisualScriptLogicProvider.GetSunDirection();
@@ -156,6 +157,7 @@ namespace DonJThermal.Integration
             }
 
             ClimateResult result = ClimateModel.Evaluate(_configuration, input);
+            result.ShelterVerified = maintainedShelterVerified;
             LogContext(character.EntityId, chest, atmosphere, ground, dominantDisk, result);
             return result;
         }

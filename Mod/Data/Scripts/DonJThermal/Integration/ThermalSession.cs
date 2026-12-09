@@ -23,6 +23,7 @@ namespace DonJThermal.Integration
             public double PendingDamage;
             public double DamageInterval;
             public string LastFailure;
+            public readonly SuitChangeTracker SuitChanges = new SuitChangeTracker();
         }
 
         private const ushort SnapshotChannel = 49162;
@@ -147,6 +148,7 @@ namespace DonJThermal.Integration
                     _native.Release(character.EntityId);
                     body.PendingDamage = 0.0;
                     body.DamageInterval = 0.0;
+                    body.SuitChanges.Forget();
                     if (body.LastFailure != exception.Message)
                     {
                         Log("Effets suspendus pour le corps " + character.EntityId + ". " + exception);
@@ -176,6 +178,10 @@ namespace DonJThermal.Integration
             ThermalState before = body.State;
             if (!body.HasState && !_store.TryRestore(player.IdentityId, character.EntityId, out before))
                 before = ThermalSimulation.Initialize();
+
+            var definition = character.Definition;
+            before = body.SuitChanges.Observe(definition == null ? null : definition.Id.SubtypeName,
+                climate.IsMaintainedShelter && climate.ShelterVerified, climate.Sample.AirK, before);
 
             float charge = SuitEnergyAdapter.Read(character);
             double fullChargeJ = _configuration.SuitEnergyEquivalentWh * 3600.0;

@@ -1,0 +1,247 @@
+import importlib.util
+import io
+from pathlib import Path, PurePosixPath
+import struct
+import tempfile
+import unittest
+import xml.etree.ElementTree as ET
+
+import numpy as np
+from PIL import Image
+
+
+ROOT = Path(__file__).resolve().parents[1]
+MOD = ROOT / "Mod"
+SURFACE = MOD / "Textures/DonJVenus/Surface"
+MATERIAL_NAMES = ("Basalt", "Regolith", "Highlands")
+MATERIAL_IDS = {"DonJVenus" + name for name in MATERIAL_NAMES}
+XSI_TYPE = "{http://www.w3.org/2001/XMLSchema-instance}type"
+SPEC = importlib.util.spec_from_file_location("build_venus_surface_assets", ROOT / "tools/build_venus_assets.py")
+BUILDER = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(BUILDER)
+
+
+def local_asset_path(value):
+    path = PurePosixPath(value.replace("\\", "/"))
+    if path.is_absolute() or ".." in path.parts:
+        raise ValueError("La référence doit rester relative au dossier du mod.")
+    return MOD.joinpath(*path.parts)
+
+
+def read_bc7_levels(path):
+    data = Path(path).read_bytes()
+    if len(data) < 148 or data[:4] != b"DDS " or data[84:88] != b"DX10":
+        raise ValueError("Une texture DDS BC7 avec en-tête DX10 est requise.")
+    if struct.unpack_from("<I", data, 4)[0] != 124 or struct.unpack_from("<I", data, 76)[0] != 32:
+        raise ValueError("En-tête DDS invalide.")
+    height, width = struct.unpack_from("<II", data, 12)
+    mip_count = struct.unpack_from("<I", data, 28)[0]
+    texture_format, dimension, flags, array_size, _ = struct.unpack_from("<5I", data, 128)
+    if texture_format not in (98, 99) or dimension != 3 or array_size != 1 or flags & 4:
+        raise ValueError("La texture doit être une image 2D BC7, sans tableau ni cubemap.")
+    if width < 1 or height < 1 or width & (width - 1) or height & (height - 1):
+        raise ValueError("Les dimensions doivent être des puissances de deux.")
+    if mip_count != max(width, height).bit_length():
+        raise ValueError("La chaîne des mipmaps est incomplète.")
+    offset = 148
+    images = []
+    for level in range(mip_count):
+        length = max(1, (width + 3) // 4) * max(1, (height + 3) // 4) * 16
+        if offset + length > len(data):
+            raise ValueError("Les blocs BC7 sont tronqués.")
+        header = bytearray(data[:148])
+        struct.pack_into("<II", header, 12, height, width)
+        struct.pack_into("<I", header, 20, length)
+        struct.pack_into("<I", header, 28, 1)
+        with Image.open(io.BytesIO(header + data[offset:offset + length])) as image:
+            images.append(image.convert("RGBA"))
+        offset += length
+        width, height = max(1, width // 2), max(1, height // 2)
+    if offset != len(data) or images[-1].size != (1, 1):
+        raise ValueError("La chaîne BC7 contient des données superflues ou manque son dernier niveau.")
+    return texture_format, images
+
+
+class VenusSurfaceDefinitionTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        root = ET.parse(MOD / "Data/VenusVoxelMaterials.sbc").getroot()
+        cls.materials = root.findall("VoxelMaterials/VoxelMaterial")
+        cls.planet = ET.parse(MOD / "Data/PlanetGeneratorDefinitions.sbc").getroot().find("Definition")
+
+    def test_materials_are_unique_native_stone_definitions(self):
+        identifiers = [node.findtext("Id/SubtypeId") for node in self.materials]
+        self.assertEqual(len(identifiers), len(MATERIAL_IDS))
+        self.assertEqual(set(identifiers), MATERIAL_IDS)
+        for material in self.materials:
+            with self.subTest(material=material.findtext("Id/SubtypeId")):
+                self.assertEqual(material.get(XSI_TYPE), "MyObjectBuilder_Dx11VoxelMaterialDefinition")
+                self.assertEqual(material.findtext("Id/TypeId"), "VoxelMaterialDefinition")
+                self.assertEqual(material.findtext("MaterialTypeName"), "Rock")
+                self.assertEqual(material.findtext("MinedOre"), "Stone")
+                self.assertGreater(float(material.findtext("MinedOreRatio")), 0.0)
+                self.assertEqual(material.findtext("CanBeHarvested"), "true")
+                for flag in ("SpawnsInAsteroids", "SpawnsFromMeteorites", "IsRare", "IsIndestructible"):
+                    self.assertEqual(material.findtext(flag), "false")
+                self.assertIsNone(material.find("InheritFrom"))
+
+    def test_planet_surface_uses_all_three_dedicated_materials(self):
+        mappings = {int(node.get("Value")): node.get("Material")
+                    for node in self.planet.findall("CustomMaterialTable/Material")}
+        self.assertEqual(mappings, {10: "DonJVenusBasalt", 30: "DonJVenusRegolith", 50: "DonJVenusHighlands"})
+        for tag in ("DefaultSurfaceMaterial", "DefaultSubSurfaceMaterial"):
+            self.assertIn(self.planet.find(tag).get("Material"), MATERIAL_IDS)
+
+    def test_texture_references_resolve_inside_the_mod(self):
+        fields = {"ColorMetal": "cm", "NormalGloss": "ng", "Ext": "add"}
+        for material in self.materials:
+            name = material.findtext("Id/SubtypeId").removeprefix("DonJVenus")
+            for prefix, suffix in fields.items():
+                with self.subTest(material=name, channel=suffix):
+                    required = material.findtext(prefix + "XZnY")
+                    self.assertIsNotNone(required)
+                    self.assertEqual(local_asset_path(required), SURFACE / (name + "_" + suffix + ".dds"))
+                    for node in material:
+                        if node.tag.startswith(prefix) and node.tag != "ExtDetailScale":
+                            self.assertIsNotNone(node.text)
+                            self.assertTrue(local_asset_path(node.text).is_file(), node.text)
+            self.assertEqual(float(material.findtext("ExtDetailScale", "0")), 0.0)
+
+    def test_surface_scatter_is_rock_and_has_matching_textures(self):
+        for material in self.materials:
+            with self.subTest(material=material.findtext("Id/SubtypeId")):
+                self.assertEqual(material.findtext("FoliageType"), "1")
+                self.assertGreater(float(material.findtext("FoliageDensity")), 0.0)
+                colors = material.findall("FoliageColorTextureArray/Color")
+                normals = material.findall("FoliageNormalTextureArray/Normal")
+                self.assertGreater(len(colors), 0)
+                self.assertEqual(len(colors), len(normals))
+                for color, normal in zip(colors, normals):
+                    color_path = local_asset_path(color.text)
+                    normal_path = local_asset_path(normal.text)
+                    self.assertTrue(color_path.is_file())
+                    self.assertTrue(normal_path.is_file())
+                    self.assertEqual(color_path.parent, SURFACE)
+                    self.assertEqual(normal_path.parent, SURFACE)
+                    self.assertEqual(color_path.name.replace("_cm.dds", "_ng.dds"), normal_path.name)
+                self.assertIsNone(material.find("FoliageTextureArray1"))
+                self.assertIsNone(material.find("FoliageTextureArray2"))
+        self.assertIsNone(self.planet.find("AnimalSpawnInfo"))
+        self.assertIsNone(self.planet.find("InheritFrom"))
+
+    def test_surface_detail_uses_available_native_geometry(self):
+        detail = self.planet.find("SurfaceDetail")
+        self.assertIsNotNone(detail)
+        self.assertEqual(detail.findtext("Texture").replace("\\", "/"),
+                         "Data/PlanetDataFiles/Extra/material_detail_4")
+        self.assertEqual(float(detail.findtext("Size")), 96.0)
+        self.assertEqual(float(detail.findtext("Scale")), 2.5)
+        slope = detail.find("Slope")
+        self.assertEqual(float(slope.get("Min")), 0.0)
+        self.assertEqual(float(slope.get("Max")), 80.0)
+        transition = float(detail.findtext("Transition"))
+        self.assertGreaterEqual(transition, 0.05)
+        self.assertLessEqual(transition, 0.2)
+        values = np.cos(np.radians(np.array([0.0, transition, 80.0 - transition, 80.0], dtype=np.float32)))
+        self.assertGreater(float(values[0] - values[1]), 0.0)
+        self.assertGreater(float(values[2] - values[3]), 0.0)
+
+
+class VenusSurfaceTextureTests(unittest.TestCase):
+    def test_all_surface_textures_match_engine_arrays_and_channels(self):
+        for name in MATERIAL_NAMES:
+            for suffix in ("cm", "ng", "add"):
+                with self.subTest(material=name, channel=suffix):
+                    texture_format, images = read_bc7_levels(SURFACE / (name + "_" + suffix + ".dds"))
+                    self.assertEqual(texture_format, 98 if suffix == "ng" else 99)
+                    self.assertEqual(images[0].size, (2048, 2048))
+                    self.assertEqual(len(images), 12)
+                    for level, image in enumerate(images):
+                        with self.subTest(level=level):
+                            pixels = np.asarray(image)
+                            if suffix == "cm":
+                                self.assertLessEqual(int(pixels[:, :, 3].max()), 1)
+                                self.assertGreater(float(pixels[:, :, :3].mean()), 12.0)
+                            elif suffix == "ng":
+                                normals = pixels[:, :, :3].astype(np.float32) / 127.5 - 1.0
+                                lengths = np.linalg.norm(normals, axis=2)
+                                length_errors = np.abs(lengths - 1.0)
+                                self.assertGreater(float(lengths.min()), 0.5)
+                                self.assertLess(float(lengths.max()), 1.5)
+                                self.assertLessEqual(float(np.sqrt(np.mean(length_errors ** 2))), 0.03)
+                                self.assertLessEqual(float(np.quantile(length_errors, 0.99)), 0.1)
+                                self.assertLessEqual(int(pixels[:, :, 3].max()), 128)
+                                self.assertGreater(int(pixels[:, :, 2].min()), 127)
+                            else:
+                                self.assertLessEqual(int(pixels[:, :, 1].max()), 1)
+                                self.assertGreaterEqual(int(pixels[:, :, 2].min()), 254)
+                                self.assertLessEqual(int(pixels[:, :, 3].max()), 1)
+                                self.assertGreater(float(pixels[:, :, 0].mean()), 128.0)
+                                self.assertGreaterEqual(float(np.quantile(pixels[:, :, 0], 0.75)), 180.0)
+
+
+class VenusSurfaceBuilderTests(unittest.TestCase):
+    def test_authored_normal_vectors_and_mips_are_unit_length_before_compression(self):
+        for name in MATERIAL_NAMES:
+            image = BUILDER.surface_maps(name, size=64)["ng"]
+            while True:
+                with self.subTest(material=name, size=image.size):
+                    pixels = np.asarray(image)
+                    normals = pixels[:, :, :3].astype(np.float32) / 127.5 - 1.0
+                    np.testing.assert_allclose(np.linalg.norm(normals, axis=2), 1.0, atol=0.01)
+                    self.assertGreater(int(pixels[:, :, 2].min()), 127)
+                if image.size == (1, 1):
+                    break
+                image = BUILDER.resize_material_mip(image, "normal")
+
+    def test_color_mips_average_light_without_using_metalness_as_transparency(self):
+        pixels = np.zeros((8, 8, 4), dtype=np.uint8)
+        checker = (np.indices((8, 8)).sum(axis=0) % 2).astype(np.uint8) * 255
+        pixels[:, :, :3] = checker[:, :, None]
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "color.dds"
+            BUILDER.save_bc7_mipmaps(Image.fromarray(pixels), path, "color")
+            texture_format, images = read_bc7_levels(path)
+            self.assertEqual(texture_format, 99)
+            self.assertEqual(len(images), 4)
+            for image in images:
+                self.assertLessEqual(image.getextrema()[3][1], 1)
+            np.testing.assert_allclose(np.asarray(images[-1])[0, 0, :3], [188, 188, 188], atol=3)
+
+    def test_normal_mips_renormalize_vectors_and_preserve_gloss(self):
+        pixels = np.empty((8, 8, 4), dtype=np.uint8)
+        pixels[:, :, 0] = np.where(np.indices((8, 8)).sum(axis=0) % 2, 204, 51)
+        pixels[:, :, 1] = 128
+        pixels[:, :, 2] = 230
+        pixels[:, :, 3] = 42
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "normal.dds"
+            BUILDER.save_bc7_mipmaps(Image.fromarray(pixels), path, "normal")
+            texture_format, images = read_bc7_levels(path)
+            self.assertEqual(texture_format, 98)
+            for image in images:
+                decoded = np.asarray(image)
+                normals = decoded[:, :, :3].astype(np.float32) / 127.5 - 1.0
+                np.testing.assert_allclose(np.linalg.norm(normals, axis=2), 1.0, atol=0.03)
+                np.testing.assert_allclose(decoded[:, :, 3], 42, atol=2)
+            self.assertGreaterEqual(images[-1].getpixel((0, 0))[2], 253)
+
+    def test_extension_mips_preserve_nonemissive_material_channels(self):
+        pixels = np.zeros((8, 8, 4), dtype=np.uint8)
+        pixels[:, :, 0] = (np.indices((8, 8)).sum(axis=0) % 2).astype(np.uint8) * 255
+        pixels[:, :, 2] = 255
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "extension.dds"
+            BUILDER.save_bc7_mipmaps(Image.fromarray(pixels), path, "extension")
+            texture_format, images = read_bc7_levels(path)
+            self.assertEqual(texture_format, 99)
+            for image in images:
+                red, green, blue, alpha = image.getextrema()
+                self.assertLessEqual(green[1], 1)
+                self.assertGreaterEqual(blue[0], 254)
+                self.assertLessEqual(alpha[1], 1)
+            self.assertAlmostEqual(images[-1].getpixel((0, 0))[0], 188, delta=3)
+
+
+if __name__ == "__main__":
+    unittest.main()

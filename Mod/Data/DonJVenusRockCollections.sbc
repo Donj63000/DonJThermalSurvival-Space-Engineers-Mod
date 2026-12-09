@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <Definition xsi:type="MyObjectBuilder_VoxelMaterialModifierDefinition">
+    <Id Type="MyObjectBuilder_VoxelMaterialModifierDefinition" Subtype="DonJVenusBasaltRockMaterial" />
+    <Options>
+      <Option Chance="1">
+        <Change From="Stone" To="DonJVenusBasalt" />
+        <Change From="MoonRocks" To="DonJVenusBasalt" />
+        <Change From="MoonSoil" To="DonJVenusBasalt" />
+      </Option>
+    </Options>
+  </Definition>
+  <Definition xsi:type="MyObjectBuilder_VoxelMaterialModifierDefinition">
+    <Id Type="MyObjectBuilder_VoxelMaterialModifierDefinition" Subtype="DonJVenusHighlandRockMaterial" />
+    <Options>
+      <Option Chance="1">
+        <Change From="Stone" To="DonJVenusHighlands" />
+        <Change From="MoonRocks" To="DonJVenusHighlands" />
+        <Change From="MoonSoil" To="DonJVenusHighlands" />
+      </Option>
+    </Options>
+  </Definition>
+  <Definition xsi:type="VR.EI.VoxelMapCollection">
+    <Id Type="MyObjectBuilder_VoxelMapCollectionDefinition" Subtype="DonJVenusBasaltSmallRocks" />
+    <Modifier>DonJVenusBasaltRockMaterial</Modifier>
+    <Storage Storage="stone_smallstone" Probability="0.6" />
+    <Storage Storage="moonrocks_smallstone" Probability="0.4" />
+  </Definition>
+  <Definition xsi:type="VR.EI.VoxelMapCollection">
+    <Id Type="MyObjectBuilder_VoxelMapCollectionDefinition" Subtype="DonJVenusBasaltMediumRocks" />
+    <Modifier>DonJVenusBasaltRockMaterial</Modifier>
+    <Storage Storage="stone_mediumstone" Probability="0.65" />
+    <Storage Storage="moonrocks_mediumstone" Probability="0.35" />
+  </Definition>
+  <Definition xsi:type="VR.EI.VoxelMapCollection">
+    <Id Type="MyObjectBuilder_VoxelMapCollectionDefinition" Subtype="DonJVenusBasaltLargeRocks" />
+    <Modifier>DonJVenusBasaltRockMaterial</Modifier>
+    <Storage Storage="stone_largestone" Probability="0.75" />
+    <Storage Storage="moonrocks_largestone" Probability="0.25" />
+  </Definition>
+  <Definition xsi:type="VR.EI.VoxelMapCollection">
+    <Id Type="MyObjectBuilder_VoxelMapCollectionDefinition" Subtype="DonJVenusHighlandSmallRocks" />
+    <Modifier>DonJVenusHighlandRockMaterial</Modifier>
+    <Storage Storage="stone_smallstone" Probability="0.4" />
+    <Storage Storage="moonrocks_smallstone" Probability="0.6" />
+  </Definition>
+  <Definition xsi:type="VR.EI.VoxelMapCollection">
+    <Id Type="MyObjectBuilder_VoxelMapCollectionDefinition" Subtype="DonJVenusHighlandMediumRocks" />
+    <Modifier>DonJVenusHighlandRockMaterial</Modifier>
+    <Storage Storage="stone_mediumstone" Probability="0.4" />
+    <Storage Storage="moonrocks_mediumstone" Probability="0.6" />
+  </Definition>
+  <Definition xsi:type="VR.EI.VoxelMapCollection">
+    <Id Type="MyObjectBuilder_VoxelMapCollectionDefinition" Subtype="DonJVenusHighlandLargeRocks" />
+    <Modifier>DonJVenusHighlandRockMaterial</Modifier>
+    <Storage Storage="stone_largestone" Probability="0.5" />
+    <Storage Storage="moonrocks_largestone" Probability="0.5" />
+  </Definition>
+</Definitions>

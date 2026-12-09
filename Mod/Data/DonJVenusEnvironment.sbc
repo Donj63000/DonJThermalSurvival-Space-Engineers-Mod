@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <Definition xsi:type="VR.ProceduralWorldEnvironment">
+    <Id Type="MyObjectBuilder_ProceduralWorldEnvironment" Subtype="DonJVenusEnvironment" />
+    <SectorSize>200</SectorSize>
+    <ItemsPerSqMeter>0.0034</ItemsPerSqMeter>
+    <MaxSyncLod>0</MaxSyncLod>
+    <ItemTypes>
+      <Item Name="VoxelMap">
+        <LodFrom>0</LodFrom>
+        <LodTo>-1</LodTo>
+        <Provider Type="MyObjectBuilder_ProceduralEnvironmentModuleDefinition" Subtype="Memory" />
+        <Proxy Type="MyObjectBuilder_EnvironmentModuleProxyDefinition" Subtype="VoxelMap" />
+      </Item>
+    </ItemTypes>
+    <EnvironmentMappings>
+      <Mapping>
+        <Material>DonJVenusBasalt</Material>
+        <Biome>0</Biome>
+        <Item Type="VoxelMap" Subtype="DonJVenusBasaltSmallRocks" Density="0.025" />
+        <Item Type="VoxelMap" Subtype="DonJVenusBasaltMediumRocks" Density="0.003" />
+        <Item Type="VoxelMap" Subtype="DonJVenusBasaltLargeRocks" Density="0.00015" />
+        <Height Min="0" Max="1" />
+        <Latitude Min="0" Max="90" Mirror="true" />
+        <Longitude Min="-180" Max="180" />
+        <Slope Min="0" Max="50" />
+      </Mapping>
+      <Mapping>
+        <Material>DonJVenusRegolith</Material>
+        <Biome>0</Biome>
+        <Item Type="VoxelMap" Subtype="DonJVenusBasaltSmallRocks" Density="0.016" />
+        <Item Type="VoxelMap" Subtype="DonJVenusBasaltMediumRocks" Density="0.0015" />
+        <Item Type="VoxelMap" Subtype="DonJVenusBasaltLargeRocks" Density="0.00008" />
+        <Height Min="0" Max="1" />
+        <Latitude Min="0" Max="90" Mirror="true" />
+        <Longitude Min="-180" Max="180" />
+        <Slope Min="0" Max="45" />
+      </Mapping>
+      <Mapping>
+        <Material>DonJVenusHighlands</Material>
+        <Biome>0</Biome>
+        <Item Type="VoxelMap" Subtype="DonJVenusHighlandSmallRocks" Density="0.045" />
+        <Item Type="VoxelMap" Subtype="DonJVenusHighlandMediumRocks" Density="0.004" />
+        <Item Type="VoxelMap" Subtype="DonJVenusHighlandLargeRocks" Density="0.0002" />
+        <Height Min="0" Max="1" />
+        <Latitude Min="0" Max="90" Mirror="true" />
+        <Longitude Min="-180" Max="180" />
+        <Slope Min="0" Max="55" />
+      </Mapping>
+    </EnvironmentMappings>
+  </Definition>
+</Definitions>

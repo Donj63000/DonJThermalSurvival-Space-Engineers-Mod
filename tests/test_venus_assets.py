@@ -84,7 +84,7 @@ class VenusAssetsTests(unittest.TestCase):
                 cls.materials[face] = np.asarray(image).copy()
 
     def test_assets_match_manifest(self):
-        self.assertEqual(len(self.manifest["assets"]), 15)
+        self.assertEqual(len(self.manifest["assets"]), 24)
         for asset in self.manifest["assets"]:
             with self.subTest(path=asset["path"]):
                 path = MOD / asset["path"]
@@ -165,8 +165,11 @@ class VenusAssetsTests(unittest.TestCase):
         definition = self.definition
         self.assertEqual(definition.findtext("Atmosphere/Breathable"), "false")
         self.assertEqual(float(definition.findtext("Atmosphere/OxygenDensity")), 0.0)
-        self.assertEqual(float(definition.findtext("SectorDensity")), 0.0)
-        self.assertFalse(list(definition.find("EnvironmentItems")))
+        environment = definition.find("Environment")
+        self.assertIsNotNone(environment)
+        self.assertEqual(environment.get("Type"), "ProceduralWorldEnvironment")
+        self.assertEqual(environment.get("Subtype"), "DonJVenusEnvironment")
+        self.assertIsNone(definition.find("EnvironmentItems"))
         self.assertIsNone(definition.find("InheritFrom"))
         self.assertIsNone(definition.find("AnimalSpawnInfo"))
         maps = definition.find("PlanetMaps")

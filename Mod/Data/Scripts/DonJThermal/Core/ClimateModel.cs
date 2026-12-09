@@ -48,6 +48,7 @@ namespace DonJThermal.Core
         public bool SunVisible;
         public string ProfileSubtypeId;
         public ShelterStatus ShelterStatus;
+        public bool ShelterVerified;
         public bool IsVenusAtmosphere;
         public double PressurePa;
 

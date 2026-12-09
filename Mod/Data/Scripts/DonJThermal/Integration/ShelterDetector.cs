@@ -24,8 +24,10 @@ namespace DonJThermal.Integration
             _configuration = configuration;
         }
 
-        public ShelterStatus Detect(IMyCharacter character, Vector3D position, double simulationSeconds)
+        public ShelterStatus Detect(IMyCharacter character, Vector3D position, double simulationSeconds,
+            out bool maintainedShelterVerified)
         {
+            maintainedShelterVerified = false;
             var cockpit = character.Parent as IMyCockpit;
             if (cockpit != null)
             {
@@ -38,6 +40,7 @@ namespace DonJThermal.Integration
                     ShelterStatus cabin = cockpit.IsWorking && definition.OxygenCapacity > 0.0f
                         && IsPressurized(cockpit.OxygenFilledRatio)
                         ? ShelterStatus.Maintained : ShelterStatus.Exterior;
+                    maintainedShelterVerified = cabin == ShelterStatus.Maintained;
                     return Remember(character.EntityId, cockpit.EntityId, cabin, simulationSeconds);
                 }
             }
@@ -79,7 +82,10 @@ namespace DonJThermal.Integration
 
                 if (room.IsAirtight && IsPressurized(room.OxygenLevel(grid.GridSize))
                     && HasWorkingVentInRoom(grid, gas, room))
+                {
+                    maintainedShelterVerified = true;
                     return Remember(character.EntityId, grid.EntityId, ShelterStatus.Maintained, simulationSeconds);
+                }
             }
 
             if (uncertainGrid == 0)

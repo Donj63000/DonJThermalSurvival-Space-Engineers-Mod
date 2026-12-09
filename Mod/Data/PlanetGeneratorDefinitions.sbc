@@ -6,23 +6,29 @@
       <SubtypeId>DonJVenus</SubtypeId>
     </Id>
     <DisplayName>Vénus</DisplayName>
-    <Description>Vénus : reliefs Magellan, atmosphère de dioxyde de carbone, nuages opaques et climat extrême.</Description>
+    <Description>Vénus : reliefs Magellan, plaines basaltiques fracturées, rochers, brume ambrée et nuages opaques.</Description>
     <FolderName>DonJVenus</FolderName>
     <PlanetMaps Material="true" Ores="false" Biome="true" Occlusion="false" />
     <HillParams Min="-0.000495785820525533" Max="0.001983143282102132" />
     <SurfaceGravity>0.904179409</SurfaceGravity>
     <GravityFalloffPower>2</GravityFalloffPower>
-    <DefaultSurfaceMaterial Material="MoonRocks" MaxDepth="6" />
-    <DefaultSubSurfaceMaterial Material="Stone" />
+    <DefaultSurfaceMaterial Material="DonJVenusBasalt" MaxDepth="6" />
+    <DefaultSubSurfaceMaterial Material="DonJVenusBasalt" />
     <CustomMaterialTable>
-      <Material Material="MoonRocks" Value="10" MaxDepth="6" />
-      <Material Material="MoonSoil" Value="30" MaxDepth="1" />
-      <Material Material="Stone" Value="50" MaxDepth="12" />
+      <Material Material="DonJVenusBasalt" Value="10" MaxDepth="6" />
+      <Material Material="DonJVenusRegolith" Value="30" MaxDepth="1" />
+      <Material Material="DonJVenusHighlands" Value="50" MaxDepth="12" />
     </CustomMaterialTable>
     <MaterialsMinDepth Min="1" Max="1" />
     <MaterialsMaxDepth Min="12" Max="12" />
-    <SectorDensity>0</SectorDensity>
-    <EnvironmentItems />
+    <SurfaceDetail>
+      <Texture>Data/PlanetDataFiles/Extra/material_detail_4</Texture>
+      <Size>96</Size>
+      <Scale>2.5</Scale>
+      <Slope Min="0" Max="80" />
+      <Transition>0.1</Transition>
+    </SurfaceDetail>
+    <Environment Type="ProceduralWorldEnvironment" Subtype="DonJVenusEnvironment" />
     <HasAtmosphere>true</HasAtmosphere>
     <Atmosphere>
       <Breathable>false</Breathable>
@@ -32,6 +38,7 @@
       <MaxWindSpeed>1</MaxWindSpeed>
     </Atmosphere>
     <DefaultSurfaceTemperature>ExtremeHot</DefaultSurfaceTemperature>
+    <PersistentWeather>DonJVenusHaze</PersistentWeather>
     <AtmosphereSettings>
       <RayleighScattering>
         <X>14</X>
@@ -40,20 +47,30 @@
       </RayleighScattering>
       <MieScattering>50</MieScattering>
       <MieColorScattering>
-        <X>32</X>
-        <Y>48</Y>
-        <Z>90</Z>
+        <X>28</X>
+        <Y>55</Y>
+        <Z>180</Z>
       </MieColorScattering>
       <RayleighHeight>9</RayleighHeight>
       <RayleighHeightSpace>9</RayleighHeightSpace>
       <RayleighTransitionModifier>1</RayleighTransitionModifier>
       <MieHeight>100</MieHeight>
-      <MieG>0.85</MieG>
+      <MieG>0.45</MieG>
       <Intensity>12</Intensity>
       <FogIntensity>3</FogIntensity>
       <SeaLevelModifier>0.9894445072</SeaLevelModifier>
       <AtmosphereTopModifier>0.5808721109</AtmosphereTopModifier>
       <Scale>1</Scale>
+      <SunColor>
+        <X>1</X>
+        <Y>0.76</Y>
+        <Z>0.38</Z>
+      </SunColor>
+      <SunSpecularColor>
+        <X>0.8</X>
+        <Y>0.58</Y>
+        <Z>0.24</Z>
+      </SunSpecularColor>
     </AtmosphereSettings>
     <CloudLayers>
       <CloudLayer>
