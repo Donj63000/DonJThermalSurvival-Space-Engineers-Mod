@@ -1,28 +1,50 @@
-# DonJ Thermal Survival (Space Engineers mod)
+<div align="center">
+  <h1>DonJ Thermal Survival</h1>
+  <p><strong>La survie thermique dans Space Engineers 1</strong></p>
+  <img src="docs/images/venus-cover.webp" width="100%" alt="Un astronaute domine une plaine de basalte sous la brume ambrée de Vénus.">
+  <p><sub>Illustration conceptuelle de Vénus</sub></p>
+  <p>
+    <strong><a href="https://github.com/Donj63000/DonJThermalSurvival-Space-Engineers-Mod/archive/refs/heads/main.zip">Télécharger le mod</a></strong>
+    · <a href="#installer-sur-une-copie-de-monde">Installation</a>
+    · <a href="#v%C3%A9nus">Vénus</a>
+    · <a href="#r%C3%A9gler-un-monde">Réglages</a>
+  </p>
+</div>
 
-DonJ Thermal Survival simule l’évolution thermique du personnage dans **Space Engineers 1**. Le HUD indique la température de l’air, une estimation de la surface locale, l’équilibre passif estimé ainsi que les températures de la combinaison et du corps. Le chauffage et le refroidissement puisent dans la batterie de la combinaison. Quand la charge s’épuise, les échanges passifs continuent et la température corporelle évolue progressivement.
+## En jeu
 
-La version de référence est **Space Engineers 1.211.019 sur Steam, build 26815036**. Le paquet cible une partie locale en **Survie** avec le HUD standard. Les essais effectivement réalisés et leurs limites figurent dans [le relevé de validation](docs/Validation.md). Le multijoueur et le serveur dédié sont **NON VALIDÉS**.
+- **Surveillez votre température.** Le HUD affiche en °C l’air, la surface estimée, l’équilibre passif, la combinaison et le corps.
+- **Gérez la batterie de la combinaison.** Elle alimente le chauffage et le refroidissement. Une fois la charge épuisée, les échanges passifs continuent et la température corporelle évolue progressivement.
+- **Explorez Vénus.** Le générateur `DonJVenus` associe les reliefs Magellan à un sol basaltique et à une atmosphère ambrée.
 
 ## Installer sur une copie de monde
 
-1. Téléchargez **Source code (zip)** dans la [dernière version GitHub](https://github.com/Donj63000/DonJThermalSurvival-Space-Engineers-Mod/releases/latest) et extrayez l’archive.
-2. Ouvrez PowerShell 7 à la racine du dossier extrait. Générez le HUD adapté au mod depuis votre installation Steam. Ajustez `$jeu` si votre bibliothèque Steam se trouve ailleurs.
+La version de référence est **Space Engineers 1.211.019 sur Steam (build 26815036)**, en **Survie locale** avec le HUD standard. Le multijoueur et le serveur dédié restent à valider. [Relevé de validation](docs/Validation.md)
+
+1. **Téléchargez et extrayez l’archive** de la branche `main` pour accéder à Vénus. [Archive ZIP](https://github.com/Donj63000/DonJThermalSurvival-Space-Engineers-Mod/archive/refs/heads/main.zip) · [Versions numérotées](https://github.com/Donj63000/DonJThermalSurvival-Space-Engineers-Mod/releases)
+2. **Générez le HUD** depuis PowerShell 7, à la racine du dossier extrait. Ajustez `$jeu` si votre bibliothèque Steam se trouve ailleurs.
 
    ```powershell
    $jeu = 'C:\Program Files (x86)\Steam\steamapps\common\SpaceEngineers'
    pwsh -NoProfile -File .\tools\Build-HudOverride.ps1 -GameRoot $jeu -GameVersion '1.211.019'
    ```
 
-3. Copiez le contenu du dossier `Mod` dans `%APPDATA%\SpaceEngineers\Mods\DonJThermalSurvival`. Vérifiez que `Data\Hud\Default.sbc` et `Data\Scripts` se trouvent sous `DonJThermalSurvival`. Le jeu compile les scripts C# au chargement. [Guide des mods locaux de Keen](https://www.spaceengineersgame.com/modding-guides/modding/)
-4. Dans Space Engineers, créez un monde de test ou utilisez **Enregistrer sous** pour créer une copie d’une sauvegarde. Sélectionnez **Survie**, puis ajoutez `DonJThermalSurvival` dans la liste des **Mods** actifs et chargez le monde. [Écran de chargement dans le wiki officiel](https://spaceengineers.wiki.gg/wiki/Load_screen)
-5. Vérifiez que le panneau thermique et l’indicateur d’oxygène apparaissent sur le HUD. Passez du Soleil à l’ombre pour observer la variation du rayonnement direct et la réaction progressive de la combinaison et du corps.
+3. **Installez le mod.** Copiez le contenu du dossier `Mod` dans `%APPDATA%\SpaceEngineers\Mods\DonJThermalSurvival`. Vérifiez que `Data\Hud\Default.sbc` et `Data\Scripts` se trouvent sous `DonJThermalSurvival`. Le jeu compile les scripts C# au chargement. [Guide des mods locaux de Keen](https://www.spaceengineersgame.com/modding-guides/modding/)
+4. **Activez le mod en Survie.** Créez un monde de test ou utilisez **Enregistrer sous** pour créer une copie d’une sauvegarde. Sélectionnez **Survie**, ajoutez `DonJThermalSurvival` aux **Mods** actifs et chargez le monde. [Écran de chargement dans le wiki officiel](https://spaceengineers.wiki.gg/wiki/Load_screen)
+5. **Vérifiez le HUD.** Le panneau thermique et l’indicateur d’oxygène doivent apparaître. Passez du Soleil à l’ombre pour observer la variation du rayonnement direct et la réaction progressive de la combinaison et du corps.
 
 DonJ Thermal Survival est un mod indépendant pour *Space Engineers*, jeu de Keen Software House. Le générateur adapte localement la définition du HUD standard de Keen. [Conditions de Keen](https://www.spaceengineersgame.com/eula/)
 
-### Vénus
+## Vénus
 
-Le générateur `DonJVenus` ajoute les reliefs Magellan, trois matériaux basaltiques dédiés, des dalles fissurées, des galets géométriques, des rochers physiques et une brume ambrée permanente. Les nuages opaques restent visibles depuis l'espace. Une nouvelle instance de la planète est nécessaire pour évaluer l'ensemble des changements de terrain et de météo ; une planète déjà sauvegardée peut conserver ses anciennes données. Le diamètre conseillé pour cette restitution est **120 km**. Les petits galets utilisent le réglage graphique de densité des détails/de l'herbe, même si Vénus n'a aucune végétation. [Installation, ressources et limites de la restitution](docs/Venus.md)
+Le générateur `DonJVenus` ajoute les reliefs Magellan, trois matériaux basaltiques dédiés, des dalles fissurées, des galets géométriques, des rochers physiques et une brume ambrée permanente. Les nuages opaques restent visibles depuis l’espace.
+
+> [!TIP]
+> Créez une nouvelle planète `DonJVenus` de **120 km de diamètre** pour observer les changements de terrain et de météo. Un monde peut conserver les anciennes données d’une planète déjà créée. Pour afficher les petits galets, réglez la densité graphique des détails et de l’herbe au-dessus de zéro.
+
+[Guide de Vénus, sources et limites du rendu](docs/Venus.md)
+
+## HUD et combinaison
 
 ### Lire le HUD
 
