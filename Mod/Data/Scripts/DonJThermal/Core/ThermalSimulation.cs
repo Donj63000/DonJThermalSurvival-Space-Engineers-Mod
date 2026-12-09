@@ -26,6 +26,14 @@ namespace DonJThermal.Core
         public static ThermalInterval Advance(ThermalState state, ThermalSample sample, double seconds,
             double availableElectricalJ)
         {
+            return Advance(state, sample, seconds, availableElectricalJ, SuitThermalProfile.Standard);
+        }
+
+        public static ThermalInterval Advance(ThermalState state, ThermalSample sample, double seconds,
+            double availableElectricalJ, SuitThermalProfile suit)
+        {
+            if (suit == null)
+                throw new ArgumentNullException("suit");
             ThermalLimits.Require(seconds, 0.000001, SamplingIntervalSeconds, "seconds");
             ThermalLimits.Require(availableElectricalJ, 0.0, 1e12, "availableElectricalJ");
 
@@ -37,15 +45,15 @@ namespace DonJThermal.Core
             {
                 ThermalState before = result.State;
                 double remainingJ = availableElectricalJ - result.ElectricalJ;
-                ThermalStep step = ThermalKernel.Advance(before, sample, dt, remainingJ);
+                ThermalStep step = ThermalKernel.Advance(before, sample, dt, remainingJ, suit);
 
                 // L'arrondi du noyau peut dépasser d'un ulp le budget presque épuisé.
                 if (step.ElectricalJ > remainingJ || result.ElectricalJ + step.ElectricalJ > availableElectricalJ)
-                    step = ThermalKernel.Advance(before, sample, dt, remainingJ * (1.0 - 1e-14));
+                    step = ThermalKernel.Advance(before, sample, dt, remainingJ * (1.0 - 1e-14), suit);
 
                 if (step.ElectricalJ > 0.0)
                 {
-                    ThermalStep passive = ThermalKernel.Advance(before, sample, dt, 0.0);
+                    ThermalStep passive = ThermalKernel.Advance(before, sample, dt, 0.0, suit);
                     result.HeatingActive |= step.State.CoreK > passive.State.CoreK;
                     result.CoolingActive |= step.State.CoreK < passive.State.CoreK;
                 }

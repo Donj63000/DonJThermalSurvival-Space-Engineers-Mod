@@ -1,6 +1,7 @@
 using System;
 using Sandbox.Game;
 using VRage.Game.ModAPI;
+using DonJThermal.Core;
 
 namespace DonJThermal.Integration
 {
@@ -38,6 +39,21 @@ namespace DonJThermal.Integration
             if (after > before || Math.Abs(after - target) > 2e-7)
                 throw new InvalidOperationException("Le débit de la batterie n'a pas été confirmé.");
             return true;
+        }
+
+        public static float TransferCapacity(IMyPlayer player, IMyCharacter character, float before,
+            double previousMultiplier, double nextMultiplier)
+        {
+            if (player.Character != character || Read(character) != before)
+                throw new InvalidOperationException("Batterie ou personnage modifié pendant le changement de tenue.");
+            float target = (float)SuitEnergyCapacity.TransferCharge(before, previousMultiplier, nextMultiplier);
+            if (target == before)
+                return before;
+            MyVisualScriptLogicProvider.SetPlayersEnergyLevel(player.IdentityId, target);
+            float after = Read(character);
+            if (after == before || Math.Abs(after - target) > 2e-7)
+                throw new InvalidOperationException("Le changement de capacité de la batterie n'a pas été confirmé.");
+            return after;
         }
     }
 }

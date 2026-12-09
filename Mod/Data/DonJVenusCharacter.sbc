@@ -1,0 +1,309 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <Characters>
+    <Character>
+      <Id>
+        <TypeId>MyObjectBuilder_Character</TypeId>
+        <SubtypeId>DonJVenusReinforcedSuit</SubtypeId>
+      </Id>
+      <Name>DonJVenusReinforcedSuit</Name>
+      <Icon>Textures\GUI\Icons\DonJVenusReinforcedSuit.dds</Icon>
+      <Model>Models\Characters\DonJVenusReinforcedSuit\DonJVenusReinforcedSuit.mwm</Model>
+      <Gender>Male</Gender>
+      <Mass>220</Mass>
+      <ReflectorTexture>Textures\Lights\reflector.dds</ReflectorTexture>
+      <LeftGlare>GlareHeadlight</LeftGlare>
+      <RightGlare>GlareHeadlight</RightGlare>
+      <LightGlareSize>0.02</LightGlareSize>
+      <Skeleton>Humanoid</Skeleton>
+      <AnimationController>Default_Astronaut</AnimationController>
+      <FootprintDecal>Footprint</FootprintDecal>
+      <FootprintMirroredDecal>Footprintmirrored</FootprintMirroredDecal>
+      <EnabledComponents>RagdollComponent InventorySpawnComponent</EnabledComponents>
+      <EnableSpawnInventoryAsContainer>true</EnableSpawnInventoryAsContainer>
+      <InventorySpawnContainerId>
+        <TypeId>InventoryBagEntity</TypeId>
+        <SubtypeId>AstronautBackpack</SubtypeId>
+      </InventorySpawnContainerId>
+      <Inventory>
+        <InventoryVolume>0.4</InventoryVolume>
+      </Inventory>
+      <SpawnInventoryOnBodyRemoval>true</SpawnInventoryOnBodyRemoval>
+      <LootingTime>30</LootingTime>
+      <UsesAtmosphereDetector>true</UsesAtmosphereDetector>
+      <UsesReverbDetector>true</UsesReverbDetector>
+      <UseOnlyWalking>true</UseOnlyWalking>
+      <MaxSlope>45</MaxSlope>
+      <MaxSprintSpeed>1.8</MaxSprintSpeed>
+      <MaxRunSpeed>1.8</MaxRunSpeed>
+      <MaxBackrunSpeed>1.4</MaxBackrunSpeed>
+      <MaxRunStrafingSpeed>1.4</MaxRunStrafingSpeed>
+      <MaxWalkSpeed>1.8</MaxWalkSpeed>
+      <MaxBackwalkSpeed>1.4</MaxBackwalkSpeed>
+      <MaxWalkStrafingSpeed>1.4</MaxWalkStrafingSpeed>
+      <MaxCrouchWalkSpeed>1.0</MaxCrouchWalkSpeed>
+      <MaxCrouchBackwalkSpeed>0.8</MaxCrouchBackwalkSpeed>
+      <MaxCrouchStrafingSpeed>0.8</MaxCrouchStrafingSpeed>
+      <CharacterHeadSize>0.4</CharacterHeadSize>
+      <HeadBone>HeadDummy</HeadBone>
+      <Camera3rdBone>ThirdCameraDummy</Camera3rdBone>
+      <LeftHandIKStartBone>SE_RigLUpperarm</LeftHandIKStartBone>
+      <LeftHandIKEndBone>SE_RigLPalm</LeftHandIKEndBone>
+      <RightHandIKStartBone>SE_RigRUpperarm</RightHandIKStartBone>
+      <RightHandIKEndBone>SE_RigRPalm</RightHandIKEndBone>
+      <WeaponBone>SE_RigR_Weapon_pin</WeaponBone>
+      <LeftHandItemBone>SE_RigL_Weapon_pin</LeftHandItemBone>
+      <RightHandItemBone>SE_RigR_Weapon_pin</RightHandItemBone>
+      <LeftForearmBone>SE_RigLForearm1</LeftForearmBone>
+      <LeftUpperarmBone>SE_RigLUpperarm</LeftUpperarmBone>
+      <RightForearmBone>SE_RigRForearm1</RightForearmBone>
+      <RightUpperarmBone>SE_RigRUpperarm</RightUpperarmBone>
+      <SpineBone>SE_RigSpine1</SpineBone>
+      <BendMultiplier1st>-0.3</BendMultiplier1st>
+      <BendMultiplier3rd>-0.4</BendMultiplier3rd>
+      <LeftLightBone>LeftLightDummy</LeftLightBone>
+      <RightLightBone>RightLightDummy</RightLightBone>
+      <LightOffset>
+        <X>0.0</X>
+        <Y>0.15</Y>
+        <Z>0</Z>
+      </LightOffset>
+      <MaterialsDisabledIn1st>
+        <Material>DonJVenusHelmet</Material>
+        <Material>DonJVenusVisor</Material>
+        <Material>DonJVenusCollar</Material>
+        <Material>DonJVenusLightsHead</Material>
+      </MaterialsDisabledIn1st>
+      <OxygenConsumption>0.063</OxygenConsumption>
+      <OxygenConsumptionMultiplier>1</OxygenConsumptionMultiplier>
+      <OxygenSuitRefillTime>10000</OxygenSuitRefillTime>
+      <MinOxygenLevelForSuitRefill>0.75</MinOxygenLevelForSuitRefill>
+      <PressureLevelForLowDamage>0.5</PressureLevelForLowDamage>
+      <DamageAmountAtZeroPressure>7</DamageAmountAtZeroPressure>
+      <NeedsOxygen>false</NeedsOxygen>
+      <SuitResourceStorage>
+        <Resource>
+          <Id>
+            <TypeId>GasProperties</TypeId>
+            <SubtypeId>Hydrogen</SubtypeId>
+          </Id>
+          <MaxCapacity>125</MaxCapacity>
+          <Throughput>1000</Throughput>
+          <ReducedOnSpawn>0.2</ReducedOnSpawn>
+        </Resource>
+        <Resource>
+          <Id>
+            <TypeId>GasProperties</TypeId>
+            <SubtypeId>Oxygen</SubtypeId>
+          </Id>
+          <Throughput>1000</Throughput>
+          <MaxCapacity>30</MaxCapacity>
+          <ReducedOnSpawn>0.2</ReducedOnSpawn>
+        </Resource>
+      </SuitResourceStorage>
+      <SuitConsumptionInTemperatureExtreme>2.5</SuitConsumptionInTemperatureExtreme>
+      <BoneSets>
+        <BoneSet>
+          <Name>Head</Name>
+          <Bones>SE_RigHead SE_RigNeck</Bones>
+        </BoneSet>
+        <BoneSet>
+          <Name>HelmetGlass</Name>
+          <Bones>SE_RigHelmetGlassBone</Bones>
+        </BoneSet>
+        <BoneSet>
+          <Name>LeftHand</Name>
+          <Bones>SE_RigL_Weapon_pin SE_RigRibcage SE_RigLCollarbone SE_RigLUpperarm SE_RigLForearm1 SE_RigLForearm2 SE_RigLForearm3 SE_RigLPalm SE_RigL_Thumb_1 SE_RigL_Thumb_2 SE_RigL_Thumb_3 SE_RigL_Index_1 SE_RigL_Index_2 SE_RigL_Index_3 SE_RigL_Middle_1 SE_RigL_Middle_2 SE_RigL_Middle_3 SE_RigL_Ring_1 SE_RigL_Ring_2 SE_RigL_Ring_3 SE_RigL_Little_1 SE_RigL_Little_2 SE_RigL_Little_3</Bones>
+        </BoneSet>
+        <BoneSet>
+          <Name>RightHand</Name>
+          <Bones>SE_RigR_Weapon_pin SE_RigRibcage SE_RigRCollarbone SE_RigRUpperarm SE_RigRForearm1 SE_RigRForearm2 SE_RigRForearm3 SE_RigRPalm SE_RigR_Thumb_1 SE_RigR_Thumb_2 SE_RigR_Thumb_3 SE_RigR_Index_1 SE_RigR_Index_2 SE_RigR_Index_3 SE_RigR_Middle_1 SE_RigR_Middle_2 SE_RigR_Middle_3 SE_RigR_Ring_1 SE_RigR_Ring_2 SE_RigR_Ring_3 SE_RigR_Little_1 SE_RigR_Little_2 SE_RigR_Little_3</Bones>
+        </BoneSet>
+        <BoneSet>
+          <Name>LeftFingers</Name>
+          <Bones>SE_RigL_Thumb_1 SE_RigL_Thumb_2 SE_RigL_Thumb_3 SE_RigL_Index_1 SE_RigL_Index_2 SE_RigL_Index_3 SE_RigL_Middle_1 SE_RigL_Middle_2 SE_RigL_Middle_3 SE_RigL_Ring_1 SE_RigL_Ring_2 SE_RigL_Ring_3 SE_RigL_Little_1 SE_RigL_Little_2 SE_RigL_Little_3</Bones>
+        </BoneSet>
+        <BoneSet>
+          <Name>RightFingers</Name>
+          <Bones>SE_RigR_Thumb_1 SE_RigR_Thumb_2 SE_RigR_Thumb_3 SE_RigR_Index_1 SE_RigR_Index_2 SE_RigR_Index_3 SE_RigR_Middle_1 SE_RigR_Middle_2 SE_RigR_Middle_3 SE_RigR_Ring_1 SE_RigR_Ring_2 SE_RigR_Ring_3 SE_RigR_Little_1 SE_RigR_Little_2 SE_RigR_Little_3</Bones>
+        </BoneSet>
+        <BoneSet>
+          <Name>Spine</Name>
+          <Bones>SE_RigSpine1 SE_RigSpine2 SE_RigSpine3 SE_RigSpine4 SE_RigRibcage SE_RigNeck SE_RigHead</Bones>
+        </BoneSet>
+      </BoneSets>
+      <BoneLODs>
+        <BoneSet>
+          <Name>10</Name>
+          <Bones>SE_RigHelmetGlassBone SE_RigPelvis SE_RigSpine1 SE_RigSpine2 SE_RigSpine3 SE_RigSpine4 SE_RigRibcage SE_RigRibcageBone001 SE_RigNeck SE_RigHead SE_RigLCollarbone SE_RigLUpperarm SE_RigLForearm1 SE_RigLForearm2 SE_RigLForearm3 SE_RigRCollarbone SE_RigRUpperarm SE_RigRForearm1 SE_RigRForearm2 SE_RigRForearm3 SE_RigLThigh SE_RigLCalf SE_RigLFoot SE_RigLR_Foot_tip1 SE_RigRThigh SE_RigRCalf SE_RigRFoot SE_RigRR_Foot_tip1 SE_RigLPalm SE_RigRPalm</Bones>
+        </BoneSet>
+      </BoneLODs>
+      <WeakPointBoneIndices>
+        <int>2</int>
+        <int>15</int>
+        <int>16</int>
+      </WeakPointBoneIndices>
+      <RagdollRootBody>Ragdoll_SE_rig_Pelvis001</RagdollRootBody>
+      <RagdollDataFile>Models\Characters\Astronaut\SE_astronaut.hkt</RagdollDataFile>
+      <RagdollBonesMappings>
+        <BoneSet>
+          <Name>Ragdoll_SE_rig_Pelvis001</Name>
+          <Bones>SE_RigPelvis SE_RigSpine1</Bones>
+        </BoneSet>
+        <BoneSet>
+          <Name>Ragdoll_SE_rig_Spine001</Name>
+          <Bones>SE_RigSpine1 SE_RigRibcage</Bones>
+        </BoneSet>
+        <BoneSet>
+          <Name>Ragdoll_SE_rig_Ribcage001</Name>
+          <Bones>SE_RigRibcage SE_RigNeck</Bones>
+        </BoneSet>
+        <BoneSet>
+          <Name>Ragdoll_SE_rig_LThigh001</Name>
+          <Bones>SE_RigLThigh SE_RigLCalf</Bones>
+        </BoneSet>
+        <BoneSet>
+          <Name>Ragdoll_SE_rig_LCalf001</Name>
+          <Bones>SE_RigLCalf SE_RigLFoot</Bones>
+        </BoneSet>
+        <BoneSet>
+          <Name>Ragdoll_SE_rig_LFoot001</Name>
+          <Bones>SE_RigLFoot SE_RigLR_Foot_tip1</Bones>
+        </BoneSet>
+        <BoneSet>
+          <Name>Ragdoll_SE_rig_RThigh001</Name>
+          <Bones>SE_RigRThigh SE_RigRCalf</Bones>
+        </BoneSet>
+        <BoneSet>
+          <Name>Ragdoll_SE_rig_RCalf001</Name>
+          <Bones>SE_RigRCalf SE_RigRFoot</Bones>
+        </BoneSet>
+        <BoneSet>
+          <Name>Ragdoll_SE_rig_RFoot001</Name>
+          <Bones>SE_RigRFoot SE_RigRR_Foot_tip1</Bones>
+        </BoneSet>
+        <BoneSet>
+          <Name>Ragdoll_SE_rig_LUpperarm001</Name>
+          <Bones>SE_RigLUpperarm SE_RigLForearm1</Bones>
+        </BoneSet>
+        <BoneSet>
+          <Name>Ragdoll_SE_rig_LForearm001</Name>
+          <Bones>SE_RigLForearm1 SE_RigLPalm</Bones>
+        </BoneSet>
+        <BoneSet>
+          <Name>Ragdoll_SE_rig_RUpperarm001</Name>
+          <Bones>SE_RigRUpperarm SE_RigRForearm1</Bones>
+        </BoneSet>
+        <BoneSet>
+          <Name>Ragdoll_SE_rig_RForearm001</Name>
+          <Bones>SE_RigRForearm1 SE_RigRPalm</Bones>
+        </BoneSet>
+        <BoneSet>
+          <Name>Ragdoll_SE_rig_RPalm001</Name>
+          <Bones>SE_RigRPalm SE_RigR_Index_1</Bones>
+        </BoneSet>
+        <BoneSet>
+          <Name>Ragdoll_SE_rig_LPalm001</Name>
+          <Bones>SE_RigLPalm SE_RigL_Index_1</Bones>
+        </BoneSet>
+        <BoneSet>
+          <Name>Ragdoll_SE_rig_Neck001</Name>
+          <Bones>SE_RigNeck SE_RigHead</Bones>
+        </BoneSet>
+        <BoneSet>
+          <Name>Ragdoll_SE_rig_Oxygentank_bone001</Name>
+          <Bones>SE_RigRibcage SE_RigRibcage</Bones>
+        </BoneSet>
+      </RagdollBonesMappings>
+      <LeftAnkleBoneName>SE_RigLFoot</LeftAnkleBoneName>
+      <RightAnkleBoneName>SE_RigRFoot</RightAnkleBoneName>
+      <AnimationMappings>
+        <Mapping Name="Walk" AnimationSubtypeName="Walk" />
+        <Mapping Name="WalkBack" AnimationSubtypeName="WalkBack" />
+        <Mapping Name="WalkLeftBack" AnimationSubtypeName="WalkLeftBack" />
+        <Mapping Name="WalkRightBack" AnimationSubtypeName="WalkRightBack" />
+        <Mapping Name="StrafeLeft" AnimationSubtypeName="StrafeLeft" />
+        <Mapping Name="StrafeRight" AnimationSubtypeName="StrafeRight" />
+        <Mapping Name="WalkLeftFront" AnimationSubtypeName="WalkLeftFront" />
+        <Mapping Name="WalkRightFront" AnimationSubtypeName="WalkRightFront" />
+        <Mapping Name="Run" AnimationSubtypeName="Run" />
+        <Mapping Name="RunBack" AnimationSubtypeName="RunBack" />
+        <Mapping Name="RunLeftBack" AnimationSubtypeName="RunLeftBack" />
+        <Mapping Name="RunRightBack" AnimationSubtypeName="RunRightBack" />
+        <Mapping Name="RunLeft" AnimationSubtypeName="RunLeft" />
+        <Mapping Name="RunRight" AnimationSubtypeName="RunRight" />
+        <Mapping Name="RunLeftFront" AnimationSubtypeName="RunLeftFront" />
+        <Mapping Name="RunRightFront" AnimationSubtypeName="RunRightFront" />
+        <Mapping Name="CrouchWalk" AnimationSubtypeName="CrouchWalk" />
+        <Mapping Name="CrouchWalkLeftFront" AnimationSubtypeName="CrouchWalkLeftFront" />
+        <Mapping Name="CrouchWalkRightFront" AnimationSubtypeName="CrouchWalkRightFront" />
+        <Mapping Name="CrouchWalkBack" AnimationSubtypeName="CrouchWalkBack" />
+        <Mapping Name="CrouchWalkLeftBack" AnimationSubtypeName="CrouchWalkLeftBack" />
+        <Mapping Name="CrouchWalkRightBack" AnimationSubtypeName="CrouchWalkRightBack" />
+        <Mapping Name="CrouchStrafeLeft" AnimationSubtypeName="CrouchStrafeLeft" />
+        <Mapping Name="CrouchStrafeRight" AnimationSubtypeName="CrouchStrafeRight" />
+        <Mapping Name="Sprint" AnimationSubtypeName="Sprint" />
+        <Mapping Name="Idle" AnimationSubtypeName="Idle" />
+        <Mapping Name="CrouchIdle" AnimationSubtypeName="CrouchIdle" />
+        <Mapping Name="Jetpack" AnimationSubtypeName="Jetpack" />
+        <Mapping Name="Jump" AnimationSubtypeName="Jump" />
+        <Mapping Name="FreeFall" AnimationSubtypeName="FreeFall" />
+        <Mapping Name="CrouchLeftTurn" AnimationSubtypeName="CrouchLeftTurn" />
+        <Mapping Name="CrouchRightTurn" AnimationSubtypeName="CrouchRightTurn" />
+        <Mapping Name="StandLeftTurn" AnimationSubtypeName="StandLeftTurn" />
+        <Mapping Name="StandRightTurn" AnimationSubtypeName="StandRightTurn" />
+        <Mapping Name="Died" AnimationSubtypeName="Died" />
+        <Mapping Name="DiedFps" AnimationSubtypeName="DiedFps" />
+        <Mapping Name="Building_pose" AnimationSubtypeName="Building_pose" />
+        <Mapping Name="cockpit23" AnimationSubtypeName="cockpit23" />
+        <Mapping Name="passengerseat_large" AnimationSubtypeName="passengerseat_large" />
+        <Mapping Name="cockpit1_small" AnimationSubtypeName="cockpit1_small" />
+        <Mapping Name="FighterCockpitPosture" AnimationSubtypeName="FighterCockpitPosture" />
+        <Mapping Name="Bed_Laying_Pose" AnimationSubtypeName="Bed_Laying_Pose" />
+        <Mapping Name="Table_Sitting_Pose" AnimationSubtypeName="Table_Sitting_Pose" />
+        <Mapping Name="UseCubePlacerFingers" AnimationSubtypeName="UseCubePlacerFingers" />
+        <Mapping Name="passengerseat_small" AnimationSubtypeName="passengerseat_small" />
+        <Mapping Name="HelmetOpen" AnimationSubtypeName="HelmetOpen" />
+        <Mapping Name="HelmetClose" AnimationSubtypeName="HelmetClose" />
+      </AnimationMappings>
+      <JumpSoundName>PlayJump</JumpSoundName>
+      <JetpackIdleSoundName>PlayJet</JetpackIdleSoundName>
+      <JetpackRunSoundName>PlayJetRun</JetpackRunSoundName>
+      <CrouchDownSoundName>PlayCrouchDwn</CrouchDownSoundName>
+      <CrouchUpSoundName>PlayCrouchUp</CrouchUpSoundName>
+      <MovementSoundName />
+      <PainSoundName>PlayVocPain</PainSoundName>
+      <SuffocateSoundName>PlayChokeHit</SuffocateSoundName>
+      <DeathSoundName>PlayVocDeath</DeathSoundName>
+      <DeathBySuffocationSoundName>PlayChokeDeath</DeathBySuffocationSoundName>
+      <IronsightActSoundName>PlayIronSightActivate</IronsightActSoundName>
+      <IronsightDeactSoundName>PlayIronSightDeactivate</IronsightDeactSoundName>
+      <FastFlySoundName>ShipWindSpeed</FastFlySoundName>
+      <HelmetOxygenNormalSoundName>PlayHelmetA</HelmetOxygenNormalSoundName>
+      <HelmetOxygenLowSoundName>PlayHelmetB</HelmetOxygenLowSoundName>
+      <HelmetOxygenCriticalSoundName>PlayHelmetC</HelmetOxygenCriticalSoundName>
+      <HelmetOxygenNoneSoundName>PlayHelmetD</HelmetOxygenNoneSoundName>
+      <MagnetBootsStepsSoundName>PlayMagBootsStep</MagnetBootsStepsSoundName>
+      <MagnetBootsStartSoundName>PlayMagBootsStart</MagnetBootsStartSoundName>
+      <MagnetBootsEndSoundName>PlayMagBootsEnd</MagnetBootsEndSoundName>
+      <MagnetBootsProximitySoundName>PlayMagBootsProxi</MagnetBootsProximitySoundName>
+      <BreathCalmSoundName>PlayVocBreath1L</BreathCalmSoundName>
+      <BreathHeavySoundName>PlayVocBreath2L</BreathHeavySoundName>
+      <OxygenChokeNormalSoundName>PlayChokeA</OxygenChokeNormalSoundName>
+      <OxygenChokeLowSoundName>PlayChokeB</OxygenChokeLowSoundName>
+      <OxygenChokeCriticalSoundName>PlayChokeC</OxygenChokeCriticalSoundName>
+      <AnkleHeightWhileStanding>0.187</AnkleHeightWhileStanding>
+      <RecoilJetpackDampeningDegPerS>30</RecoilJetpackDampeningDegPerS>
+      <CrouchHeadServerOffset>1.25</CrouchHeadServerOffset>
+      <HeadServerOffset>1.4</HeadServerOffset>
+      <ReducedEnergyOnSpawn>0.2</ReducedEnergyOnSpawn>
+      <DisplayName>Combinaison renforcée Vénus</DisplayName>
+      <Description>Combinaison pressurisée à refroidissement actif. Marche lente, sans course, saut ni propulsion. Le refroidissement nécessite de l'électricité et un casque fermé.</Description>
+      <UsableByPlayer>true</UsableByPlayer>
+      <Public>true</Public>
+      <AvailableInSurvival>true</AvailableInSurvival>
+      <CanCrouch>true</CanCrouch>
+      <EnableFirstPersonView>true</EnableFirstPersonView>
+    </Character>
+  </Characters>
+</Definitions>

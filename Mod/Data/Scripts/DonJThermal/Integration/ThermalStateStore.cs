@@ -71,7 +71,7 @@ namespace DonJThermal.Integration
 
                 if (data != null && data.Schema > ThermalWorldData.CurrentSchema)
                     throw new InvalidOperationException(path + " provient d'une version plus récente du mod.");
-                if (data == null || !data.IsValid())
+                if (data == null || !data.TryMigrateToCurrent() || !data.IsValid())
                 {
                     ThermalSession.Log(path + " contient un état thermique invalide.");
                     continue;
@@ -172,15 +172,29 @@ namespace DonJThermal.Integration
 
         public bool TryRestore(long identity, long body, out ThermalState state)
         {
+            double ignoredMultiplier;
+            return TryRestore(identity, body, out state, out ignoredMultiplier);
+        }
+
+        public bool TryRestore(long identity, long body, out ThermalState state, out double energyCapacityMultiplier)
+        {
             ThermalPlayerData player;
             if (_players.TryGetValue(identity, out player))
-                return player.TryRestore(body, out state);
+                return player.TryRestore(body, out state, out energyCapacityMultiplier);
             state = default(ThermalState);
+            energyCapacityMultiplier = 0.0;
             return false;
         }
 
         public void Record(long identity, long body, ThermalState state)
         {
+            Record(identity, body, state, SuitThermalProfile.Standard.EnergyCapacityMultiplier);
+        }
+
+        public void Record(long identity, long body, ThermalState state, double energyCapacityMultiplier)
+        {
+            if (!SuitEnergyCapacity.IsSupported(energyCapacityMultiplier))
+                throw new ArgumentException("Capacité de combinaison inconnue.", "energyCapacityMultiplier");
             ThermalPlayerData player;
             if (!_players.TryGetValue(identity, out player))
             {
@@ -190,6 +204,7 @@ namespace DonJThermal.Integration
             player.CharacterId = body;
             player.CoreK = state.CoreK;
             player.ShellK = state.ShellK;
+            player.SuitEnergyCapacityMultiplier = energyCapacityMultiplier;
         }
 
         public void Save()

@@ -38,11 +38,6 @@ namespace DonJThermal.Core
         public const double ShellCapacity = 12000.0;
 
         private const double Sigma = 5.670374419e-8;
-        private const double Area = 1.8;
-        private const double ProjectedArea = 0.45;
-        private const double Absorptivity = 0.25;
-        private const double Emissivity = 0.80;
-        private const double Conductance = 2.0;
         private const double TargetCoreK = 310.15;
         private const double ControlGain = 100.0;
 
@@ -52,6 +47,18 @@ namespace DonJThermal.Core
             double dt,
             double availableElectricalJ)
         {
+            return Advance(state, sample, dt, availableElectricalJ, SuitThermalProfile.Standard);
+        }
+
+        public static ThermalStep Advance(
+            ThermalState state,
+            ThermalSample sample,
+            double dt,
+            double availableElectricalJ,
+            SuitThermalProfile suit)
+        {
+            if (suit == null)
+                throw new ArgumentNullException("suit");
             Require(state.CoreK, 1.0, 1200.0, "CoreK");
             Require(state.ShellK, 1.0, 1200.0, "ShellK");
             ValidateSample(sample);
@@ -59,7 +66,7 @@ namespace DonJThermal.Core
             Require(availableElectricalJ, 0.0, 1e12, "ElectricalJ");
 
             double bodyToShell =
-                Conductance * (state.CoreK - state.ShellK);
+                suit.ConductanceWPerK * (state.CoreK - state.ShellK);
 
             double demand =
                 bodyToShell - sample.MetabolicW
@@ -82,7 +89,7 @@ namespace DonJThermal.Core
 
             double coolingW =
                 Math.Min(
-                    Math.Min(350.0, 200.0 * cop),
+                    Math.Min(suit.MaximumCoolingPowerW, suit.MaximumElectricalPowerW * cop),
                     Math.Max(0.0, -demand));
 
             double requestedJ =
@@ -100,7 +107,7 @@ namespace DonJThermal.Core
             double coolingElectricalW = coolingW / cop;
             double electricalW = heatingW + coolingElectricalW;
 
-            double externalW = ExternalPowerUncheckedW(state.ShellK, sample);
+            double externalW = ExternalPowerUncheckedW(state.ShellK, sample, suit);
 
             ThermalState next = new ThermalState
             {
@@ -110,7 +117,7 @@ namespace DonJThermal.Core
 
                 ShellK = state.ShellK + dt *
                     (bodyToShell + coolingW
-                    + coolingElectricalW + externalW) / ShellCapacity
+                    + coolingElectricalW + externalW) / suit.ShellCapacityJPerK
             };
 
             Require(next.CoreK, 1.0, 1200.0, "NextCoreK");
@@ -133,17 +140,18 @@ namespace DonJThermal.Core
 
         private static double ExternalPowerUncheckedW(
             double shellK,
-            ThermalSample sample)
+            ThermalSample sample,
+            SuitThermalProfile suit)
         {
             double solarW =
-                Absorptivity * ProjectedArea * sample.SolarWm2;
+                suit.Absorptivity * suit.ProjectedAreaM2 * sample.SolarWm2;
 
             double infraredW =
-                Emissivity * Sigma * Area
+                suit.Emissivity * Sigma * suit.SurfaceAreaM2
                 *(Pow4(sample.RadiantK) - Pow4(shellK));
 
             double convectionW =
-                sample.ConvectionWm2K * Area
+                sample.ConvectionWm2K * suit.SurfaceAreaM2
                 *(sample.AirK - shellK);
 
             double contactW = sample.ContactWPerK > 0.0
@@ -157,19 +165,36 @@ namespace DonJThermal.Core
             double shellK,
             ThermalSample sample)
         {
+            return ExternalPowerW(shellK, sample, SuitThermalProfile.Standard);
+        }
+
+        public static double ExternalPowerW(
+            double shellK,
+            ThermalSample sample,
+            SuitThermalProfile suit)
+        {
+            if (suit == null)
+                throw new ArgumentNullException("suit");
             Require(shellK, 1.0, 1300.0, "ReferenceShellK");
             ValidateSample(sample);
-            return ExternalPowerUncheckedW(shellK, sample);
+            return ExternalPowerUncheckedW(shellK, sample, suit);
         }
 
         public static double PassiveEquilibriumK(ThermalSample sample)
         {
+            return PassiveEquilibriumK(sample, SuitThermalProfile.Standard);
+        }
+
+        public static double PassiveEquilibriumK(ThermalSample sample, SuitThermalProfile suit)
+        {
+            if (suit == null)
+                throw new ArgumentNullException("suit");
             ValidateSample(sample);
 
             double radiationUpperK = Math.Sqrt(Math.Sqrt(
                 Pow4(sample.RadiantK)
-                +Absorptivity * ProjectedArea * sample.SolarWm2
-                /(Emissivity * Sigma * Area)));
+                +suit.Absorptivity * suit.ProjectedAreaM2 * sample.SolarWm2
+                /(suit.Emissivity * Sigma * suit.SurfaceAreaM2)));
 
             double upperK = radiationUpperK;
 
@@ -185,8 +210,8 @@ namespace DonJThermal.Core
 
             double lowerK = 1.0;
 
-            if (ExternalPowerUncheckedW(lowerK, sample) < 0.0
-                || ExternalPowerUncheckedW(upperK, sample) > 0.0)
+            if (ExternalPowerUncheckedW(lowerK, sample, suit) < 0.0
+                || ExternalPowerUncheckedW(upperK, sample, suit) > 0.0)
             {
                 throw new InvalidOperationException(
                     "Impossible d'encadrer l'équilibre thermique passif.");
@@ -195,7 +220,7 @@ namespace DonJThermal.Core
             for (int i = 0; i < 60; i++)
             {
                 double middleK = 0.5 * (lowerK + upperK);
-                double powerW = ExternalPowerUncheckedW(middleK, sample);
+                double powerW = ExternalPowerUncheckedW(middleK, sample, suit);
 
                 if (powerW > 0.0)
                     lowerK = middleK;

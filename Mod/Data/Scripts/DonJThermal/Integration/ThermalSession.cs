@@ -20,6 +20,7 @@ namespace DonJThermal.Integration
             public long IdentityId;
             public ThermalState State;
             public bool HasState;
+            public double SuitEnergyCapacityMultiplier;
             public double PendingDamage;
             public double DamageInterval;
             public string LastFailure;
@@ -173,30 +174,53 @@ namespace DonJThermal.Integration
 
         private void UpdateCharacter(IMyPlayer player, IMyCharacter character, TrackedBody body)
         {
-            ClimateResult climate = _environment.Sample(character, _simulationSeconds);
-            double exposureK = ThermalKernel.PassiveEquilibriumK(climate.Sample);
-            ThermalState before = body.State;
-            if (!body.HasState && !_store.TryRestore(player.IdentityId, character.EntityId, out before))
-                before = ThermalSimulation.Initialize();
-
             var definition = character.Definition;
-            before = body.SuitChanges.Observe(definition == null ? null : definition.Id.SubtypeName,
+            string modelSubtype = definition == null ? null : definition.Id.SubtypeName;
+            SuitThermalProfile suit = SuitThermalProfile.ForCharacter(modelSubtype);
+            ClimateResult climate = _environment.Sample(character, _simulationSeconds);
+            if (suit.IsReinforced)
+                climate.Sample.MetabolicW = suit.MetabolicPowerW(climate.Sample.MetabolicW,
+                    IsLocomotion(character.CurrentMovementState));
+            double exposureK = ThermalKernel.PassiveEquilibriumK(climate.Sample, suit);
+            ThermalState before = body.State;
+            double previousCapacity = body.SuitEnergyCapacityMultiplier;
+            if (!body.HasState)
+            {
+                double restoredCapacity;
+                if (!_store.TryRestore(player.IdentityId, character.EntityId, out before, out restoredCapacity))
+                    before = ThermalSimulation.Initialize();
+                if (previousCapacity == 0.0)
+                    previousCapacity = restoredCapacity;
+            }
+
+            before = body.SuitChanges.Observe(modelSubtype,
                 climate.IsMaintainedShelter && climate.ShelterVerified, climate.Sample.AirK, before);
 
             float charge = SuitEnergyAdapter.Read(character);
-            double fullChargeJ = _configuration.SuitEnergyEquivalentWh * 3600.0;
+            if (previousCapacity != 0.0 && previousCapacity != suit.EnergyCapacityMultiplier)
+            {
+                charge = SuitEnergyAdapter.TransferCapacity(player, character, charge,
+                    previousCapacity, suit.EnergyCapacityMultiplier);
+                body.State = before;
+                body.HasState = true;
+                body.SuitEnergyCapacityMultiplier = suit.EnergyCapacityMultiplier;
+                _store.Record(player.IdentityId, character.EntityId, before, suit.EnergyCapacityMultiplier);
+            }
+            else
+                body.SuitEnergyCapacityMultiplier = suit.EnergyCapacityMultiplier;
+            double fullChargeJ = _configuration.SuitEnergyEquivalentWh * 3600.0 * suit.EnergyCapacityMultiplier;
             ThermalInterval result = ThermalSimulation.Advance(
-                before, climate.Sample, SampleSeconds, charge * fullChargeJ);
+                before, climate.Sample, SampleSeconds, charge * fullChargeJ, suit);
 
             _native.Manage(character);
             if (!SuitEnergyAdapter.TryDebit(player, character, charge, result.ElectricalJ, fullChargeJ))
             {
                 // Une dépense trop petite pour être confirmée laisse la combinaison évoluer passivement.
-                result = ThermalSimulation.Advance(before, climate.Sample, SampleSeconds, 0.0);
+                result = ThermalSimulation.Advance(before, climate.Sample, SampleSeconds, 0.0, suit);
             }
             body.State = result.State;
             body.HasState = true;
-            _store.Record(player.IdentityId, character.EntityId, result.State);
+            _store.Record(player.IdentityId, character.EntityId, result.State, suit.EnergyCapacityMultiplier);
 
             body.PendingDamage += result.Damage;
             body.DamageInterval += SampleSeconds;
@@ -235,6 +259,25 @@ namespace DonJThermal.Integration
                 Show(snapshot);
             else if (_network != null && _network.MultiplayerActive && player.SteamUserId != 0UL)
                 _network.SendMessageTo(SnapshotChannel, snapshot.Encode(), player.SteamUserId, false);
+        }
+
+        private static bool IsLocomotion(MyCharacterMovementEnum movement)
+        {
+            switch (movement)
+            {
+                case MyCharacterMovementEnum.Standing:
+                case MyCharacterMovementEnum.Sitting:
+                case MyCharacterMovementEnum.Crouching:
+                case MyCharacterMovementEnum.RotatingLeft:
+                case MyCharacterMovementEnum.RotatingRight:
+                case MyCharacterMovementEnum.CrouchRotatingLeft:
+                case MyCharacterMovementEnum.CrouchRotatingRight:
+                case MyCharacterMovementEnum.Falling:
+                case MyCharacterMovementEnum.Flying:
+                    return false;
+                default:
+                    return true;
+            }
         }
 
         private static ThermalRegulation GetRegulation(float charge, ThermalInterval result)

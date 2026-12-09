@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <EntityContainers>
+    <Container>
+      <Id>
+        <TypeId>MyObjectBuilder_Character</TypeId>
+        <SubtypeId>DonJVenusReinforcedSuit</SubtypeId>
+      </Id>
+      <DefaultComponents>
+        <Component BuilderType="MyObjectBuilder_CharacterStatComponent" SubtypeId="DonJVenusReinforcedSuit" ForceCreate="true" />
+      </DefaultComponents>
+    </Container>
+  </EntityContainers>
+  <EntityComponents>
+    <EntityComponent xsi:type="MyObjectBuilder_EntityStatComponentDefinition">
+      <Id>
+        <TypeId>CharacterStatComponent</TypeId>
+        <SubtypeId>DonJVenusReinforcedSuit</SubtypeId>
+      </Id>
+      <Stats>
+        <Stat>
+          <TypeId>MyObjectBuilder_EntityStat</TypeId>
+          <SubtypeId>SpaceCharacterHealth</SubtypeId>
+        </Stat>
+        <Stat>
+          <TypeId>MyObjectBuilder_EntityStat</TypeId>
+          <SubtypeId>DonJVenusMovementPermission</SubtypeId>
+        </Stat>
+      </Stats>
+      <Scripts>
+        <Script>DonJVenusReinforcedStats</Script>
+      </Scripts>
+    </EntityComponent>
+  </EntityComponents>
+  <StatDefinitions>
+    <Stat xsi:type="MyObjectBuilder_EntityStatDefinition" EnabledInCreative="true">
+      <Id>
+        <TypeId>MyObjectBuilder_EntityStat</TypeId>
+        <SubtypeId>DonJVenusMovementPermission</SubtypeId>
+      </Id>
+      <Name>DonJVenusMovementPermission</Name>
+      <MinValue>0</MinValue>
+      <MaxValue>1</MaxValue>
+      <DefaultValue>0</DefaultValue>
+      <AvailableInSurvival>true</AvailableInSurvival>
+    </Stat>
+  </StatDefinitions>
+</Definitions>

@@ -1,0 +1,128 @@
+{
+  "character_subtype": "DonJVenusReinforcedSuit",
+  "rig_source_sha256": "f41ce925b8782c9eb88d7f5c9ec7557c43575122549cb8f341b6b5e00a9b2bd5",
+  "models": [
+    {
+      "file": "Models/Characters/DonJVenusReinforcedSuit/DonJVenusReinforcedSuit.mwm",
+      "vertices": 118912,
+      "triangles": 57456,
+      "bones": 81,
+      "weighted_bones": 48,
+      "parts": 7,
+      "components": 231,
+      "zero_area_triangles_removed": 4,
+      "bounds": [
+        [
+          -0.7412622570991516,
+          -0.00023568514734506607,
+          -0.2275695651769638
+        ],
+        [
+          0.7412505149841309,
+          1.8887618780136108,
+          0.4364999830722809
+        ]
+      ]
+    },
+    {
+      "file": "Models/Characters/DonJVenusReinforcedSuit/DonJVenusReinforcedSuit_LOD1.mwm",
+      "vertices": 36688,
+      "triangles": 17496,
+      "bones": 81,
+      "weighted_bones": 48,
+      "parts": 7,
+      "components": 150,
+      "zero_area_triangles_removed": 0,
+      "bounds": [
+        [
+          -0.7412621974945068,
+          0.007764313369989395,
+          -0.2275695651769638
+        ],
+        [
+          0.7412504553794861,
+          1.8887618780136108,
+          0.4364999830722809
+        ]
+      ]
+    },
+    {
+      "file": "Models/Characters/DonJVenusReinforcedSuit/DonJVenusReinforcedSuit_LOD2.mwm",
+      "vertices": 23680,
+      "triangles": 10704,
+      "bones": 81,
+      "weighted_bones": 48,
+      "parts": 7,
+      "components": 145,
+      "zero_area_triangles_removed": 0,
+      "bounds": [
+        [
+          -0.7408823370933533,
+          0.007764313369989395,
+          -0.2275695651769638
+        ],
+        [
+          0.7408705949783325,
+          1.8887618780136108,
+          0.4364999830722809
+        ]
+      ]
+    },
+    {
+      "file": "Models/Characters/DonJVenusReinforcedSuit/DonJVenusReinforcedSuit_LOD3.mwm",
+      "vertices": 15316,
+      "triangles": 6804,
+      "bones": 81,
+      "weighted_bones": 48,
+      "parts": 7,
+      "components": 123,
+      "zero_area_triangles_removed": 0,
+      "bounds": [
+        [
+          -0.7402298450469971,
+          0.007764313369989395,
+          -0.2275695651769638
+        ],
+        [
+          0.7402181029319763,
+          1.8887618780136108,
+          0.4364999830722809
+        ]
+      ]
+    }
+  ],
+  "files": {
+    "Models/Characters/DonJVenusReinforcedSuit/DonJVenusReinforcedSuit.mwm": {
+      "bytes": 8194314,
+      "sha256": "9253627e0946cf2cad246edef3cca6a82d93d290757c94634e8fcac3ebafc94b"
+    },
+    "Models/Characters/DonJVenusReinforcedSuit/DonJVenusReinforcedSuit_LOD1.mwm": {
+      "bytes": 2507802,
+      "sha256": "e08a0cdf275936678ed86fa7f2d7137e50ed7e72c49d3cc002608d61a949e496"
+    },
+    "Models/Characters/DonJVenusReinforcedSuit/DonJVenusReinforcedSuit_LOD2.mwm": {
+      "bytes": 1596954,
+      "sha256": "f5d6c029cd55508bcef138d478681995b0000924fcba31c5866a0a5ad7b671de"
+    },
+    "Models/Characters/DonJVenusReinforcedSuit/DonJVenusReinforcedSuit_LOD3.mwm": {
+      "bytes": 1053066,
+      "sha256": "ebb65c84cd07d1dc3269784d561b515c5df1796a65c94af0f9c48a7988e3c7b2"
+    },
+    "Textures/DonJVenusSuit/Suit_add.dds": {
+      "bytes": 5592580,
+      "sha256": "c5bc539325dab2fb7c6734e64e7a0f5d1f1075159a548cf2016a646ef7b8b6a7"
+    },
+    "Textures/DonJVenusSuit/Suit_cm.dds": {
+      "bytes": 5592580,
+      "sha256": "3894bf1ccc5b0023b1d70a086bb5948e805bb7be8cc8e06e79ca2070c83535f5"
+    },
+    "Textures/DonJVenusSuit/Suit_ng.dds": {
+      "bytes": 5592580,
+      "sha256": "2b6dce228e2974a5b370d590c7bde4cf7cca9d68d1737bd57d6451b469524055"
+    },
+    "Textures/GUI/Icons/DonJVenusReinforcedSuit.dds": {
+      "bytes": 349680,
+      "sha256": "8df6f0bc39d3fc1272ee722c9ad2f392f9287284bf6e05c69b903547da0c05cb"
+    }
+  }
+}

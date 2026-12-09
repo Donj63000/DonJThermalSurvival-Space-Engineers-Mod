@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>6</LangVersion>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <SpaceEngineersBin Condition="'$(SpaceEngineersBin)' == ''">$(MSBuildProgramFiles32)\Steam\steamapps\common\SpaceEngineers\Bin64</SpaceEngineersBin>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Program.cs" />
+    <Compile Include="../../Mod/Data/Scripts/DonJThermal/Core/SuitThermalProfile.cs" Link="SuitThermalProfile.cs" />
+    <Compile Include="../../Mod/Data/Scripts/DonJThermal/Integration/VenusCharacterDefinitions.cs" Link="VenusCharacterDefinitions.cs" />
+    <Compile Include="../../Mod/Data/Scripts/DonJThermal/Integration/VenusSuitStatLogic.cs" Link="VenusSuitStatLogic.cs" />
+    <GameAssembly Include="Sandbox.Common;Sandbox.Game;Sandbox.Graphics;SpaceEngineers.Game;SpaceEngineers.ObjectBuilders;VRage;VRage.Game;VRage.Input;VRage.Library;VRage.Math;VRage.Render;VRage.Scripting;VRage.UserInterface;ProtoBuf.Net;ProtoBuf.Net.Core" />
+    <Reference Include="@(GameAssembly->'$(SpaceEngineersBin)\%(Identity).dll')" />
+  </ItemGroup>
+  <Target Name="VerifyGameAssemblies" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(SpaceEngineersBin)\Sandbox.Game.dll') or !Exists('$(SpaceEngineersBin)\VRage.Game.dll')" Text="Renseigner SpaceEngineersBin avec le dossier Bin64 du jeu." />
+  </Target>
+</Project>
