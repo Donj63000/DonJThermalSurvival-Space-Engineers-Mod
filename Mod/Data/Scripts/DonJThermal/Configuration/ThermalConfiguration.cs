@@ -88,6 +88,9 @@ namespace DonJThermal.Configuration
             if (string.Equals(subtypeId, "RSS_Europa", StringComparison.Ordinal))
                 return FindProfile("Europa") ?? GenericProfile;
 
+            if (string.Equals(subtypeId, VenusRelief.SubtypeId, StringComparison.Ordinal))
+                return FindProfile(VenusAtmosphere.SubtypeId) ?? GenericProfile;
+
             return GenericProfile;
         }
 

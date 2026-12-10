@@ -1,0 +1,33 @@
+{
+  "planet_subtype": "DonJVenusRelief",
+  "reference_radius_m": 6051000.0,
+  "source": "urn:nasa:pds:magellan_gxdr:data:gtdr_sinus::1.0",
+  "source_manifest_sha256": "123cda46b51ab69525e03dede9265f33d4c5ebb4ef4b7057d5b3e55b5941bc6c",
+  "visual_range_m": [
+    -8000.0,
+    30000.0
+  ],
+  "heightmap_resolution": 2048,
+  "heightmap_bits": 16,
+  "enhancement": "procedural relief and lithology over Magellan GTDR",
+  "regions": [
+    "Maxwell",
+    "Devana",
+    "Ovda",
+    "Maat"
+  ],
+  "files": {
+    "back.png": "1900070828c65dc06bdfa77b83c749c76bd449e75e7c789fe4fc9d36e95be511",
+    "back_mat.png": "6f37c534ebba1864378b5c97c4fc5b71d337eece9bc00993a5ca94883eb82e01",
+    "down.png": "3ccc719c261c44b6560d4a705f3e8e6a1dcf28ee1dc0c5ef8b97f25081478d3c",
+    "down_mat.png": "94735c8024ea6f422495cfe8248c4465a5b76d72a7b924de2a0521c9b808b4a4",
+    "front.png": "858ca3b79f711ab2fff6da04b3ce8671235373d29fc59777ae304609ee9ea572",
+    "front_mat.png": "355b5f2d9e8099a9816d847316a1f25ab60387a6abb9b0d563a3b0ab47c43f6b",
+    "left.png": "98733c6d0b941098b4edd506d19b8d5c7e1c0caa9623d5914924dbf2bca7d467",
+    "left_mat.png": "3cd911c9e707bbb8d1dd308787ee57b725db8d4bb7e2aa24b25d93a1b6c3bcdb",
+    "right.png": "86f73ed0ed391c78028e9d8870d3812a9f073674a70410da76295642128289f2",
+    "right_mat.png": "c217a1b9ee724e552bd4ea52104f1e390b22a96dfea11e34b015b7480fa790de",
+    "up.png": "d0af85527a94bbd439fa7220209f202f596dbd655b9dfec4974c11d9de7792a2",
+    "up_mat.png": "edf74c801219b813c28fcb411847b002a9349a4001586474f43260de6e1f20b3"
+  }
+}

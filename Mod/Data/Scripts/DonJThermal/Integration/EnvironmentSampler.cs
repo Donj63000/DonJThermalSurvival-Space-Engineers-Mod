@@ -208,11 +208,12 @@ namespace DonJThermal.Integration
 
                 ClimateProfile profile = _configuration.GetProfile(planet.Generator.Id.SubtypeName);
                 double radius = planet.AverageRadius;
+                double surfaceRadius = radius;
                 double falloff = PlanetFalloff(planet);
                 if (distance <= planet.MaximumRadius + Math.Max(falloff, _configuration.RaycastDistanceMeters))
                 {
                     Vector3D surface = planet.GetClosestSurfacePointGlobal(position);
-                    double surfaceRadius = (surface - planet.WorldMatrix.Translation).Length();
+                    surfaceRadius = (surface - planet.WorldMatrix.Translation).Length();
                     if (!IsFinite(surfaceRadius) || surfaceRadius <= 0.0)
                         throw new InvalidOperationException("Le rayon local du terrain est invalide.");
                     double gap = Vector3D.Distance(position, surface);
@@ -234,18 +235,30 @@ namespace DonJThermal.Integration
                 }
 
                 double density = 0.0;
+                double altitude = Math.Max(0.0, distance - radius);
                 if (planet.HasAtmosphere)
-                    density = profile.UseVenusAtmosphere
-                        ? VenusAtmosphere.Evaluate(VenusAtmosphere.ScaleAltitudeMeters(
-                            distance - planet.AverageRadius, planet.AverageRadius)).DensityKgM3
-                            / VenusAtmosphere.StandardAirDensityKgM3
-                        : planet.GetAirDensity(position);
+                {
+                    if (profile.UseVenusAtmosphere)
+                    {
+                        altitude = VenusAtmosphere.ScaleAltitudeMeters(distance - radius, radius);
+                        if (planet.Generator.Id.SubtypeName == VenusRelief.SubtypeId && altitude < VenusRelief.FreeAtmosphereMeters)
+                        {
+                            Vector3D normal = -offset / distance;
+                            double surfaceAltitude = VenusAtmosphere.ScaleAltitudeMeters(surfaceRadius - radius, radius);
+                            altitude = VenusRelief.AtmosphereElevation(altitude, surfaceAltitude, normal.X, normal.Y, normal.Z);
+                        }
+                        density = VenusAtmosphere.Evaluate(altitude).DensityKgM3 / VenusAtmosphere.StandardAirDensityKgM3;
+                    }
+                    else
+                        density = planet.GetAirDensity(position);
+                }
                 if (!IsFinite(density) || density < 0.0)
                     throw new InvalidOperationException("La densité atmosphérique du moteur est invalide.");
                 if (density > 0.0 && (atmosphere == null || density > bestDensity
                     || (density == bestDensity && planet.EntityId < atmosphere.EntityId)))
                 {
                     bestDensity = density;
+                    input.AltitudeMeters = altitude;
                     atmosphere = planet;
                 }
 
@@ -285,10 +298,6 @@ namespace DonJThermal.Integration
             input.AtmosphereSubtypeId = planet.Generator.Id.SubtypeName;
             input.SunRadialDot = Clamp(Vector3D.Dot(normal, sun), -1.0, 1.0);
             input.LatitudeAxisDot = Clamp(Vector3D.Dot(normal, _climateAxis), -1.0, 1.0);
-            ClimateProfile profile = _configuration.GetProfile(input.AtmosphereSubtypeId);
-            input.AltitudeMeters = profile.UseVenusAtmosphere
-                ? VenusAtmosphere.ScaleAltitudeMeters(distance - planet.AverageRadius, planet.AverageRadius)
-                : Math.Max(0.0, distance - planet.AverageRadius);
 
             IMyWeatherEffects weather = MyAPIGateway.Session.WeatherEffects;
             if (weather == null)
@@ -357,7 +366,14 @@ namespace DonJThermal.Integration
             double elevation = profile.UseVenusAtmosphere
                 ? VenusAtmosphere.ScaleAltitudeMeters(radius - planet.AverageRadius, planet.AverageRadius)
                 : Math.Max(0.0, radius - planet.AverageRadius);
-            return SurfaceTemperature(profile, outward / radius, sun, elevation, temperatureIndex);
+            Vector3D normal = outward / radius;
+            double anomaly = 0.0;
+            if (profile.UseVenusAtmosphere && planet.Generator.Id.SubtypeName == VenusRelief.SubtypeId)
+            {
+                elevation = VenusRelief.SurfaceElevation(elevation, normal.X, normal.Y, normal.Z);
+                anomaly = VenusRelief.VentTemperatureRiseK * VenusRelief.HeatFraction(normal.X, normal.Y, normal.Z);
+            }
+            return SurfaceTemperature(profile, normal, sun, elevation, temperatureIndex) + anomaly;
         }
 
         private double SurfaceTemperature(ClimateProfile profile, Vector3D outward, Vector3D sun,

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <Definition xsi:type="MyObjectBuilder_VoxelMaterialModifierDefinition">
+    <Id Type="MyObjectBuilder_VoxelMaterialModifierDefinition" Subtype="DonJVenusReliefVolcanicRockMaterial" />
+    <Options>
+      <Option Chance="0.72">
+        <Change From="Stone" To="DonJVenusLavaFlow" />
+        <Change From="MoonRocks" To="DonJVenusLavaFlow" />
+        <Change From="MoonSoil" To="DonJVenusLavaFlow" />
+      </Option>
+      <Option Chance="0.28">
+        <Change From="Stone" To="DonJVenusCaldera" />
+        <Change From="MoonRocks" To="DonJVenusCaldera" />
+        <Change From="MoonSoil" To="DonJVenusCaldera" />
+      </Option>
+    </Options>
+  </Definition>
+  <Definition xsi:type="VR.EI.VoxelMapCollection">
+    <Id Type="MyObjectBuilder_VoxelMapCollectionDefinition" Subtype="DonJVenusReliefVolcanicSmallRocks" />
+    <Modifier>DonJVenusReliefVolcanicRockMaterial</Modifier>
+    <Storage Storage="stone_smallstone" Probability="0.68" />
+    <Storage Storage="moonrocks_smallstone" Probability="0.32" />
+  </Definition>
+  <Definition xsi:type="VR.EI.VoxelMapCollection">
+    <Id Type="MyObjectBuilder_VoxelMapCollectionDefinition" Subtype="DonJVenusReliefVolcanicMediumRocks" />
+    <Modifier>DonJVenusReliefVolcanicRockMaterial</Modifier>
+    <Storage Storage="stone_mediumstone" Probability="0.68" />
+    <Storage Storage="moonrocks_mediumstone" Probability="0.32" />
+  </Definition>
+  <Definition xsi:type="VR.EI.VoxelMapCollection">
+    <Id Type="MyObjectBuilder_VoxelMapCollectionDefinition" Subtype="DonJVenusReliefVolcanicLargeRocks" />
+    <Modifier>DonJVenusReliefVolcanicRockMaterial</Modifier>
+    <Storage Storage="stone_largestone" Probability="0.68" />
+    <Storage Storage="moonrocks_largestone" Probability="0.32" />
+  </Definition>
+  <Definition xsi:type="MyObjectBuilder_VoxelMaterialModifierDefinition">
+    <Id Type="MyObjectBuilder_VoxelMaterialModifierDefinition" Subtype="DonJVenusReliefTectonicRockMaterial" />
+    <Options>
+      <Option Chance="0.55">
+        <Change From="Stone" To="DonJVenusTessera" />
+        <Change From="MoonRocks" To="DonJVenusTessera" />
+        <Change From="MoonSoil" To="DonJVenusTessera" />
+      </Option>
+      <Option Chance="0.45">
+        <Change From="Stone" To="DonJVenusScarp" />
+        <Change From="MoonRocks" To="DonJVenusScarp" />
+        <Change From="MoonSoil" To="DonJVenusScarp" />
+      </Option>
+    </Options>
+  </Definition>
+  <Definition xsi:type="VR.EI.VoxelMapCollection">
+    <Id Type="MyObjectBuilder_VoxelMapCollectionDefinition" Subtype="DonJVenusReliefTectonicSmallRocks" />
+    <Modifier>DonJVenusReliefTectonicRockMaterial</Modifier>
+    <Storage Storage="stone_smallstone" Probability="0.33" />
+    <Storage Storage="moonrocks_smallstone" Probability="0.67" />
+  </Definition>
+  <Definition xsi:type="VR.EI.VoxelMapCollection">
+    <Id Type="MyObjectBuilder_VoxelMapCollectionDefinition" Subtype="DonJVenusReliefTectonicMediumRocks" />
+    <Modifier>DonJVenusReliefTectonicRockMaterial</Modifier>
+    <Storage Storage="stone_mediumstone" Probability="0.33" />
+    <Storage Storage="moonrocks_mediumstone" Probability="0.67" />
+  </Definition>
+  <Definition xsi:type="VR.EI.VoxelMapCollection">
+    <Id Type="MyObjectBuilder_VoxelMapCollectionDefinition" Subtype="DonJVenusReliefTectonicLargeRocks" />
+    <Modifier>DonJVenusReliefTectonicRockMaterial</Modifier>
+    <Storage Storage="stone_largestone" Probability="0.33" />
+    <Storage Storage="moonrocks_largestone" Probability="0.67" />
+  </Definition>
+</Definitions>
