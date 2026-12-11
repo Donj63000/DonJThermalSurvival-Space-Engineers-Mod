@@ -193,6 +193,7 @@ namespace DonJThermal.Integration
                     previousCapacity = restoredCapacity;
             }
 
+            _native.Manage(character);
             before = body.SuitChanges.Observe(modelSubtype,
                 climate.IsMaintainedShelter && climate.ShelterVerified, climate.Sample.AirK, before);
 
@@ -212,7 +213,6 @@ namespace DonJThermal.Integration
             ThermalInterval result = ThermalSimulation.Advance(
                 before, climate.Sample, SampleSeconds, charge * fullChargeJ, suit);
 
-            _native.Manage(character);
             if (!SuitEnergyAdapter.TryDebit(player, character, charge, result.ElectricalJ, fullChargeJ))
             {
                 // Une dépense trop petite pour être confirmée laisse la combinaison évoluer passivement.

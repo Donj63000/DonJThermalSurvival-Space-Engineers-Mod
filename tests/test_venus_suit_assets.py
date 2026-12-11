@@ -50,7 +50,7 @@ class VenusSuitAssetsTests(unittest.TestCase):
 
     def test_manifest_covers_complete_installed_asset_set(self):
         files = self.manifest["files"]
-        expected = {str(path.relative_to(MOD)) for path in self.paths}
+        expected = {path.relative_to(MOD).as_posix() for path in self.paths}
         expected.update("Textures/DonJVenusSuit/Suit_" + suffix + ".dds" for suffix in ("cm", "ng", "add"))
         expected.add("Textures/GUI/Icons/" + SUBTYPE + ".dds")
         self.assertEqual(set(files), expected)
@@ -80,7 +80,7 @@ class VenusSuitAssetsTests(unittest.TestCase):
         for path, blocks, parts in zip(self.paths, self.blocks, self.parts):
             with self.subTest(path=path.name):
                 triangles, vertices = struct.unpack_from("<ii", blocks["ModelInfo"])
-                report = reports[str(path.relative_to(MOD))]
+                report = reports[path.relative_to(MOD).as_posix()]
                 self.assertEqual(triangles, report["triangles"])
                 self.assertEqual(vertices, report["vertices"])
                 self.assertEqual(triangles * 3, sum(len(part["indices"]) for part in parts))

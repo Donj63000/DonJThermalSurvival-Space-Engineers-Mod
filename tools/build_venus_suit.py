@@ -611,7 +611,7 @@ def main():
         "character_subtype": MODEL_NAME,
         "rig_source_sha256": rig_data()["source"]["sha256"],
         "models": report,
-        "files": {str(path.relative_to(args.output)): {
+        "files": {path.relative_to(args.output).as_posix(): {
             "bytes": path.stat().st_size, "sha256": hashlib.sha256(path.read_bytes()).hexdigest()
         } for path in sorted(paths)}
     }
