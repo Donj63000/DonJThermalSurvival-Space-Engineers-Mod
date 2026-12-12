@@ -7,6 +7,7 @@
     <SpaceEngineersBin Condition="'$(SpaceEngineersBin)' == ''">$(MSBuildProgramFiles32)\Steam\steamapps\common\SpaceEngineers\Bin64</SpaceEngineersBin>
   </PropertyGroup>
   <ItemGroup>
+    <None Include="../../Mod/Data/DonJVenusReliefs.sbc" Link="DonJVenusReliefs.sbc" CopyToOutputDirectory="PreserveNewest" />
     <Compile Include="Program.cs" />
     <Compile Include="../../Mod/Data/Scripts/DonJThermal/Core/SuitThermalProfile.cs" Link="SuitThermalProfile.cs" />
     <Compile Include="../../Mod/Data/Scripts/DonJThermal/Integration/VenusCharacterDefinitions.cs" Link="VenusCharacterDefinitions.cs" />

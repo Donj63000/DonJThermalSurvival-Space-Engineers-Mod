@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Reflection;
 using System.Runtime.CompilerServices;
+using System.Xml.Linq;
 using DonJThermal.Integration;
 using Sandbox.Game;
 using Sandbox.Game.Components;
@@ -10,6 +11,7 @@ using VRage;
 using VRage.Game;
 using VRage.Game.ModAPI;
 using VRage.Utils;
+using VRageMath;
 
 internal static class Program
 {
@@ -57,8 +59,38 @@ internal static class Program
         return result;
     }
 
+    private static void VerifyVenusGravity()
+    {
+        var path = System.IO.Path.Combine(AppContext.BaseDirectory, "DonJVenusReliefs.sbc");
+        var planet = XDocument.Load(path).Root.Element("Definition");
+        var hills = planet.Element("HillParams");
+        double exponent = (float)planet.Element("GravityFalloffPower");
+        double surface = (float)planet.Element("SurfaceGravity");
+        double detail = (float)planet.Element("SurfaceDetail").Element("Scale");
+        foreach (double radius in new[] { 9500.0, 30000.0, 60000.0 })
+        {
+            double min = (float)(radius * (1.0 + (float)hills.Attribute("Min")));
+            double max = (float)(radius * (1.0 + (float)hills.Attribute("Max")));
+            var field = new MySphericalNaturalGravityComponent(min, max, exponent, surface);
+            Require(Math.Abs(field.GetWorldGravity(new Vector3D(radius, 0, 0)).Length() - 8.87) < 0.001,
+                "La pesanteur au sol de Venus a changé.");
+            // Je vérifie la limite depuis le fond d'une vallée, détail de surface compris.
+            Require(field.GravityLimit - min + detail < 20000.0, "Gravité au-delà des 20 km.");
+            Require(field.GetGravityMultiplier(new Vector3D(0, min - detail + 20000, 0)) == 0,
+                "Gravité résiduelle à 20 km.");
+            if (radius == 60000.0)
+            {
+                Require(field.GetGravityMultiplier(new Vector3D(0, 0, max + 19000)) > 0.05f,
+                    "Coupure prématurée au-dessus des sommets.");
+                Require(field.GravityLimit > 79961 && field.GravityLimit < 79962, "Portée inattendue.");
+                Console.WriteLine("Venus 120 km, fin de gravité à {0:F2} m du centre.", field.GravityLimit);
+            }
+        }
+    }
+
     private static void Main()
     {
+        VerifyVenusGravity();
         var gateId = MyStringHash.GetOrCompute(VenusSuitStatLogic.PermissionStatName);
         var healthId = MyStringHash.GetOrCompute("Health");
         var stats = new Dictionary<MyStringHash, MyEntityStat>

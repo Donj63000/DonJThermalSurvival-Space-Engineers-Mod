@@ -6,6 +6,8 @@
       <SubtypeId>DonJVenus</SubtypeId>
     </Id>
     <DisplayName>Vénus</DisplayName>
+    <!-- Je conserve le générateur et sa géométrie pour les anciennes sauvegardes. -->
+    <Public>false</Public>
     <Description>Vénus : reliefs Magellan, plaines basaltiques fracturées, rochers, brume ambrée et nuages opaques.</Description>
     <FolderName>DonJVenus</FolderName>
     <PlanetMaps Material="true" Ores="false" Biome="true" Occlusion="false" />

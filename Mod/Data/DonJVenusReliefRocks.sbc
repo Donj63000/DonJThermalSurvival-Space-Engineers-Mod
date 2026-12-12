@@ -66,4 +66,37 @@
     <Storage Storage="stone_largestone" Probability="0.33" />
     <Storage Storage="moonrocks_largestone" Probability="0.67" />
   </Definition>
+  <Definition xsi:type="MyObjectBuilder_VoxelMaterialModifierDefinition">
+    <Id Type="MyObjectBuilder_VoxelMaterialModifierDefinition" Subtype="DonJVenusReliefTalusRockMaterial" />
+    <Options>
+      <Option Chance="0.66">
+        <Change From="Stone" To="DonJVenusTalus" />
+        <Change From="MoonRocks" To="DonJVenusTalus" />
+        <Change From="MoonSoil" To="DonJVenusTalus" />
+      </Option>
+      <Option Chance="0.34">
+        <Change From="Stone" To="DonJVenusScarp" />
+        <Change From="MoonRocks" To="DonJVenusScarp" />
+        <Change From="MoonSoil" To="DonJVenusScarp" />
+      </Option>
+    </Options>
+  </Definition>
+  <Definition xsi:type="VR.EI.VoxelMapCollection">
+    <Id Type="MyObjectBuilder_VoxelMapCollectionDefinition" Subtype="DonJVenusReliefTalusSmallRocks" />
+    <Modifier>DonJVenusReliefTalusRockMaterial</Modifier>
+    <Storage Storage="stone_smallstone" Probability="0.42" />
+    <Storage Storage="moonrocks_smallstone" Probability="0.58" />
+  </Definition>
+  <Definition xsi:type="VR.EI.VoxelMapCollection">
+    <Id Type="MyObjectBuilder_VoxelMapCollectionDefinition" Subtype="DonJVenusReliefTalusMediumRocks" />
+    <Modifier>DonJVenusReliefTalusRockMaterial</Modifier>
+    <Storage Storage="stone_mediumstone" Probability="0.58" />
+    <Storage Storage="moonrocks_mediumstone" Probability="0.42" />
+  </Definition>
+  <Definition xsi:type="VR.EI.VoxelMapCollection">
+    <Id Type="MyObjectBuilder_VoxelMapCollectionDefinition" Subtype="DonJVenusReliefTalusLargeRocks" />
+    <Modifier>DonJVenusReliefTalusRockMaterial</Modifier>
+    <Storage Storage="stone_largestone" Probability="0.69" />
+    <Storage Storage="moonrocks_largestone" Probability="0.31" />
+  </Definition>
 </Definitions>

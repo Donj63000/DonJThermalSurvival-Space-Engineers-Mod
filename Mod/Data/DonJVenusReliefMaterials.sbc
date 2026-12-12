@@ -17,8 +17,23 @@
       <DamageRatio>1</DamageRatio>
       <ParticleEffect>Collision_Meteor</ParticleEffect>
       <ColorMetalXZnY>Textures/DonJVenusRelief/Surface/Volcanic_cm.dds</ColorMetalXZnY>
-      <NormalGlossXZnY>Textures/DonJVenus/Surface/Basalt_ng.dds</NormalGlossXZnY>
-      <ExtXZnY>Textures/DonJVenus/Surface/Basalt_add.dds</ExtXZnY>
+      <ColorMetalY>Textures/DonJVenusRelief/Surface/Volcanic_cm.dds</ColorMetalY>
+      <ColorMetalXZnYFar1>Textures/DonJVenusRelief/Surface/Plains_cm.dds</ColorMetalXZnYFar1>
+      <ColorMetalYFar1>Textures/DonJVenusRelief/Surface/Plains_cm.dds</ColorMetalYFar1>
+      <ColorMetalXZnYFar2>Textures/DonJVenusRelief/Surface/Plains_cm.dds</ColorMetalXZnYFar2>
+      <ColorMetalYFar2>Textures/DonJVenusRelief/Surface/Plains_cm.dds</ColorMetalYFar2>
+      <NormalGlossXZnY>Textures/DonJVenusRelief/Surface/Volcanic_ng.dds</NormalGlossXZnY>
+      <NormalGlossY>Textures/DonJVenusRelief/Surface/Volcanic_ng.dds</NormalGlossY>
+      <NormalGlossXZnYFar1>Textures/DonJVenusRelief/Surface/Plains_ng.dds</NormalGlossXZnYFar1>
+      <NormalGlossYFar1>Textures/DonJVenusRelief/Surface/Plains_ng.dds</NormalGlossYFar1>
+      <NormalGlossXZnYFar2>Textures/DonJVenusRelief/Surface/Plains_ng.dds</NormalGlossXZnYFar2>
+      <NormalGlossYFar2>Textures/DonJVenusRelief/Surface/Plains_ng.dds</NormalGlossYFar2>
+      <ExtXZnY>Textures/DonJVenusRelief/Surface/Volcanic_add.dds</ExtXZnY>
+      <ExtY>Textures/DonJVenusRelief/Surface/Volcanic_add.dds</ExtY>
+      <ExtXZnYFar1>Textures/DonJVenusRelief/Surface/Plains_add.dds</ExtXZnYFar1>
+      <ExtYFar1>Textures/DonJVenusRelief/Surface/Plains_add.dds</ExtYFar1>
+      <ExtXZnYFar2>Textures/DonJVenusRelief/Surface/Plains_add.dds</ExtXZnYFar2>
+      <ExtYFar2>Textures/DonJVenusRelief/Surface/Plains_add.dds</ExtYFar2>
       <InitialScale>12</InitialScale>
       <ScaleMultiplier>6</ScaleMultiplier>
       <InitialDistance>40</InitialDistance>
@@ -26,9 +41,9 @@
       <TilingScale>32</TilingScale>
       <ExtDetailScale>0</ExtDetailScale>
       <Far1Distance>160</Far1Distance>
-      <Far1Scale>72</Far1Scale>
+      <Far1Scale>83</Far1Scale>
       <Far2Distance>2560</Far2Distance>
-      <Far2Scale>480</Far2Scale>
+      <Far2Scale>577</Far2Scale>
       <SimpleTilingSetup>
         <InitialScale>12</InitialScale>
         <ScaleMultiplier>6</ScaleMultiplier>
@@ -37,23 +52,23 @@
         <TilingScale>32</TilingScale>
         <ExtDetailScale>0</ExtDetailScale>
         <Far1Distance>160</Far1Distance>
-        <Far1Scale>72</Far1Scale>
+        <Far1Scale>83</Far1Scale>
         <Far2Distance>2560</Far2Distance>
-        <Far2Scale>480</Far2Scale>
+        <Far2Scale>577</Far2Scale>
       </SimpleTilingSetup>
       <FoliageColorTextureArray>
         <Color>Textures/DonJVenusRelief/Surface/Volcanic_cm.dds</Color>
       </FoliageColorTextureArray>
       <FoliageNormalTextureArray>
-        <Normal>Textures/DonJVenus/Surface/Basalt_ng.dds</Normal>
+        <Normal>Textures/DonJVenusRelief/Surface/Volcanic_ng.dds</Normal>
       </FoliageNormalTextureArray>
       <FoliageType>1</FoliageType>
-      <FoliageDensity>0.35</FoliageDensity>
+      <FoliageDensity>0.27</FoliageDensity>
       <FoliageScale>
-        <X>0.52</X>
-        <Y>0.28</Y>
+        <X>0.39</X>
+        <Y>0.17</Y>
       </FoliageScale>
-      <FoliageRandomRescaleMult>0.47</FoliageRandomRescaleMult>
+      <FoliageRandomRescaleMult>0.57</FoliageRandomRescaleMult>
     </VoxelMaterial>
     <VoxelMaterial xsi:type="MyObjectBuilder_Dx11VoxelMaterialDefinition">
       <Id>
@@ -70,9 +85,24 @@
       <IsIndestructible>false</IsIndestructible>
       <DamageRatio>1</DamageRatio>
       <ParticleEffect>Collision_Meteor</ParticleEffect>
-      <ColorMetalXZnY>Textures/DonJVenus/Surface/Highlands_cm.dds</ColorMetalXZnY>
-      <NormalGlossXZnY>Textures/DonJVenus/Surface/Highlands_ng.dds</NormalGlossXZnY>
-      <ExtXZnY>Textures/DonJVenus/Surface/Highlands_add.dds</ExtXZnY>
+      <ColorMetalXZnY>Textures/DonJVenusRelief/Surface/Talus_cm.dds</ColorMetalXZnY>
+      <ColorMetalY>Textures/DonJVenusRelief/Surface/Talus_cm.dds</ColorMetalY>
+      <ColorMetalXZnYFar1>Textures/DonJVenusRelief/Surface/Plains_cm.dds</ColorMetalXZnYFar1>
+      <ColorMetalYFar1>Textures/DonJVenusRelief/Surface/Plains_cm.dds</ColorMetalYFar1>
+      <ColorMetalXZnYFar2>Textures/DonJVenusRelief/Surface/Plains_cm.dds</ColorMetalXZnYFar2>
+      <ColorMetalYFar2>Textures/DonJVenusRelief/Surface/Plains_cm.dds</ColorMetalYFar2>
+      <NormalGlossXZnY>Textures/DonJVenusRelief/Surface/Talus_ng.dds</NormalGlossXZnY>
+      <NormalGlossY>Textures/DonJVenusRelief/Surface/Talus_ng.dds</NormalGlossY>
+      <NormalGlossXZnYFar1>Textures/DonJVenusRelief/Surface/Plains_ng.dds</NormalGlossXZnYFar1>
+      <NormalGlossYFar1>Textures/DonJVenusRelief/Surface/Plains_ng.dds</NormalGlossYFar1>
+      <NormalGlossXZnYFar2>Textures/DonJVenusRelief/Surface/Plains_ng.dds</NormalGlossXZnYFar2>
+      <NormalGlossYFar2>Textures/DonJVenusRelief/Surface/Plains_ng.dds</NormalGlossYFar2>
+      <ExtXZnY>Textures/DonJVenusRelief/Surface/Talus_add.dds</ExtXZnY>
+      <ExtY>Textures/DonJVenusRelief/Surface/Talus_add.dds</ExtY>
+      <ExtXZnYFar1>Textures/DonJVenusRelief/Surface/Plains_add.dds</ExtXZnYFar1>
+      <ExtYFar1>Textures/DonJVenusRelief/Surface/Plains_add.dds</ExtYFar1>
+      <ExtXZnYFar2>Textures/DonJVenusRelief/Surface/Plains_add.dds</ExtXZnYFar2>
+      <ExtYFar2>Textures/DonJVenusRelief/Surface/Plains_add.dds</ExtYFar2>
       <InitialScale>3.2</InitialScale>
       <ScaleMultiplier>6</ScaleMultiplier>
       <InitialDistance>40</InitialDistance>
@@ -80,9 +110,9 @@
       <TilingScale>32</TilingScale>
       <ExtDetailScale>0</ExtDetailScale>
       <Far1Distance>160</Far1Distance>
-      <Far1Scale>32</Far1Scale>
+      <Far1Scale>47</Far1Scale>
       <Far2Distance>2560</Far2Distance>
-      <Far2Scale>240</Far2Scale>
+      <Far2Scale>367</Far2Scale>
       <SimpleTilingSetup>
         <InitialScale>3.2</InitialScale>
         <ScaleMultiplier>6</ScaleMultiplier>
@@ -91,25 +121,25 @@
         <TilingScale>32</TilingScale>
         <ExtDetailScale>0</ExtDetailScale>
         <Far1Distance>160</Far1Distance>
-        <Far1Scale>32</Far1Scale>
+        <Far1Scale>47</Far1Scale>
         <Far2Distance>2560</Far2Distance>
-        <Far2Scale>240</Far2Scale>
+        <Far2Scale>367</Far2Scale>
       </SimpleTilingSetup>
       <FoliageColorTextureArray>
-        <Color>Textures/DonJVenus/Surface/Highlands_cm.dds</Color>
+        <Color>Textures/DonJVenusRelief/Surface/Talus_cm.dds</Color>
         <Color>Textures/DonJVenus/Surface/Basalt_cm.dds</Color>
       </FoliageColorTextureArray>
       <FoliageNormalTextureArray>
-        <Normal>Textures/DonJVenus/Surface/Highlands_ng.dds</Normal>
+        <Normal>Textures/DonJVenusRelief/Surface/Talus_ng.dds</Normal>
         <Normal>Textures/DonJVenus/Surface/Basalt_ng.dds</Normal>
       </FoliageNormalTextureArray>
       <FoliageType>1</FoliageType>
-      <FoliageDensity>1.95</FoliageDensity>
+      <FoliageDensity>1.86</FoliageDensity>
       <FoliageScale>
-        <X>0.8</X>
-        <Y>0.62</Y>
+        <X>0.64</X>
+        <Y>0.37</Y>
       </FoliageScale>
-      <FoliageRandomRescaleMult>0.58</FoliageRandomRescaleMult>
+      <FoliageRandomRescaleMult>0.64</FoliageRandomRescaleMult>
     </VoxelMaterial>
     <VoxelMaterial xsi:type="MyObjectBuilder_Dx11VoxelMaterialDefinition">
       <Id>
@@ -126,9 +156,24 @@
       <IsIndestructible>false</IsIndestructible>
       <DamageRatio>1</DamageRatio>
       <ParticleEffect>Collision_Meteor</ParticleEffect>
-      <ColorMetalXZnY>Textures/DonJVenus/Surface/Highlands_cm.dds</ColorMetalXZnY>
-      <NormalGlossXZnY>Textures/DonJVenus/Surface/Highlands_ng.dds</NormalGlossXZnY>
-      <ExtXZnY>Textures/DonJVenus/Surface/Highlands_add.dds</ExtXZnY>
+      <ColorMetalXZnY>Textures/DonJVenusRelief/Surface/Tessera_cm.dds</ColorMetalXZnY>
+      <ColorMetalY>Textures/DonJVenusRelief/Surface/Tessera_cm.dds</ColorMetalY>
+      <ColorMetalXZnYFar1>Textures/DonJVenusRelief/Surface/Ridges_cm.dds</ColorMetalXZnYFar1>
+      <ColorMetalYFar1>Textures/DonJVenusRelief/Surface/Ridges_cm.dds</ColorMetalYFar1>
+      <ColorMetalXZnYFar2>Textures/DonJVenusRelief/Surface/Ridges_cm.dds</ColorMetalXZnYFar2>
+      <ColorMetalYFar2>Textures/DonJVenusRelief/Surface/Ridges_cm.dds</ColorMetalYFar2>
+      <NormalGlossXZnY>Textures/DonJVenusRelief/Surface/Tessera_ng.dds</NormalGlossXZnY>
+      <NormalGlossY>Textures/DonJVenusRelief/Surface/Tessera_ng.dds</NormalGlossY>
+      <NormalGlossXZnYFar1>Textures/DonJVenusRelief/Surface/Ridges_ng.dds</NormalGlossXZnYFar1>
+      <NormalGlossYFar1>Textures/DonJVenusRelief/Surface/Ridges_ng.dds</NormalGlossYFar1>
+      <NormalGlossXZnYFar2>Textures/DonJVenusRelief/Surface/Ridges_ng.dds</NormalGlossXZnYFar2>
+      <NormalGlossYFar2>Textures/DonJVenusRelief/Surface/Ridges_ng.dds</NormalGlossYFar2>
+      <ExtXZnY>Textures/DonJVenusRelief/Surface/Tessera_add.dds</ExtXZnY>
+      <ExtY>Textures/DonJVenusRelief/Surface/Tessera_add.dds</ExtY>
+      <ExtXZnYFar1>Textures/DonJVenusRelief/Surface/Ridges_add.dds</ExtXZnYFar1>
+      <ExtYFar1>Textures/DonJVenusRelief/Surface/Ridges_add.dds</ExtYFar1>
+      <ExtXZnYFar2>Textures/DonJVenusRelief/Surface/Ridges_add.dds</ExtXZnYFar2>
+      <ExtYFar2>Textures/DonJVenusRelief/Surface/Ridges_add.dds</ExtYFar2>
       <InitialScale>13.5</InitialScale>
       <ScaleMultiplier>5</ScaleMultiplier>
       <InitialDistance>40</InitialDistance>
@@ -136,9 +181,9 @@
       <TilingScale>32</TilingScale>
       <ExtDetailScale>0</ExtDetailScale>
       <Far1Distance>160</Far1Distance>
-      <Far1Scale>72</Far1Scale>
+      <Far1Scale>101</Far1Scale>
       <Far2Distance>2560</Far2Distance>
-      <Far2Scale>560</Far2Scale>
+      <Far2Scale>719</Far2Scale>
       <SimpleTilingSetup>
         <InitialScale>13.5</InitialScale>
         <ScaleMultiplier>5</ScaleMultiplier>
@@ -147,25 +192,25 @@
         <TilingScale>32</TilingScale>
         <ExtDetailScale>0</ExtDetailScale>
         <Far1Distance>160</Far1Distance>
-        <Far1Scale>72</Far1Scale>
+        <Far1Scale>101</Far1Scale>
         <Far2Distance>2560</Far2Distance>
-        <Far2Scale>560</Far2Scale>
+        <Far2Scale>719</Far2Scale>
       </SimpleTilingSetup>
       <FoliageColorTextureArray>
-        <Color>Textures/DonJVenus/Surface/Highlands_cm.dds</Color>
+        <Color>Textures/DonJVenusRelief/Surface/Tessera_cm.dds</Color>
         <Color>Textures/DonJVenus/Surface/Basalt_cm.dds</Color>
       </FoliageColorTextureArray>
       <FoliageNormalTextureArray>
-        <Normal>Textures/DonJVenus/Surface/Highlands_ng.dds</Normal>
+        <Normal>Textures/DonJVenusRelief/Surface/Tessera_ng.dds</Normal>
         <Normal>Textures/DonJVenus/Surface/Basalt_ng.dds</Normal>
       </FoliageNormalTextureArray>
       <FoliageType>1</FoliageType>
-      <FoliageDensity>1.18</FoliageDensity>
+      <FoliageDensity>1.24</FoliageDensity>
       <FoliageScale>
-        <X>1.02</X>
-        <Y>0.56</Y>
+        <X>0.58</X>
+        <Y>0.29</Y>
       </FoliageScale>
-      <FoliageRandomRescaleMult>0.42</FoliageRandomRescaleMult>
+      <FoliageRandomRescaleMult>0.58</FoliageRandomRescaleMult>
     </VoxelMaterial>
     <VoxelMaterial xsi:type="MyObjectBuilder_Dx11VoxelMaterialDefinition">
       <Id>
@@ -182,9 +227,24 @@
       <IsIndestructible>false</IsIndestructible>
       <DamageRatio>1</DamageRatio>
       <ParticleEffect>Collision_Meteor</ParticleEffect>
-      <ColorMetalXZnY>Textures/DonJVenusRelief/Surface/Volcanic_cm.dds</ColorMetalXZnY>
-      <NormalGlossXZnY>Textures/DonJVenus/Surface/Basalt_ng.dds</NormalGlossXZnY>
-      <ExtXZnY>Textures/DonJVenus/Surface/Basalt_add.dds</ExtXZnY>
+      <ColorMetalXZnY>Textures/DonJVenusRelief/Surface/Caldera_cm.dds</ColorMetalXZnY>
+      <ColorMetalY>Textures/DonJVenusRelief/Surface/Caldera_cm.dds</ColorMetalY>
+      <ColorMetalXZnYFar1>Textures/DonJVenusRelief/Surface/Plains_cm.dds</ColorMetalXZnYFar1>
+      <ColorMetalYFar1>Textures/DonJVenusRelief/Surface/Plains_cm.dds</ColorMetalYFar1>
+      <ColorMetalXZnYFar2>Textures/DonJVenusRelief/Surface/Plains_cm.dds</ColorMetalXZnYFar2>
+      <ColorMetalYFar2>Textures/DonJVenusRelief/Surface/Plains_cm.dds</ColorMetalYFar2>
+      <NormalGlossXZnY>Textures/DonJVenusRelief/Surface/Caldera_ng.dds</NormalGlossXZnY>
+      <NormalGlossY>Textures/DonJVenusRelief/Surface/Caldera_ng.dds</NormalGlossY>
+      <NormalGlossXZnYFar1>Textures/DonJVenusRelief/Surface/Plains_ng.dds</NormalGlossXZnYFar1>
+      <NormalGlossYFar1>Textures/DonJVenusRelief/Surface/Plains_ng.dds</NormalGlossYFar1>
+      <NormalGlossXZnYFar2>Textures/DonJVenusRelief/Surface/Plains_ng.dds</NormalGlossXZnYFar2>
+      <NormalGlossYFar2>Textures/DonJVenusRelief/Surface/Plains_ng.dds</NormalGlossYFar2>
+      <ExtXZnY>Textures/DonJVenusRelief/Surface/Caldera_add.dds</ExtXZnY>
+      <ExtY>Textures/DonJVenusRelief/Surface/Caldera_add.dds</ExtY>
+      <ExtXZnYFar1>Textures/DonJVenusRelief/Surface/Plains_add.dds</ExtXZnYFar1>
+      <ExtYFar1>Textures/DonJVenusRelief/Surface/Plains_add.dds</ExtYFar1>
+      <ExtXZnYFar2>Textures/DonJVenusRelief/Surface/Plains_add.dds</ExtXZnYFar2>
+      <ExtYFar2>Textures/DonJVenusRelief/Surface/Plains_add.dds</ExtYFar2>
       <InitialScale>4.5</InitialScale>
       <ScaleMultiplier>6</ScaleMultiplier>
       <InitialDistance>40</InitialDistance>
@@ -192,9 +252,9 @@
       <TilingScale>32</TilingScale>
       <ExtDetailScale>0</ExtDetailScale>
       <Far1Distance>160</Far1Distance>
-      <Far1Scale>36</Far1Scale>
+      <Far1Scale>59</Far1Scale>
       <Far2Distance>2560</Far2Distance>
-      <Far2Scale>300</Far2Scale>
+      <Far2Scale>463</Far2Scale>
       <SimpleTilingSetup>
         <InitialScale>4.5</InitialScale>
         <ScaleMultiplier>6</ScaleMultiplier>
@@ -203,25 +263,25 @@
         <TilingScale>32</TilingScale>
         <ExtDetailScale>0</ExtDetailScale>
         <Far1Distance>160</Far1Distance>
-        <Far1Scale>36</Far1Scale>
+        <Far1Scale>59</Far1Scale>
         <Far2Distance>2560</Far2Distance>
-        <Far2Scale>300</Far2Scale>
+        <Far2Scale>463</Far2Scale>
       </SimpleTilingSetup>
       <FoliageColorTextureArray>
-        <Color>Textures/DonJVenusRelief/Surface/Volcanic_cm.dds</Color>
+        <Color>Textures/DonJVenusRelief/Surface/Caldera_cm.dds</Color>
         <Color>Textures/DonJVenus/Surface/Basalt_cm.dds</Color>
       </FoliageColorTextureArray>
       <FoliageNormalTextureArray>
-        <Normal>Textures/DonJVenus/Surface/Basalt_ng.dds</Normal>
+        <Normal>Textures/DonJVenusRelief/Surface/Caldera_ng.dds</Normal>
         <Normal>Textures/DonJVenus/Surface/Basalt_ng.dds</Normal>
       </FoliageNormalTextureArray>
       <FoliageType>1</FoliageType>
-      <FoliageDensity>0.95</FoliageDensity>
+      <FoliageDensity>1.28</FoliageDensity>
       <FoliageScale>
-        <X>0.74</X>
-        <Y>0.54</Y>
+        <X>0.38</X>
+        <Y>0.2</Y>
       </FoliageScale>
-      <FoliageRandomRescaleMult>0.52</FoliageRandomRescaleMult>
+      <FoliageRandomRescaleMult>0.62</FoliageRandomRescaleMult>
     </VoxelMaterial>
     <VoxelMaterial xsi:type="MyObjectBuilder_Dx11VoxelMaterialDefinition">
       <Id>
@@ -238,9 +298,24 @@
       <IsIndestructible>false</IsIndestructible>
       <DamageRatio>1</DamageRatio>
       <ParticleEffect>Collision_Meteor</ParticleEffect>
-      <ColorMetalXZnY>Textures/DonJVenus/Surface/Basalt_cm.dds</ColorMetalXZnY>
-      <NormalGlossXZnY>Textures/DonJVenus/Surface/Basalt_ng.dds</NormalGlossXZnY>
-      <ExtXZnY>Textures/DonJVenus/Surface/Basalt_add.dds</ExtXZnY>
+      <ColorMetalXZnY>Textures/DonJVenusRelief/Surface/Scarp_cm.dds</ColorMetalXZnY>
+      <ColorMetalY>Textures/DonJVenusRelief/Surface/Scarp_cm.dds</ColorMetalY>
+      <ColorMetalXZnYFar1>Textures/DonJVenusRelief/Surface/Ridges_cm.dds</ColorMetalXZnYFar1>
+      <ColorMetalYFar1>Textures/DonJVenusRelief/Surface/Ridges_cm.dds</ColorMetalYFar1>
+      <ColorMetalXZnYFar2>Textures/DonJVenusRelief/Surface/Ridges_cm.dds</ColorMetalXZnYFar2>
+      <ColorMetalYFar2>Textures/DonJVenusRelief/Surface/Ridges_cm.dds</ColorMetalYFar2>
+      <NormalGlossXZnY>Textures/DonJVenusRelief/Surface/Scarp_ng.dds</NormalGlossXZnY>
+      <NormalGlossY>Textures/DonJVenusRelief/Surface/Scarp_ng.dds</NormalGlossY>
+      <NormalGlossXZnYFar1>Textures/DonJVenusRelief/Surface/Ridges_ng.dds</NormalGlossXZnYFar1>
+      <NormalGlossYFar1>Textures/DonJVenusRelief/Surface/Ridges_ng.dds</NormalGlossYFar1>
+      <NormalGlossXZnYFar2>Textures/DonJVenusRelief/Surface/Ridges_ng.dds</NormalGlossXZnYFar2>
+      <NormalGlossYFar2>Textures/DonJVenusRelief/Surface/Ridges_ng.dds</NormalGlossYFar2>
+      <ExtXZnY>Textures/DonJVenusRelief/Surface/Scarp_add.dds</ExtXZnY>
+      <ExtY>Textures/DonJVenusRelief/Surface/Scarp_add.dds</ExtY>
+      <ExtXZnYFar1>Textures/DonJVenusRelief/Surface/Ridges_add.dds</ExtXZnYFar1>
+      <ExtYFar1>Textures/DonJVenusRelief/Surface/Ridges_add.dds</ExtYFar1>
+      <ExtXZnYFar2>Textures/DonJVenusRelief/Surface/Ridges_add.dds</ExtXZnYFar2>
+      <ExtYFar2>Textures/DonJVenusRelief/Surface/Ridges_add.dds</ExtYFar2>
       <InitialScale>16</InitialScale>
       <ScaleMultiplier>5</ScaleMultiplier>
       <InitialDistance>40</InitialDistance>
@@ -248,9 +323,9 @@
       <TilingScale>32</TilingScale>
       <ExtDetailScale>0</ExtDetailScale>
       <Far1Distance>160</Far1Distance>
-      <Far1Scale>96</Far1Scale>
+      <Far1Scale>113</Far1Scale>
       <Far2Distance>2560</Far2Distance>
-      <Far2Scale>640</Far2Scale>
+      <Far2Scale>811</Far2Scale>
       <SimpleTilingSetup>
         <InitialScale>16</InitialScale>
         <ScaleMultiplier>5</ScaleMultiplier>
@@ -259,25 +334,25 @@
         <TilingScale>32</TilingScale>
         <ExtDetailScale>0</ExtDetailScale>
         <Far1Distance>160</Far1Distance>
-        <Far1Scale>96</Far1Scale>
+        <Far1Scale>113</Far1Scale>
         <Far2Distance>2560</Far2Distance>
-        <Far2Scale>640</Far2Scale>
+        <Far2Scale>811</Far2Scale>
       </SimpleTilingSetup>
       <FoliageColorTextureArray>
-        <Color>Textures/DonJVenus/Surface/Basalt_cm.dds</Color>
+        <Color>Textures/DonJVenusRelief/Surface/Scarp_cm.dds</Color>
         <Color>Textures/DonJVenus/Surface/Highlands_cm.dds</Color>
       </FoliageColorTextureArray>
       <FoliageNormalTextureArray>
-        <Normal>Textures/DonJVenus/Surface/Basalt_ng.dds</Normal>
+        <Normal>Textures/DonJVenusRelief/Surface/Scarp_ng.dds</Normal>
         <Normal>Textures/DonJVenus/Surface/Highlands_ng.dds</Normal>
       </FoliageNormalTextureArray>
       <FoliageType>1</FoliageType>
-      <FoliageDensity>0.66</FoliageDensity>
+      <FoliageDensity>0.32</FoliageDensity>
       <FoliageScale>
-        <X>0.88</X>
-        <Y>0.39</Y>
+        <X>0.49</X>
+        <Y>0.23</Y>
       </FoliageScale>
-      <FoliageRandomRescaleMult>0.48</FoliageRandomRescaleMult>
+      <FoliageRandomRescaleMult>0.57</FoliageRandomRescaleMult>
     </VoxelMaterial>
   </VoxelMaterials>
 </Definitions>

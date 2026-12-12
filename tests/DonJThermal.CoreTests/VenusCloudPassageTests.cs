@@ -4,6 +4,89 @@ using Xunit;
 
 public sealed class VenusCloudPassageTests
 {
+    [Fact]
+    public void AtmosphereHaloIsBoundedAcrossSlopesAndReturnsToNativeAtTheCloudTop()
+    {
+        for (int height = -3000; height <= 70000; height += 100)
+        {
+            var sample = VenusCloudPassage.SampleReliefs(height, 0, 0, 1, 150, 1);
+            double attenuation = sample.Atmosphere * (1 - Math.Exp(-1000.0 * sample.Density));
+            Assert.InRange(attenuation, 0.96499, 0.96501);
+        }
+        Assert.Equal(0.90f, VenusCloudPassage.SampleReliefs(76999.99, 0, 0, 1, 0, 1).Atmosphere);
+        Assert.Equal(0f, VenusCloudPassage.SampleReliefs(77000, 0, 0, 1, 0, 1).Atmosphere);
+        Assert.Equal(0f, VenusCloudPassage.Sample(57000, 0).Atmosphere);
+    }
+
+    [Theory]
+    [InlineData(-3000, 214, 184, 1)]
+    [InlineData(0, 221, 191, 18)]
+    [InlineData(42000, 231, 205, 93)]
+    [InlineData(70000, 243, 232, 205)]
+    public void ReliefsUsesGoldenHazeAndCreamCloudsInDaylight(double altitude, int red, int green, int blue)
+    {
+        var day = VenusCloudPassage.SampleReliefs(altitude, 1, 0, 0, 100, 1);
+        var night = VenusCloudPassage.SampleReliefs(altitude, 1, 0, 0, 100, -1);
+        Assert.Equal(red, (int)Math.Round(day.Red * 255));
+        Assert.Equal(green, (int)Math.Round(day.Green * 255));
+        Assert.Equal(blue, (int)Math.Round(day.Blue * 255));
+        Assert.True(night.Red < day.Red && night.Green < day.Green && night.Blue < day.Blue);
+        Assert.Equal(day.Density, night.Density);
+    }
+
+    [Fact]
+    public void ReliefsSlowHazeKeepsTheForegroundVisibleAndVeilsTheHorizon()
+    {
+        var initial = VenusCloudPassage.SampleReliefs(0, 1, 0, 0, 0, 1);
+        Assert.NotEqual(initial.Density, VenusCloudPassage.SampleReliefs(0, 0, 1, 0, 0, 1).Density);
+        Assert.NotEqual(initial.Density, VenusCloudPassage.SampleReliefs(0, 1, 0, 0, 120, 1).Density);
+        for (int time = 0; time <= 1000; time += 5)
+        {
+            double density = VenusCloudPassage.SampleReliefs(0, 1, 0, 0, time, 1).Density;
+            double next = VenusCloudPassage.SampleReliefs(0, 1, 0, 0, time + 1, 1).Density;
+            Assert.True(Math.Abs(next - density) < 0.000004);
+            Assert.True(0.87 * (1.0 - Math.Exp(-25.0 * density)) < 0.05);
+            Assert.InRange(0.87 * (1.0 - Math.Exp(-1000.0 * density)), 0.65, 0.76);
+            Assert.True(VenusCloudPassage.SampleReliefs(10000, 1, 0, 0, time, 1).Density < density);
+        }
+    }
+
+    [Fact]
+    public void ReliefsCrossesAllThreeCloudsAndReturnsToNativeHazeWithoutAStep()
+    {
+        foreach (double radius in new[] { 9500.0, 30000.0, 60000.0 })
+        {
+            foreach (double height in new[] { 48000.0, 57000.0, 70000.0 })
+            {
+                double scaled = VenusAtmosphere.ScaleAltitudeMeters(
+                    radius * height / VenusAtmosphere.MapReferenceRadiusMeters, radius);
+                var sample = VenusCloudPassage.SampleReliefs(scaled, 0, 0, 1, 0, 1);
+                Assert.InRange(sample.Density, 0.009f, 0.025f);
+            }
+        }
+        var last = VenusCloudPassage.SampleReliefs(76999.99, 0, 0, 1, 100, 1);
+        Assert.Equal(0.00175f, last.Density);
+        Assert.Equal(221f / 255, last.Red);
+        Assert.Equal(191f / 255, last.Green);
+        Assert.Equal(18f / 255, last.Blue);
+        var night = VenusCloudPassage.SampleReliefs(76999.99, 0, 0, 1, 100, -1);
+        Assert.Equal(last.Red * 0.5f, night.Red);
+    }
+
+    [Theory]
+    [InlineData(77000, 1, 0, 1)]
+    [InlineData(-11000, 1, 0, 1)]
+    [InlineData(double.NaN, 1, 0, 1)]
+    [InlineData(0, 0, 0, 1)]
+    [InlineData(0, double.PositiveInfinity, 0, 1)]
+    [InlineData(0, 1, double.NaN, 1)]
+    [InlineData(0, 1, 0, double.NaN)]
+    public void ReliefsReleasesFogOutsideTheAtmosphereOrWithInvalidInputs(
+        double height, double x, double time, double sunDot)
+    {
+        Assert.Equal(0f, VenusCloudPassage.SampleReliefs(height, x, 0, 0, time, sunDot).Density);
+    }
+
     [Theory]
     [InlineData(-3500.0)]
     [InlineData(0.0)]

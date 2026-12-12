@@ -6,6 +6,8 @@
       <SubtypeId>DonJVenusRelief</SubtypeId>
     </Id>
     <DisplayName>Vénus — Relief</DisplayName>
+    <!-- Les mondes existants utilisent encore cette version à relief accentué. -->
+    <Public>false</Public>
     <Description>Vénus avec relief accentué, rifts, hauts plateaux, caldeira de Maat Mons et trois couches nuageuses. Diamètre conseillé de 120 km.</Description>
     <FolderName>DonJVenusRelief</FolderName>
     <PlanetMaps Material="true" Ores="false" Biome="true" Occlusion="false" />

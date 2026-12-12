@@ -13,5 +13,50 @@
       <SoftParticleDistanceScale>1.5</SoftParticleDistanceScale>
       <TriangleFaceCulling>false</TriangleFaceCulling>
     </TransparentMaterial>
+    <TransparentMaterial>
+      <Id>
+        <TypeId>TransparentMaterialDefinition</TypeId>
+        <SubtypeId>DonJVenusRipples</SubtypeId>
+      </Id>
+      <Texture>Textures/DonJVenusConvection/Ripples_ca.dds</Texture>
+      <UseAtlas>false</UseAtlas>
+      <AlphaMistingEnable>false</AlphaMistingEnable>
+      <CanBeAffectedByOtherLights>false</CanBeAffectedByOtherLights>
+      <IgnoreDepth>false</IgnoreDepth>
+      <SoftParticleDistanceScale>0.6</SoftParticleDistanceScale>
+      <TriangleFaceCulling>false</TriangleFaceCulling>
+    </TransparentMaterial>
+    <TransparentMaterial>
+      <Id>
+        <TypeId>TransparentMaterialDefinition</TypeId>
+        <SubtypeId>DonJVenusMineralPlume</SubtypeId>
+      </Id>
+      <Texture>Textures/DonJVenusConvection/MineralPlume_ca.dds</Texture>
+      <UseAtlas>false</UseAtlas>
+      <AlphaMistingEnable>false</AlphaMistingEnable>
+      <CanBeAffectedByOtherLights>false</CanBeAffectedByOtherLights>
+      <IgnoreDepth>false</IgnoreDepth>
+      <SoftParticleDistanceScale>1.5</SoftParticleDistanceScale>
+      <TriangleFaceCulling>false</TriangleFaceCulling>
+    </TransparentMaterial>
+    <!-- Le modèle d'essai utilise SHIELD pour lire le décor à travers des normales animées. -->
+    <TransparentMaterial>
+      <Id>
+        <TypeId>TransparentMaterialDefinition</TypeId>
+        <SubtypeId>DonJVenusRefraction</SubtypeId>
+      </Id>
+      <Texture>Textures/DonJVenusConvection/Heat_alphamask.dds</Texture>
+      <GlossTexture>Textures/DonJVenusConvection/Heat_ng.dds</GlossTexture>
+      <UseAtlas>false</UseAtlas>
+      <ShadowMultiplier><X>1</X><Y>0.32</Y><Z>0</Z><W>0</W></ShadowMultiplier>
+      <LightMultiplier><X>0</X><Y>3</Y><Z>0</Z><W>0</W></LightMultiplier>
+      <Reflectivity>0</Reflectivity>
+      <Fresnel>-1</Fresnel>
+      <ReflectionShadow>0.004</ReflectionShadow>
+      <TriangleFaceCulling>false</TriangleFaceCulling>
+      <SoftParticleDistanceScale>1</SoftParticleDistanceScale>
+      <SpecularColorFactor>0</SpecularColorFactor>
+      <Gloss>0</Gloss>
+    </TransparentMaterial>
   </TransparentMaterials>
 </Definitions>

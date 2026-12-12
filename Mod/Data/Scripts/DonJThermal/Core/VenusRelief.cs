@@ -69,7 +69,11 @@ namespace DonJThermal.Core
 
         public static double HeatFraction(double x, double y, double z)
         {
-            double d2 = Maat.DistanceSquared(x, y, z);
+            return HeatFromDistanceSquared(Maat.DistanceSquared(x, y, z));
+        }
+
+        internal static double HeatFromDistanceSquared(double d2)
+        {
             return d2 >= VentRadius * VentRadius ? 0.0 : Smooth(1.0 - d2 / (VentRadius * VentRadius));
         }
 

@@ -84,15 +84,19 @@ def source_angles(rows, columns):
     return latitude, longitude
 
 
-def face_vectors(face, size, first_row=0, row_count=None):
-    if face not in FACE_NAMES or size < 2:
+def face_vectors(face, size, first_row=0, row_count=None, halo=0):
+    if face not in FACE_NAMES or size < 2 or not isinstance(halo, int) or not 0 <= halo < size:
         raise ValueError("Face ou résolution de cube invalide.")
     if row_count is None:
         row_count = size - first_row
     if first_row < 0 or row_count < 1 or first_row + row_count > size:
         raise ValueError("Plage de lignes invalide.")
     axis = np.linspace(-1.0, 1.0, size, dtype=np.float64)
-    u, v = np.meshgrid(axis, axis[first_row:first_row + row_count])
+    # Pour estimer les pentes au bord, je prolonge la projection sur la face voisine.
+    if halo:
+        outer = 1.0 + np.arange(1, halo + 1) * (2.0 / (size - 1))
+        axis = np.r_[-outer[::-1], axis, outer]
+    u, v = np.meshgrid(axis, axis[first_row:first_row + row_count + 2 * halo])
     one = np.ones_like(u)
     if face == "left":
         x, y, z = one, -v, -u
@@ -314,63 +318,12 @@ def fracture_field(size, count, random, warp_x, warp_y, tile_meters):
 
 
 def surface_maps(name, size=2048):
-    settings = {
-        "Basalt": (20261210, 64, 8.0, (103.0, 97.0, 84.0), 0.034),
-        "Regolith": (20261211, 280, 4.0, (94.0, 86.0, 71.0), 0.010),
-        "Highlands": (20261212, 104, 8.0, (105.0, 100.0, 90.0), 0.044)
-    }
-    if name not in settings or size < 8 or size & (size - 1):
-        raise ValueError("Matériau ou résolution de surface invalide.")
-    seed, count, tile_meters, base_color, thickness = settings[name]
-    random = np.random.default_rng(seed)
-    broad = periodic_surface_noise(size, 7, random)
-    medium = periodic_surface_noise(size, 29, random)
-    fine = periodic_surface_noise(size, max(8, size // 6), random)
-    grain = random.standard_normal((size, size)).astype(np.float32)
-    grain = ndimage.gaussian_filter(grain, sigma=0.65, mode="wrap")
-    warp = periodic_surface_noise(size, 13, random)
-    gap, cells = fracture_field(size, count, random, medium, warp, tile_meters)
-    bevel = np.clip(gap / (0.055 if name != "Regolith" else 0.018), 0.0, 1.0)
-    bevel = bevel * bevel * (3.0 - 2.0 * bevel)
-    crack = np.exp(-gap / (0.012 if name != "Regolith" else 0.004))
-    plate = random.uniform(0.55, 1.45, count).astype(np.float32)[cells]
-    tone = random.uniform(-0.09, 0.09, count).astype(np.float32)[cells]
-    if name == "Regolith":
-        fragments = np.clip((medium + 0.12) * 2.4, 0.0, 1.0)
-        height = thickness * plate * bevel * fragments + 0.0025 * medium + 0.0014 * fine + 0.0007 * grain
-        crack *= fragments
-        variation = 1.0 + 0.12 * broad + 0.07 * medium + 0.09 * fine + 0.035 * grain + tone * fragments
-    else:
-        height = thickness * plate * bevel + 0.006 * medium + 0.0028 * fine + 0.0008 * grain
-        second_gap, second_cells = fracture_field(size, count * 3, random, warp, broad, tile_meters)
-        fractures = np.exp(-second_gap / 0.006) * np.clip((broad + 0.35) * 1.7, 0.0, 1.0)
-        height -= 0.009 * fractures
-        crack = np.maximum(crack, fractures * 0.6)
-        variation = 1.0 + tone + 0.13 * broad + 0.055 * medium + 0.06 * fine + 0.025 * grain
-        if name == "Highlands":
-            axis = np.arange(size, dtype=np.float32) / size
-            x, y = np.meshgrid(axis, axis)
-            folds = np.sin(2.0 * np.pi * (9.0 * x + 5.0 * y + medium * 0.14))
-            height += 0.008 * folds
-            variation += 0.04 * folds
-    variation -= 0.18 * crack
-    color = np.zeros((size, size, 4), dtype=np.uint8)
-    for channel, center in enumerate(base_color):
-        color[:, :, channel] = np.rint(np.clip(center * variation, 20.0, 170.0)).astype(np.uint8)
-    pixel_meters = tile_meters / size
-    dx = (np.roll(height, -1, axis=1) - np.roll(height, 1, axis=1)) / (2.0 * pixel_meters)
-    dy = (np.roll(height, -1, axis=0) - np.roll(height, 1, axis=0)) / (2.0 * pixel_meters)
-    vectors = np.stack((-dx, dy, np.ones_like(height)), axis=2)
-    vectors /= np.linalg.norm(vectors, axis=2, keepdims=True)
-    normal = np.empty_like(color)
-    normal[:, :, :3] = np.rint((vectors * 0.5 + 0.5) * 255.0).astype(np.uint8)
-    gloss = (34.0 if name == "Regolith" else 49.0) + 10.0 * medium - 16.0 * crack
-    normal[:, :, 3] = np.rint(np.clip(gloss, 12.0, 70.0)).astype(np.uint8)
-    extension = np.zeros_like(color)
-    ao = np.clip(0.96 - 0.28 * crack - 0.04 * np.abs(fine), 0.55, 1.0)
-    extension[:, :, 0] = np.rint((1.055 * ao ** (1.0 / 2.4) - 0.055) * 255.0).astype(np.uint8)
-    extension[:, :, 2] = 255
-    return {"cm": Image.fromarray(color), "ng": Image.fromarray(normal), "add": Image.fromarray(extension)}
+    # Les trois sols des anciennes sauvegardes partagent le rendu de la nouvelle planète.
+    try:
+        from tools.venus_volcanic_surface import surface_maps as generate
+    except ModuleNotFoundError:
+        from venus_volcanic_surface import surface_maps as generate
+    return generate(name, size)
 
 
 def resize_material_mip(image, kind):

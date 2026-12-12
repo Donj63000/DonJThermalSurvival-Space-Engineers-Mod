@@ -368,10 +368,11 @@ namespace DonJThermal.Integration
                 : Math.Max(0.0, radius - planet.AverageRadius);
             Vector3D normal = outward / radius;
             double anomaly = 0.0;
-            if (profile.UseVenusAtmosphere && planet.Generator.Id.SubtypeName == VenusRelief.SubtypeId)
+            string subtype = planet.Generator.Id.SubtypeName;
+            if (profile.UseVenusAtmosphere && (subtype == VenusRelief.SubtypeId || subtype == VenusReliefs.SubtypeId))
             {
-                elevation = VenusRelief.SurfaceElevation(elevation, normal.X, normal.Y, normal.Z);
-                anomaly = VenusRelief.VentTemperatureRiseK * VenusRelief.HeatFraction(normal.X, normal.Y, normal.Z);
+                elevation = VenusReliefs.GroundElevation(subtype, elevation, normal.X, normal.Y, normal.Z);
+                anomaly = VenusRelief.VentTemperatureRiseK * VenusReliefs.HeatFraction(subtype, normal.X, normal.Y, normal.Z);
             }
             return SurfaceTemperature(profile, normal, sun, elevation, temperatureIndex) + anomaly;
         }

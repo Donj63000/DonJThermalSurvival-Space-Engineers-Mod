@@ -1,19 +1,26 @@
 import importlib.util
 import io
+import json
 from pathlib import Path, PurePosixPath
 import struct
 import tempfile
 import unittest
+from unittest.mock import patch
 import xml.etree.ElementTree as ET
 
 import numpy as np
 from PIL import Image
+
+from tools import venus_volcanic_surface as surfaces
 
 
 ROOT = Path(__file__).resolve().parents[1]
 MOD = ROOT / "Mod"
 SURFACE = MOD / "Textures/DonJVenus/Surface"
 MATERIAL_NAMES = ("Basalt", "Regolith", "Highlands")
+RELIEF_SURFACE = MOD / "Textures/DonJVenusRelief/Surface"
+RELIEF_NAMES = ("Volcanic", "Talus", "Tessera", "Caldera", "Scarp")
+DISTANT_NAMES = ("Plains", "Ridges")
 MATERIAL_IDS = {"DonJVenus" + name for name in MATERIAL_NAMES}
 XSI_TYPE = "{http://www.w3.org/2001/XMLSchema-instance}type"
 SPEC = importlib.util.spec_from_file_location("build_venus_surface_assets", ROOT / "tools/build_venus_assets.py")
@@ -148,11 +155,21 @@ class VenusSurfaceDefinitionTests(unittest.TestCase):
 
 
 class VenusSurfaceTextureTests(unittest.TestCase):
+    def test_only_two_distant_triplets_are_shipped_in_the_surface_budget(self):
+        names = {f"{name}_{suffix}.dds" for name in MATERIAL_NAMES + RELIEF_NAMES + DISTANT_NAMES
+                 for suffix in ("cm", "ng", "add")}
+        files = [file for directory in (SURFACE, RELIEF_SURFACE) for file in directory.glob("*.dds")]
+        self.assertCountEqual([file.name for file in files], names)
+        # Chaque DDS ajoute un en-tête DX10 et deux petits blocs BC7
+        # incomplets aux niveaux de 2 et 1 texels.
+        self.assertLessEqual(sum(file.stat().st_size for file in files), 160 * 1024 ** 2 + 30 * (148 + 32))
+
     def test_all_surface_textures_match_engine_arrays_and_channels(self):
-        for name in MATERIAL_NAMES:
+        for name in MATERIAL_NAMES + RELIEF_NAMES + DISTANT_NAMES:
+            directory = SURFACE if name in MATERIAL_NAMES else RELIEF_SURFACE
             for suffix in ("cm", "ng", "add"):
                 with self.subTest(material=name, channel=suffix):
-                    texture_format, images = read_bc7_levels(SURFACE / (name + "_" + suffix + ".dds"))
+                    texture_format, images = read_bc7_levels(directory / (name + "_" + suffix + ".dds"))
                     self.assertEqual(texture_format, 98 if suffix == "ng" else 99)
                     self.assertEqual(images[0].size, (2048, 2048))
                     self.assertEqual(len(images), 12)
@@ -181,8 +198,67 @@ class VenusSurfaceTextureTests(unittest.TestCase):
 
 
 class VenusSurfaceBuilderTests(unittest.TestCase):
+    def test_partial_rebuild_updates_only_its_assets_and_the_linked_manifest(self):
+        with tempfile.TemporaryDirectory() as work:
+            output = Path(work) / "Mod"
+            base = output / "Data/PlanetDataFiles/DonJVenus/provenance.json"
+            relief = base.parent.with_name("DonJVenusRelief") / base.name
+            for path in (base, relief):
+                path.parent.mkdir(parents=True)
+                path.write_bytes((MOD / path.relative_to(output)).read_bytes())
+            original = json.loads(base.read_text(encoding="utf-8"))
+            tile = Image.new("RGBA", (8, 8), (71, 66, 57, 0))
+            with patch.object(surfaces, "surface_maps", return_value={"cm": tile}):
+                surfaces.build_surfaces(output, channel="cm")
+            for asset in original["assets"]:
+                path = output / asset["path"]
+                if path.is_file():
+                    self.assertTrue(path.name.endswith("_cm.dds"))
+                    asset.update(bytes=path.stat().st_size, sha256=BUILDER.sha256_file(path))
+            self.assertEqual(json.loads(base.read_text(encoding="utf-8")), original)
+            linked = json.loads(relief.read_text(encoding="utf-8"))
+            self.assertEqual(linked["source_manifest_sha256"], BUILDER.sha256_file(base))
+
+    def test_baseline_and_relief_use_the_same_deterministic_builder(self):
+        signatures = {suffix: set() for suffix in ("cm", "ng", "add")}
+        self.assertCountEqual(surfaces.DISTANT, DISTANT_NAMES)
+        for name in (*surfaces.ROCKS, *surfaces.DISTANT):
+            with self.subTest(material=name):
+                first = surfaces.surface_maps(name, size=128)
+                second = BUILDER.surface_maps(name, size=128)
+                for suffix in signatures:
+                    self.assertEqual(first[suffix].tobytes(), second[suffix].tobytes())
+                    signatures[suffix].add(first[suffix].tobytes())
+        for values in signatures.values():
+            self.assertEqual(len(values), 10)
+
+    def test_invalid_surface_requests_are_rejected(self):
+        for name, size in (("Unknown", 64), ("Basalt", 0), ("Basalt", 84), ("Talus", -1)):
+            with self.subTest(material=name, size=size), self.assertRaises(ValueError):
+                surfaces.surface_maps(name, size=size)
+
+    def test_periodic_surface_edges_have_no_abrupt_change_in_tone_or_normal(self):
+        for name in MATERIAL_NAMES + RELIEF_NAMES + DISTANT_NAMES:
+            directory = SURFACE if name in MATERIAL_NAMES else RELIEF_SURFACE
+            for suffix in ("cm", "ng", "add"):
+                with self.subTest(material=name, channel=suffix):
+                    with Image.open(directory / (name + "_" + suffix + ".dds")) as image:
+                        pixels = np.asarray(image)
+                    if name in DISTANT_NAMES:
+                        # Je contrôle les variations sur la dalle entière. Au loin
+                        # l'occlusion entre deux pixels voisins est presque constante.
+                        self.assertGreater(float(pixels[::4, ::4, 0].std()), 1)
+                    for axis in (0, 1):
+                        # Je compare la couture aux autres frontières de blocs BC7
+                        # (4 × 4). Un bloc partage sa propre palette de couleurs.
+                        lines = np.moveaxis(pixels, axis, 0)
+                        across = np.abs(lines[0].astype(np.int16) - lines[-1]).mean()
+                        inside = np.abs(lines[4::4].astype(np.int16) - lines[3:-1:4]).mean()
+                        self.assertGreater(inside, 0 if name in DISTANT_NAMES else 0.1)
+                        self.assertLess(across, 2.0 * inside)
+
     def test_authored_normal_vectors_and_mips_are_unit_length_before_compression(self):
-        for name in MATERIAL_NAMES:
+        for name in (*surfaces.ROCKS, *surfaces.DISTANT):
             image = BUILDER.surface_maps(name, size=64)["ng"]
             while True:
                 with self.subTest(material=name, size=image.size):

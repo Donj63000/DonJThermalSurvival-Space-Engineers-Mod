@@ -1,0 +1,104 @@
+{
+  "planet_subtype": "DonJVenusReliefs",
+  "reference_radius_m": 6051000.0,
+  "height_range_m": [
+    -3000.0,
+    12000.0
+  ],
+  "heightmap_resolution": 2048,
+  "heightmap_bits": 16,
+  "vertical_exaggeration": 1.0,
+  "sources": {
+    "Venus_Magellan_C3-MDIR_Global_Mosaic_2025m.tif": {
+      "url": "https://planetarymaps.usgs.gov/mosaic/Venus_Magellan_C3-MDIR_Global_Mosaic_2025m.tif",
+      "bytes": 176335453,
+      "sha256": "833d5368564b626a787b6d0a2b2432a0afaa89f72d4b46e5221a19b3a01ec380"
+    },
+    "Geojson.zip": {
+      "url": "https://zenodo.org/records/18943246/files/Geojson.zip?download=1",
+      "bytes": 87621472,
+      "sha256": "b3daf190c5bbf1a8b165522821f192972f5732b6cd4f7433fa335ec094a91a3d"
+    },
+    "gtdr_sinus.img": {
+      "url": "https://pds-geosciences.wustl.edu/mgn/urn-nasa-pds-magellan_gxdr/data/sinusoidal/gtdr_sinus.img",
+      "bytes": 67108864,
+      "sha256": "13ca7a232bbe31762f5503896e4f7ba88fc4cd521576788c690be7f98e85772e"
+    },
+    "gsdr_sinus.img": {
+      "url": "https://pds-geosciences.wustl.edu/mgn/urn-nasa-pds-magellan_gxdr/data/sinusoidal/gsdr_sinus.img",
+      "bytes": 33554432,
+      "sha256": "645550689427fb844da674d846f415fec1118f19760d70689d6b0948769162a1"
+    },
+    "mosaic_allstereo.img": {
+      "url": "https://pds-geosciences.wustl.edu/mgn/urn-nasa-pds-magellan_stereo_topography/data/mosaic_allstereo.img",
+      "bytes": 2974192980,
+      "sha256": "590e148f68c919e12df5686e32d9788bf0f98bd95cb4e62d4e1263e0385d4522"
+    }
+  },
+  "stereo": "PDS 1.1, 600 m, moyenne 3x3 sur données valides, raccord progressif au GTDR",
+  "geology": {
+    "dataset": "H. Hargitai, Venus GIS v1.1, Zenodo, 2026",
+    "doi": "10.5281/zenodo.18943246",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "url": "https://zenodo.org/records/18943246/files/Geojson.zip?download=1",
+    "bytes": 87621472,
+    "sha256": "b3daf190c5bbf1a8b165522821f192972f5732b6cd4f7433fa335ec094a91a3d",
+    "processing": "Unités vectorielles reprojetées et lissées. Diamètre moyen des caldeiras. Centres des impacts, volcans et caldeiras en radians.",
+    "layers": {
+      "IMP Schaber+ 1998": 961,
+      "VOLC CALDERA Crumpler 2001": 97,
+      "VOLC SHIELD PLAINS 05_psh Ivanov Head 2011": 5970,
+      "VOLC PLAINS REG 06_rp1 Ivanov Head 2011": 3105,
+      "VOLC PLAINS REG 07_rp2 Ivanov Head 2011": 999,
+      "VOLC PLAINSSMOOTH 09_ps Ivanov Head 2011": 713,
+      "TECT TESS 01_t Ivanov Head 2011": 1360,
+      "TECT RIFT 11_rz Ivanov Head 2011": 190,
+      "TECT MTNBLT 03a_mb Ivanov Head 2011": 8,
+      "VOLC LOBPLAINS 10_pl Ivanov Head 2011": 682,
+      "TECT GROOVBELT 14_gb Ivanov Head 2011": 2196,
+      "VOLCTECT COR Price 1995r": 667,
+      "VOLC 100 LARGE v2 Hahn Byrne 2022": 118,
+      "VOLC 5-100 INTER v2 Hahn Byrne 2022": 731
+    },
+    "mask_size": [
+      8192,
+      4096
+    ]
+  },
+  "relief": {
+    "regional_scale": 1.0,
+    "max_local_gain": 2.5,
+    "min_diameter_px": 5,
+    "craters": 961,
+    "volcanoes": 849,
+    "calderas": 97,
+    "summit_detail": "Maat Mons",
+    "resolved_structures": 589,
+    "steep_steps": "Redistribution locale des sauts entre pixels dépassant 45°."
+  },
+  "materials": "Unités géologiques, morphologie, rugosité GSDR et orientation radar C3-MIDR. Détails interprétés.",
+  "pixels_by_material": {
+    "10": 13860751,
+    "20": 2509578,
+    "30": 4455851,
+    "40": 785255,
+    "50": 172402,
+    "60": 3096449,
+    "70": 17715,
+    "80": 267823
+  },
+  "files": {
+    "back.png": "82c503393d2c010b2937f8b0bc9408f3a634d1f110d66c69c1e16b869b5810f2",
+    "back_mat.png": "ed350d15436ef594fc32081aae384cee774a3feeca1532a9447297c1e85b58b7",
+    "down.png": "26501dbc3f8421fb1e8a1eb3307eda317d1b1be8c667a9ff8bdb29369f5fdb7b",
+    "down_mat.png": "ab1712fef956e273f8cef3d2d0ab596607a04654f14d1ca7cb4af8388fa01851",
+    "front.png": "d04d9167bcae9c44c7edb711796475997ed1197ad6770ad92ae82a8790924344",
+    "front_mat.png": "a3acb5b8ce33c686bec45f42f84e3f9b432daf72ed38eac11c1ef74cd294655b",
+    "left.png": "1b583206dfcfebd90185f1408cd2bd7b293821faafef6d237db078ded8515ab8",
+    "left_mat.png": "703b54382cfd75c05798394a4585fb4bae8032c33f8ad98630eea9bde4068786",
+    "right.png": "ab8ef1abf6c193470435d85835bf2a682b9136906c92df290248164c00931379",
+    "right_mat.png": "3505f4a171fda8536d4325d3e07209e4284721dd5d06135bebd60be1c2baf5f0",
+    "up.png": "a98a59c97d4e76f8e544c83c17c584cdd0ee866037e39a0d1738aca2ea66e337",
+    "up_mat.png": "1ce0fc169e3419c05157996c6384d923df7c2e2db125872ce5cc77dfb538a6bc"
+  }
+}

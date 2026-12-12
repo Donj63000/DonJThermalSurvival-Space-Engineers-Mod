@@ -17,13 +17,14 @@
       <Mapping>
         <Material>DonJVenusBasalt</Material>
         <Biome>0</Biome>
-        <Item Type="VoxelMap" Subtype="DonJVenusBasaltSmallRocks" Density="0.022" />
-        <Item Type="VoxelMap" Subtype="DonJVenusBasaltMediumRocks" Density="0.0025" />
-        <Item Type="VoxelMap" Subtype="DonJVenusBasaltLargeRocks" Density="0.00012" />
+        <!-- Je conserve de longs affleurements de dalles visibles en plaine. -->
+        <Item Type="VoxelMap" Subtype="DonJVenusBasaltSmallRocks" Density="0.018" />
+        <Item Type="VoxelMap" Subtype="DonJVenusBasaltMediumRocks" Density="0.0016" />
+        <Item Type="VoxelMap" Subtype="DonJVenusBasaltLargeRocks" Density="0.00007" />
         <Height Min="0" Max="1" />
         <Latitude Min="0" Max="90" Mirror="true" />
         <Longitude Min="-180" Max="180" />
-        <Slope Min="0" Max="46" />
+        <Slope Min="0" Max="36" />
       </Mapping>
       <Mapping>
         <Material>DonJVenusLavaFlow</Material>
@@ -34,40 +35,40 @@
         <Height Min="0" Max="1" />
         <Latitude Min="0" Max="90" Mirror="true" />
         <Longitude Min="-180" Max="180" />
-        <Slope Min="0" Max="42" />
+        <Slope Min="0" Max="30" />
       </Mapping>
       <Mapping>
         <Material>DonJVenusRegolith</Material>
         <Biome>0</Biome>
-        <Item Type="VoxelMap" Subtype="DonJVenusBasaltSmallRocks" Density="0.014" />
-        <Item Type="VoxelMap" Subtype="DonJVenusBasaltMediumRocks" Density="0.0011" />
-        <Item Type="VoxelMap" Subtype="DonJVenusBasaltLargeRocks" Density="0.00007" />
+        <Item Type="VoxelMap" Subtype="DonJVenusBasaltSmallRocks" Density="0.011" />
+        <Item Type="VoxelMap" Subtype="DonJVenusBasaltMediumRocks" Density="0.0009" />
+        <Item Type="VoxelMap" Subtype="DonJVenusBasaltLargeRocks" Density="0.00004" />
         <Height Min="0" Max="1" />
         <Latitude Min="0" Max="90" Mirror="true" />
         <Longitude Min="-180" Max="180" />
-        <Slope Min="0" Max="40" />
+        <Slope Min="0" Max="28" />
       </Mapping>
       <Mapping>
         <Material>DonJVenusTalus</Material>
         <Biome>0</Biome>
-        <Item Type="VoxelMap" Subtype="DonJVenusHighlandSmallRocks" Density="0.057" />
-        <Item Type="VoxelMap" Subtype="DonJVenusHighlandMediumRocks" Density="0.006" />
-        <Item Type="VoxelMap" Subtype="DonJVenusHighlandLargeRocks" Density="0.00032" />
+        <Item Type="VoxelMap" Subtype="DonJVenusReliefTalusSmallRocks" Density="0.058" />
+        <Item Type="VoxelMap" Subtype="DonJVenusReliefTalusMediumRocks" Density="0.0065" />
+        <Item Type="VoxelMap" Subtype="DonJVenusReliefTalusLargeRocks" Density="0.00034" />
         <Height Min="0" Max="1" />
         <Latitude Min="0" Max="90" Mirror="true" />
         <Longitude Min="-180" Max="180" />
-        <Slope Min="0" Max="50" />
+        <Slope Min="0" Max="42" />
       </Mapping>
       <Mapping>
         <Material>DonJVenusHighlands</Material>
         <Biome>0</Biome>
-        <Item Type="VoxelMap" Subtype="DonJVenusHighlandSmallRocks" Density="0.039" />
-        <Item Type="VoxelMap" Subtype="DonJVenusHighlandMediumRocks" Density="0.004" />
-        <Item Type="VoxelMap" Subtype="DonJVenusHighlandLargeRocks" Density="0.00021" />
+        <Item Type="VoxelMap" Subtype="DonJVenusHighlandSmallRocks" Density="0.033" />
+        <Item Type="VoxelMap" Subtype="DonJVenusHighlandMediumRocks" Density="0.0034" />
+        <Item Type="VoxelMap" Subtype="DonJVenusHighlandLargeRocks" Density="0.00017" />
         <Height Min="0" Max="1" />
         <Latitude Min="0" Max="90" Mirror="true" />
         <Longitude Min="-180" Max="180" />
-        <Slope Min="0" Max="51" />
+        <Slope Min="0" Max="38" />
       </Mapping>
       <Mapping>
         <Material>DonJVenusTessera</Material>
@@ -78,7 +79,7 @@
         <Height Min="0" Max="1" />
         <Latitude Min="0" Max="90" Mirror="true" />
         <Longitude Min="-180" Max="180" />
-        <Slope Min="0" Max="52" />
+        <Slope Min="0" Max="40" />
       </Mapping>
       <Mapping>
         <Material>DonJVenusCaldera</Material>
@@ -89,18 +90,18 @@
         <Height Min="0" Max="1" />
         <Latitude Min="0" Max="90" Mirror="true" />
         <Longitude Min="-180" Max="180" />
-        <Slope Min="0" Max="43" />
+        <Slope Min="0" Max="34" />
       </Mapping>
       <Mapping>
         <Material>DonJVenusScarp</Material>
         <Biome>0</Biome>
-        <Item Type="VoxelMap" Subtype="DonJVenusReliefTectonicSmallRocks" Density="0.018" />
-        <Item Type="VoxelMap" Subtype="DonJVenusReliefTectonicMediumRocks" Density="0.002" />
-        <Item Type="VoxelMap" Subtype="DonJVenusReliefTectonicLargeRocks" Density="0.00013" />
+        <Item Type="VoxelMap" Subtype="DonJVenusReliefTectonicSmallRocks" Density="0.0092" />
+        <Item Type="VoxelMap" Subtype="DonJVenusReliefTectonicMediumRocks" Density="0.00085" />
+        <Item Type="VoxelMap" Subtype="DonJVenusReliefTectonicLargeRocks" Density="0.00005" />
         <Height Min="0" Max="1" />
         <Latitude Min="0" Max="90" Mirror="true" />
         <Longitude Min="-180" Max="180" />
-        <Slope Min="0" Max="48" />
+        <Slope Min="0" Max="32" />
       </Mapping>
     </EnvironmentMappings>
   </Definition>
