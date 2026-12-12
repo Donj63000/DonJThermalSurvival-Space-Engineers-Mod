@@ -110,6 +110,29 @@ class VenusSuitTexturesTests(unittest.TestCase):
         self.assertGreater(np.count_nonzero(self.tile("cm", 8)[:, :, 0] > 170), 8000)
         self.assertGreater(np.count_nonzero(self.tile("add", 11)[:, :, 0] < 240), 40000)
 
+    def test_panoramic_visor_keeps_its_gold_gradient_and_smooth_finish(self):
+        glass = self.tile("cm", 13)[40:-40, 40:-40].astype(np.int16)
+        finish = self.tile("ng", 13)[40:-40, 40:-40]
+        # Le dégradé est continu au centre et aux tempes, du bord du casque au menton.
+        for column in (0, 216, -1):
+            with self.subTest(column=column):
+                stripe = glass[:, column, :3]
+                gold = stripe[len(stripe) // 2]
+                self.assertGreater(gold[0], gold[1] + 30)
+                self.assertGreater(gold[1], gold[2] + 60)
+                self.assertGreater(gold[1], max(stripe[0, 1], stripe[-1, 1]) + 85)
+                self.assertLessEqual(np.abs(np.diff(stripe, axis=0)).max(), 3)
+        self.assertTrue(np.all(glass[:, :, 3] > 210))
+        self.assertTrue(np.all(finish[:, :, 3] > 210))
+        self.assertTrue(np.all(finish[:, :, :3] == (128, 128, 255)))
+
+    def test_textile_relief_is_distinct_from_the_smooth_ceramic(self):
+        textile = self.tile("ng", 4)[32:-32, 32:-32]
+        ceramic = self.tile("ng", 0)[32:-32, 32:-32]
+        self.assertLess(textile[:, :, 3].max(), ceramic[:, :, 3].min())
+        self.assertGreater(textile[:, :, :2].std(), ceramic[:, :, :2].std() * 2)
+        self.assertTrue(np.all(self.tile("cm", 4)[:, :, 3] == 0))
+
     def test_atlas_generation_is_deterministic(self):
         repeated = BUILDER.build_atlas()
         for suffix in self.maps:

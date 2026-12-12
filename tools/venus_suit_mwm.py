@@ -270,6 +270,32 @@ def write_mwm(path, vertices, normals, texcoords, blend_indices, blend_weights,
     parts_block, triangles = _parts_payload(parts, len(vertices))
     _validate_palettes(parts, bone_indices, weights, len(bones))
     packed, restored = _packed_positions(vertices)
+    return _write_model(path, vertices, packed, restored, normals, texcoords, triangles, parts_block,
+                        len(parts), tangents, lods, dummies, havok_data, bones_block, len(bones),
+                        _stream(bone_indices), _stream(weights))
+
+
+def write_shield_mwm(path, vertices, texcoords, indices, material):
+    """Je fournis au shader de réfraction un maillage statique orienté vers +Z, sans collision."""
+    vertices = _array(vertices, 3, "Vertices")
+    texcoords = _array(texcoords, 2, "TexCoords0")
+    triangles = _array(indices, 3, "Triangles", "<i4")
+    if not material or len(vertices) != len(texcoords) or not len(triangles):
+        raise ValueError("Invalid refraction mesh.")
+    if triangles.min() < 0 or triangles.max() >= len(vertices):
+        raise ValueError("Invalid refraction triangle.")
+    triangles = triangles[:, [0, 2, 1]].copy()
+    normals = np.tile(np.array([0, 0, 1], dtype="<f4"), (len(vertices), 1))
+    # Le matériau SHIELD référence son SubtypeId dans le SBC, qui porte les deux chemins DDS.
+    parts = (_integer(1) + _material_hash(material) + _stream(triangles.reshape(-1)) + b"\x01"
+             + _string(material) + _integer(0) + _integer(0) + _string("SHIELD"))
+    packed, restored = _packed_positions(vertices)
+    return _write_model(path, vertices, packed, restored, normals, texcoords, triangles, parts, 1)
+
+
+def _write_model(path, vertices, packed, restored, normals, texcoords, triangles, parts_block,
+                 part_count, tangents=None, lods=None, dummies=None, havok_data=None,
+                 bones_block=_integer(0), bone_count=0, indices_block=_integer(0), weights_block=_integer(0)):
     with np.errstate(over="ignore"):
         packed_uvs = texcoords.astype("<f2")
     if not np.all(np.isfinite(packed_uvs)):
@@ -313,9 +339,9 @@ def write_mwm(path, vertices, normals, texcoords, blend_indices, blend_weights,
         "Sections": _integer(0),
         "ModelBvh": _bvh_payload(restored, triangles),
         "ModelInfo": struct.pack("<ii", len(triangles), len(vertices)) + (upper - lower).astype("<f4").tobytes(),
-        "BlendIndices": _stream(bone_indices),
-        "BlendWeights": _stream(weights),
-        "Animations": struct.pack("<ii", 0, len(bones)) + np.arange(len(bones), dtype="<i4").tobytes(),
+        "BlendIndices": indices_block,
+        "BlendWeights": weights_block,
+        "Animations": struct.pack("<ii", 0, bone_count) + np.arange(bone_count, dtype="<i4").tobytes(),
         "Bones": bones_block,
         "BoneMapping": _integer(0),
         "HavokCollisionGeometry": _integer(len(havok_data)) + havok_data,
@@ -336,8 +362,8 @@ def write_mwm(path, vertices, normals, texcoords, blend_indices, blend_weights,
     destination.parent.mkdir(parents=True, exist_ok=True)
     destination.write_bytes(result)
     return {"bytes": len(result), "sha256": hashlib.sha256(result).hexdigest(),
-            "vertices": len(vertices), "triangles": len(triangles), "bones": len(bones),
-            "materials": len(parts), "lods": len(lods or []),
+            "vertices": len(vertices), "triangles": len(triangles), "bones": bone_count,
+            "materials": part_count, "lods": len(lods or []),
             "bounds_min": lower.tolist(), "bounds_max": upper.tolist()}
 
 

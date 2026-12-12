@@ -147,6 +147,64 @@ class VenusSuitAssetsTests(unittest.TestCase):
                 self.assertTrue(hidden.issubset(names))
                 self.assertTrue(visible.issubset(names))
 
+    def test_panoramic_visor_wraps_both_temples_and_follows_glass_bone(self):
+        glass = [bone["name"] for bone in self.rig["bones"]].index("SE_RigHelmetGlassBone")
+        for path, blocks, parts in zip(self.paths, self.blocks, self.parts):
+            with self.subTest(path=path.name):
+                visor = next(part for part in parts if part["name"] == "DonJVenusVisor")
+                vertices = np.unique(visor["indices"])
+                indices = stream_array(blocks["BlendIndices"], "<i4", 4)[vertices]
+                weights = stream_array(blocks["BlendWeights"], "<f4", 4)[vertices]
+                self.assertEqual(set(indices[weights > 0]), {glass})
+
+                packed = stream_array(blocks["Vertices"], "<f2", 4)[vertices].astype(float)
+                x, y, z = (packed[:, :3] * packed[:, 3:]).T
+                self.assertGreater(np.ptp(x), 0.23)
+                self.assertGreater(np.ptp(y), 0.10)
+                # Je vérifie le galbe de face, sans confondre l'épaisseur d'un boîtier avec la courbure.
+                centre = z[np.abs(x) < 0.03]
+                self.assertGreater(centre.size, 0)
+                for side in (-1, 1):
+                    temple = z[side * x > 0.95 * np.max(side * x)]
+                    self.assertGreater(temple.min() - centre.min(), 0.04)
+
+    def test_visor_uses_one_continuous_upright_gold_gradient(self):
+        for path, blocks, parts in zip(self.paths, self.blocks, self.parts):
+            with self.subTest(path=path.name):
+                visor = next(part for part in parts if part["name"] == "DonJVenusVisor")
+                vertices = np.unique(visor["indices"])
+                packed = stream_array(blocks["Vertices"], "<f2", 4)[vertices].astype(float)
+                xyz = packed[:, :3] * packed[:, 3:]
+                uv = stream_array(blocks["TexCoords0"], "<f2", 2)[vertices].astype(float)
+                self.assertTrue(np.all(np.floor(uv * 4) == (1, 3)))
+                # Même position sur deux faces voisines, mêmes UV, y compris au centre de la visière.
+                self.assertEqual(len(np.unique(xyz, axis=0)), len(np.unique(np.column_stack((xyz, uv)), axis=0)))
+                for coordinate, channel in zip(xyz[:, :2].T, uv.T):
+                    self.assertGreater(channel[coordinate.argmin()], channel[coordinate.argmax()])
+
+    def test_cyan_lights_are_present_on_helmet_and_pack_at_every_lod(self):
+        for path, blocks, parts in zip(self.paths, self.blocks, self.parts):
+            uv = stream_array(blocks["TexCoords0"], "<f2", 2)
+            cyan = np.all(np.floor(uv * 4) == (0, 3), axis=1)
+            for name in ("DonJVenusLightsHead", "DonJVenusPack"):
+                with self.subTest(path=path.name, material=name):
+                    part = next(part for part in parts if part["name"] == name)
+                    triangles = part["indices"].reshape(-1, 3)
+                    self.assertTrue(np.any(np.all(cyan[triangles], axis=1)))
+
+    def test_packed_faces_stay_inside_one_tile_and_keep_their_area(self):
+        for path, blocks, parts in zip(self.paths, self.blocks, self.parts):
+            with self.subTest(path=path.name):
+                packed = stream_array(blocks["Vertices"], "<f2", 4).astype(float)
+                xyz = packed[:, :3] * packed[:, 3:]
+                uv = stream_array(blocks["TexCoords0"], "<f2", 2).astype(float)
+                faces = np.concatenate([part["indices"] for part in parts]).reshape(-1, 3)
+                # Aucun triangle ne doit interpoler entre deux matériaux de l'atlas.
+                self.assertTrue(np.all((uv >= 0) & (uv < 1)))
+                self.assertTrue(np.all(np.ptp(np.floor(uv[faces] * 4), axis=1) == 0))
+                a, b, c = xyz[faces].transpose(1, 0, 2)
+                self.assertTrue(np.all(np.linalg.norm(np.cross(b - a, c - a), axis=1) > 0))
+
     def test_character_attachment_animation_and_finger_bones_exist(self):
         names = {bone["name"] for bone in self.rig["bones"]}
         self.assertEqual(self.character.findtext("Skeleton"), "Humanoid")
