@@ -15,13 +15,16 @@
 
 - **Surveillez votre température.** Le HUD affiche en °C l’air, la surface estimée, l’équilibre passif, la combinaison et le corps.
 - **Gérez la batterie de la combinaison.** Elle alimente le chauffage et le refroidissement. Une fois la charge épuisée, les échanges passifs continuent et la température corporelle évolue progressivement.
-- **Explorez Vénus.** Le générateur `DonJVenus` associe les reliefs Magellan à un sol basaltique et à une atmosphère ambrée.
+- **Explorez Vénus.** Choisissez **Venus** dans le menu des planètes puis tapez `/djvenus` à proximité pour situer dix sites, des plaines de Venera aux crêtes de Maxwell Montes.
 
 ## Installer sur une copie de monde
 
 La version de référence est **Space Engineers 1.211.019 sur Steam (build 26815036)**, en **Survie locale** avec le HUD standard. Le multijoueur et le serveur dédié restent à valider. [Relevé de validation](docs/Validation.md)
 
-1. **Téléchargez et extrayez l’archive** de la branche `main` pour accéder à Vénus. [Archive ZIP](https://github.com/Donj63000/DonJThermalSurvival-Space-Engineers-Mod/archive/refs/heads/main.zip) · [Versions numérotées](https://github.com/Donj63000/DonJThermalSurvival-Space-Engineers-Mod/releases)
+> [!IMPORTANT]
+> Votre monde contient déjà une planète `DonJVenusReliefs` ? Conservez le dossier complet de l’ancien mod. Après l’étape 2, suivez le [guide de copie protégée](docs/Venus.md#préparer-une-copie-protégée) avant de remplacer les cartes installées.
+
+1. **Téléchargez et extrayez [l’archive ZIP de main](https://github.com/Donj63000/DonJThermalSurvival-Space-Engineers-Mod/archive/refs/heads/main.zip).** Elle contient les cartes de Venus dans `Mod/Data/PlanetDataFiles/DonJVenusReliefs`. Les [versions numérotées](https://github.com/Donj63000/DonJThermalSurvival-Space-Engineers-Mod/releases) peuvent être plus anciennes.
 2. **Générez le HUD** depuis PowerShell 7, à la racine du dossier extrait. Ajustez `$jeu` si votre bibliothèque Steam se trouve ailleurs.
 
    ```powershell
@@ -37,20 +40,26 @@ DonJ Thermal Survival est un mod indépendant pour *Space Engineers*, jeu de Kee
 
 ## Vénus
 
-Le générateur `DonJVenus` ajoute les reliefs Magellan, trois matériaux basaltiques dédiés, des dalles fissurées, des galets géométriques, des rochers physiques et une brume ambrée permanente. Les nuages opaques restent visibles depuis l’espace.
+Dans une copie de monde, créez **Venus** avec un diamètre de **120 km**. C’est la seule entrée publique du mod pour cette planète. Son identifiant interne est `DonJVenusReliefs`. Les anciens générateurs `DonJVenus` et `DonJVenusRelief` restent disponibles pour charger les sauvegardes. Le mod conserve leurs terrains et peut actualiser l’apparence de leurs matériaux partagés.
+
+Les grandes altitudes suivent les mesures de Magellan. Les crêtes de Maxwell, les failles de Devana et les plis des tesserae sont accentués localement. Les contours de Venus GIS guident les coulées, les cratères et les huit types de sol. Le rendu de jour vise un ciel jaune soufre, des ombres douces et des roches brun olive. Trois couches de nuages crème enveloppent la planète. La brume varie lentement avec la position, l’altitude et la lumière.
+
+La gravité vaut **0,904 g au sol** et cesse avant **20 km d’altitude** pour une Venus de 120 km. Si votre monde contient déjà `DonJVenusReliefs`, utilisez la [copie protégée](docs/Venus.md#préparer-une-copie-protégée) pour appliquer la nouvelle gravité et préserver le terrain autour des bases et des excavations. Le remplacement direct du mod peut déplacer le sol et laisser l’ancienne gravité en mémoire dans la sauvegarde.
 
 > [!TIP]
-> Créez une nouvelle planète `DonJVenus` de **120 km de diamètre** pour observer les changements de terrain et de météo. Un monde peut conserver les anciennes données d’une planète déjà créée. Pour afficher les petits galets, réglez la densité graphique des détails et de l’herbe au-dessus de zéro.
+> Pour voir les petits galets, réglez la densité graphique des détails et de l’herbe au-dessus de zéro. Près de Maat Mons, regardez le sol à angle rasant pour observer les ondulations de chaleur. La commande locale `/djvenus refraction` active ou désactive un essai de déformation du décor, désactivé par défaut.
 
-[Guide de Vénus, sources et limites du rendu](docs/Venus.md)
+[Guide de Vénus, sources et limites du rendu](docs/Venus.md) · [Comparer huit profils de terrain avant et après la refonte](docs/images/venus-magellan-profils.svg)
 
 ### Combinaison renforcée Vénus
 
 En mode Survie, ouvrez le vestiaire d’une salle médicale et sélectionnez **Combinaison renforcée Vénus** dans la liste des modèles de personnage. [Vestiaire de la salle médicale](https://spaceengineers.wiki.gg/wiki/Modding/Reference/Blocks/MedicalRoom)
 
-![La combinaison renforcée à la surface de Vénus, avec son casque et son bloc dorsal.](docs/images/tenue-renforcee-venus.webp)
+![Nouvelle combinaison renforcée Vénus, vue de face et de dos dans Blender.](docs/images/tenue-venus-studio.webp)
 
-[Voir la démonstration en jeu (MP4, 20 s)](docs/videos/tenue-renforcee-venus.mp4) · Modèle réalisé avec GPT et Blender.
+Le rendu Blender montre la nouvelle visière panoramique dorée, les coques en céramique et le double radiateur dorsal. Les voyants du sac et l’écran au poignet sont décoratifs. Consultez le HUD pour suivre la batterie et les températures.
+
+La [photo](docs/images/tenue-renforcee-venus.webp) et la [vidéo en jeu (MP4, 20 s)](docs/videos/tenue-renforcee-venus.mp4) montrent l’ancienne tenue. Ces images et les captures ci-dessous datent d’une version antérieure de la planète. Le rendu de la nouvelle tenue et de **Venus** reste à vérifier dans Space Engineers.
 
 - **Protection thermique.** La coque chauffe plus lentement et transmet moins de chaleur au corps. Le refroidissement actif peut retirer jusqu’à **800 W** de chaleur corporelle. Quand la batterie est vide, le refroidissement s’arrête et la surchauffe reste possible.
 - **Batterie.** La réserve simulée vaut **800 Wh par défaut**, soit huit fois celle de la tenue standard. Un changement de tenue conserve l’énergie disponible dans la limite de la nouvelle capacité, ce qui peut modifier le pourcentage affiché.
@@ -91,7 +100,7 @@ Une couleur différente ne constitue pas un nouveau modèle. Les skins Steam qui
 
 ## Profils climatiques
 
-Les valeurs du tableau sont des références de jeu à l’équateur, au niveau du rayon moyen et sans correction météorologique. La température du terrain suit l’éclairement en quatrième puissance des kelvins. Celle de l’air suit une interpolation plus douce. Le gradient du sol dépend de l’élévation du terrain et celui de l’air de l’altitude du personnage. Une ombre locale coupe aussitôt le flux direct sur la combinaison. La température de la surface suit le cycle planétaire à l’échelle du terrain.
+Les valeurs du tableau sont des références de jeu à l’équateur, au niveau du rayon moyen et sans correction météorologique. Hors Vénus, la température du terrain suit l’éclairement en quatrième puissance des kelvins. Celle de l’air suit une interpolation plus douce. Le gradient du sol dépend de l’élévation du terrain et celui de l’air de l’altitude du personnage. Une ombre locale coupe aussitôt le flux direct sur la combinaison.
 
 | `SubtypeId` | Air nuit / jour (°C) | Surface nuit / jour (°C) | Flux local (W/m²) |
 | --- | ---: | ---: | --- |
@@ -103,7 +112,10 @@ Les valeurs du tableau sont des références de jeu à l’équateur, au niveau 
 | `Triton` | −238 / −233 | −240 / −230 | 1,5 |
 | `Pertam` | +15 / +50 | +5 / +80 | 1 361 |
 | `Alien` | +5 / +40 | −5 / +65 | 1 361 |
+| `DonJVenusReliefs` | ≈ +466 / +466 | ≈ +466 / +466 hors évent | 2 601,3 avant atténuation |
 | Profil générique | −30 / +25 | −50 / +50 | 1 361 |
+
+**Venus** utilise par défaut le profil `DonJVenus`. L’altitude détermine la température de l’air, sa pression et sa densité. La température du terrain suit son élévation, avec une anomalie thermique locale à Maat Mons. L’assombrissement visuel de la nuit laisse ce profil inchangé.
 
 Une densité positive renvoyée par le jeu suffit à indiquer le gaz. Un identifiant de générateur inconnu utilise `GenericProfile` et affiche « Profil générique ». Le générateur Workshop observé `RSS_Europa` utilise le profil `Europa` en l’absence d’un profil défini sous son propre identifiant. Les références physiques inspirent la calibration de jeu, avec des observations de surface pour Mars, la Lune et Europa. [Mars, relevés autour de Perseverance](https://science.nasa.gov/solar-system/temperatures-across-our-solar-system/) · [Lune, températures de surface](https://science.nasa.gov/moon/facts/) · [Europa, fiche du JPL](https://www.jpl.nasa.gov/press-kits/europa-clipper/quick-facts/)
 
