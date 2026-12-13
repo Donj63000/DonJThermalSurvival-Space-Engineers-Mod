@@ -1,0 +1,248 @@
+// Le dessin se déduit des mêmes bornes inclusives que les deux tableaux de montage.
+const shade=(hex,f)=>'#'+hex.slice(1).match(/../g).map(v=>Math.max(0,Math.min(255,Math.round(parseInt(v,16)*f))).toString(16).padStart(2,'0')).join('');
+const group=(k)=>'<g class="room" tabindex="0" role="button" aria-pressed="'+(k===active)+'" aria-label="'+M[k].name+'" data-key="'+k+'"><title>'+M[k].name+' · '+M[k].role+'</title>';
+const rect=(x,y,w,h,fill,edge='none',s=.06,r=.05)=>'<rect x="'+fn(x)+'" y="'+fn(y)+'" width="'+fn(w)+'" height="'+fn(h)+'" fill="'+fill+'" rx="'+r+'" stroke="'+edge+'" stroke-width="'+s+'"/>';
+const line=(a,b,c,w=.06)=>'<line x1="'+fn(a[0])+'" y1="'+fn(a[1])+'" x2="'+fn(b[0])+'" y2="'+fn(b[1])+'" stroke="'+c+'" stroke-width="'+w+'"/>';
+const textAt=(x,y,t,c,s)=>'<text x="'+fn(x)+'" y="'+fn(y)+'" text-anchor="middle" fill="'+c+'" font-size="'+s+'">'+t+'</text>';
+const bounds=(pts,pad=0)=>{
+ let a=pts.map(p=>p[0]),b=pts.map(p=>p[1]),x=Math.min(...a),y=Math.min(...b);
+ return [x-pad,y-pad,Math.max(...a)-x+pad*2,Math.max(...b)-y+pad*2];
+};
+const svg=(vb,body)=>'<svg viewBox="'+vb.map(fn).join(' ')+'" xmlns="http://www.w3.org/2000/svg" aria-label="Plan de la station">'+body+'</svg>';
+function flat(){
+ const [, ,ids,[a,b]]=views[view];
+ const p=q=>[q[a],-q[b]], visible=ids.split('');
+ let shapes='',marks='',pts=[];
+ for(let k of visible){
+   const m=M[k],x=m.lo[a]-.5,y=-m.hi[b]-.5,w=m.hi[a]-m.lo[a]+1,h=m.hi[b]-m.lo[b]+1;
+   let selected=k===active,c=selected?'#ffac58':C[m.kind];
+   pts.push([x,y],[x+w,y+h]);
+   shapes+=group(k)+rect(x+.03,y+.03,w-.06,h-.06,c,selected?'#fff5cd':'#bad2de',selected?.15:.06,.54);
+   shapes+=rect(x+.87,y+.87,w-1.74,h-1.74,shade(c,.62),'none',0,.35);
+   for(let j=1;j<w;j++)shapes+=line([x+j,y],[x+j,y+h],'#c6e0e54d',.036);
+   for(let j=1;j<h;j++)shapes+=line([x,y+j],[x+w,y+j],'#c6e0e54d',.036);
+   shapes+=textAt(x+w/2,y+h/2+.49,k,'#ffffff',1.55)+'</g>';
+   for(let door of m.doors){
+     let [xx,yy]=p(door),edge=[a,b].some(i=>door[i]===m.lo[i]||door[i]===m.hi[i]);
+     if(edge)marks+=rect(xx-.38,yy-.38,.76,.76,'#82fae1','#123441',.06,.08);
+   }
+   if(data.issues[k]){
+    let [xx,yy]=p(data.issues[k]);if(xx===x+.5||xx===x+w-.5||yy===y+.5||yy===y+h-.5)marks+=rect(xx-.4,yy-.4,.8,.8,'#ffb068','#142639',.05,.14);
+   }
+ }
+ const bb=bounds(pts,1.3);
+ return svg(bb,shapes+'<g pointer-events="none">'+marks+'</g>');
+}
+function iso(){
+ const all=view===1,theta=(32+turn*90)*Math.PI/180,cs=Math.cos(theta),sn=Math.sin(theta);
+ const eye=[sn*.83,-cs*.83,.558*up],project=([x,y,z])=>[x*cs+y*sn,(x*sn-y*cs)*.558*up-z*.83];
+ const poly=(q,c,s='#0d273b',w=.06)=>'<polygon points="'+q.map(v=>project(v).map(fn).join(',')).join(' ')+'" fill="'+c+'" stroke="'+s+'" stroke-linejoin="round" stroke-width="'+w+'"/>';
+ const faces=[],pts=[];
+ function add(q,c,k='',edge='#102c40',sw=.05){
+  let depth=q.reduce((u,p)=>u+p.reduce((s,n,i)=>s+n*eye[i],0),0)/q.length;
+  faces.push({q,k,depth,html:poly(q,c,edge,sw)});
+ }
+ // Je divise les longs tronçons en facettes pour trier les faces suivant le point de vue.
+ function block(lo,hi,c,grid=false,pan=false){
+   for(let a=0;a<3;a++){
+     const b=(a+1)%3,d=(a+2)%3,value=eye[a]>0?hi[a]:lo[a];
+     const step=i=>grid?Math.min(3,hi[i]-lo[i]):hi[i]-lo[i];
+     const point=(u,v)=>{let p=[];p[a]=value;p[b]=u;p[d]=v;return p};
+     for(let i=lo[b];i<hi[b]-.001;i+=step(b))for(let j=lo[d];j<hi[d]-.001;j+=step(d)){
+       let ii=Math.min(i+step(b),hi[b]),jj=Math.min(j+step(d),hi[d]);
+       let q=[point(i,j),point(ii,j),point(ii,jj),point(i,jj)];
+       add(q,shade(c,[.73,.87,1.07][a]),'',pan?'#97bfe1':'#193d54',pan?.058:.065);
+     }
+   }
+ }
+ function pod(k){
+   let m=M[k],a='XYZ'.indexOf(m.axis),b=(a+1)%3,d=(a+2)%3;
+   const point=(u,v,w)=>{let p=m.center.slice();p[a]=u;p[b]+=v;p[d]+=w;return p};
+   const l=m.lo[a]-.45,h=m.hi[a]+.45,base=k===active?'#ffab50':C[m.kind];
+   const ring=[[-1.42,-2.43],[1.42,-2.43],[2.43,-1.42],[2.43,1.42],[1.42,2.43],[-1.42,2.43],[-2.43,1.42],[-2.43,-1.42]];
+   let slices=[l,l+.39,...Array.from({length:Math.max(0,m.length-1)},(_,i)=>l+1+i),h-.39,h];
+   let end=eye[a]>0?h:l;
+   add(ring.map(([v,w])=>point(end,v,w)),shade(base,1.06),k,'#bdd7e5',.06);
+   const p2=point(end+(eye[a]>0?.01:-.01),0,0);
+   add(ring.map(([v,w])=>point(p2[a],v*.48,w*.48)),shade(base,.67),k,'#91adc2',.1);
+   for(let j=0;j<ring.length;j++){
+    let [v,w]=ring[j],[r,s]=ring[(j+1)%8];
+    if((v+r)*eye[b]+(w+s)*eye[d]<0)continue;
+    const bright=.88+.16*((b===2?v+r:d===2?w+s:0)*up/4.86)+.08*(j%3);
+    for(let i=0;i<slices.length-1;i++){
+      let h0=slices[i],h1=slices[i+1];
+      let rim=i===0||i===slices.length-2;
+      add([point(h0,v,w),point(h1,v,w),point(h1,r,s),point(h0,r,s)],shade(rim?'#b8cbd0':base,bright),k,rim?'#46687a':shade(base,bright*.83),.045);
+    }
+   }
+ }
+ for(let k of keys)pod(k);
+ if(all){
+  for(let u of data.exterieur){
+   let lo=u.lo.map(n=>n-.5),hi=u.hi.map(n=>n+.5),c='#8da6b6';
+   if(u.type==='Voilure'){
+     let x=lo[0]+6;
+     block([x+.17,lo[1],7.8],[x+.83,hi[1],8.2],'#e1a355',true);continue;
+   }
+   if(u.type==='Solaire russe')continue;
+   if(u.type==='Radiateur'){c='#c2d5da';lo[2]=7.8;hi[2]=8.2}
+   if(u.type==='Treillis')c='#637d94';
+   if(u.type==='Porte-charge')c='#ba9164';
+   block(lo,hi,c,true);
+  }
+  for(let [x,y,z,w,h,g] of data.panneaux){
+    const inner=g.includes(' ')&&(Math.abs(x+1)<(g[1]==='6'?54:36))&&Math.abs(y+2-8)<=21;
+    block([x-.5,y-.5,z-.11],[x+w-.5,y+h-.5,z+.11],inner?'#167e8b':'#315c95',false,true);
+  }
+  for(let points of Object.values(data.bras)){
+    for(let j=1;j<points.length;j++){
+      const lo=points[j].map((n,i)=>Math.min(n,points[j-1][i])-.31),hi=points[j].map((n,i)=>Math.max(n,points[j-1][i])+.31);
+      block(lo,hi,'#e3eaed',true);
+    }
+  }
+ }
+ faces.sort((a,b)=>a.depth-b.depth);
+ let str='',last='',labels=[];
+ for(let f of faces){
+   if(last!==f.k){if(last)str+='</g>';last=f.k;if(last)str+='<g class="part" data-key="'+last+'" style="cursor:pointer"><title>'+M[last].name+'</title>'}
+   if(!zoom||f.k===active)pts.push(...f.q.map(project));str+=f.html;
+ }
+ if(last)str+='</g>';
+ const vb=bounds(pts,zoom?4:all?3:2);
+ for(let k of keys){
+   const sel=k===active;
+   if(!sel&&(all||zoom))continue;
+   let [x,y]=project(M[k].lo.map((l,i)=>(l+M[k].hi[i])/2));
+   const s=sel?(all&&!zoom?2.45:zoom?1:1.55):1.17;
+   let c=sel?'#ffb269':'#102e42',t=sel?'#112638':'#eaf6ff';
+   labels.push([sel,group(k)+rect(x-s,y-s*.95,s*2,s*1.9,c,sel?'#fff1c8':'#a2c2d4',s*.06,s*.42)+textAt(x,y+s*.5,k,t,s*1.47)+'</g>']);
+ }
+ return svg(vb,str+labels.sort((a,b)=>a[0]-b[0]).map(v=>v[1]).join(''));
+}
+let layer=2;
+function slice(){
+ const m=M[active],ax=m.axis==='Y'?[1,0,2]:m.axis==='X'?[0,1,2]:[0,2,1];
+ const [a,b,c]=ax,axis='XYZ',level=m.lo[c]+layer,w=m.hi[a]-m.lo[a]+1,h=m.hi[b]-m.lo[b]+1;
+ const cells=new Map(),add=(p,abbr,name,col)=>cells.set(pt(p),[abbr,name,col]);
+ for(let p of data.jonctions)add(p,'J','Jonction de convoyeur','#237f85');
+ for(let p of data.vitres)add(p,'B','Baie de Cupola','#438fd4');
+ for(let [s,t,cut,entry,dir] of data.liaisons){
+   add(cut,'↔','Passage vers '+M[t].name,'#388d72');
+   add(entry,'P','Porte vers '+M[s].name,'#327462');
+ }
+ for(let [k,p] of Object.entries(data.issues))add(p,'S',k==='I'?'Sortie de fret':'Sortie équipage','#a65331');
+ for(let o of items[active]){
+   let bed=o.item.startsWith('Lit'),vent=o.item==='Évent';
+   let id=bed?'L'+o.item.slice(-1):vent?'V':o.item.startsWith('O2')?'O₂':o.item==='H2'?'H₂':o.item==='Générateur'?'G':o.item.startsWith('Glace')?'GL':o.item.startsWith('Bouteilles')?'BT':o.item.startsWith('Survie')?'K'+o.item.slice(-1):'M';
+   for(let z=0;z<o.size[2];z++)add([o.pos[0],o.pos[1],o.pos[2]+z],id,o.item,bed?'#b5712b':vent?'#5554a5':'#785288');
+ }
+ let str='',legend=new Map();
+ for(let i=0;i<w;i++)for(let j=0;j<h;j++){
+   let p=[];p[a]=m.lo[a]+i;p[b]=m.axis==='Y'?m.lo[b]+j:m.hi[b]-j;p[c]=level;
+   let shell=p.some((n,k)=>n===m.lo[k]||n===m.hi[k]);
+   let [id,n,col]=cells.get(pt(p))||(shell?['','Paroi','#456178']:['','Volume libre','#dce9ec']);
+   const meta=pt(p)+'   ·   '+n;
+   str+='<g class="voxel" data-info="'+meta+'" aria-label="'+meta+'"><title>'+meta+'</title>'+rect(i+.023,j+.023,.954,.954,col,'#acc4cd',.017,.06)+textAt(i+.5,j+.65,id,'white',.42)+'</g>';
+   if(id)legend.set(id,[col,id==='M'?'Mobilier':id==='P'?'Porte':id==='↔'?'Passage':n]);
+ }
+ for(let i=0;i<w;i++)str+=textAt(i+.5,-.21,m.lo[a]+i,'#aeccdb',.34);
+ for(let j=0;j<h;j++)str+=textAt(-.55,j+.61,m.axis==='Y'?m.lo[b]+j:m.hi[b]-j,'#aeccdb',.34);
+ str+=textAt(-.55,-.21,axis[b]+' / '+axis[a],'#6fdfce',.27);
+ $('levels').innerHTML=Array.from({length:5},(_,i)=>'<button data-layer="'+i+'" aria-pressed="'+(i===layer)+'">'+axis[c]+' '+(m.lo[c]+i)+'</button>').join('');
+ $('caption').textContent=active+'   /   '+m.name.toUpperCase()+'     •     '+axis[c]+' = '+level;
+ $('status').textContent='Sélectionne une cellule pour lire sa position X / Y / Z.';
+ const key=[['#456178','Paroi'],['#dce9ec','Libre'],...Array.from(legend,([id,[col,n]])=>[col,id+' · '+n])];
+ $('key').innerHTML=key.map(([col,n])=>'<span><i style="background:'+col+'"></i>'+n+'</span>').join('');
+ return svg([-1.26,-.76,w+1.63,h+1.08],str);
+}
+document.addEventListener('click',e=>{
+ let button=e.target.closest('button[data-layer]');
+ if(button){layer=+button.dataset.layer;draw();return}
+ let cell=e.target.closest('[data-info]');
+ if(cell){
+   $('status').textContent=cell.dataset.info;
+   document.querySelectorAll('.voxel.current').forEach(it=>it.classList.remove('current'));
+   cell.classList.add('current');
+ }
+});
+
+let bank='AB',portView=0;
+function network(){
+ const m=M[active],z=data.survie.zones[active];
+ const paths=z.trajets,col={A:'#6de6d4',B:'#ffb969'};
+ const projector=([x,y,z])=>portView===0?[y+.4*x,.66*x-z-.14*y]:portView===1?[y,-x]:[y,-z];
+ // La projection oblique aide à séparer les deux chemins. Les pas restent ceux du repère XYZ.
+ const shape=k=>{
+   const t=M[k],P=[];
+   for(let x of [t.lo[0]-.45,t.hi[0]+.45])for(let y of [t.lo[1]-.45,t.hi[1]+.45])for(let z of [t.lo[2]-.45,t.hi[2]+.45])P.push(projector([x,y,z]));
+   return bounds(P);
+ };
+ let body='',traces='',dots='',names='',allPoints=[];
+ for(let k of keys){
+   const [x,y,w,h]=shape(k);
+   body+=group(k)+rect(x,y,w,h,k===active?'#425069':'#16364b99',k===active?'#ffe9b7':'#396077',.07,.42)+'</g>';
+   allPoints.push([x,y],[x+w,y+h]);
+   const [a,b]=projector(M[k].center);
+   names+=textAt(a,b+.4,k,k===active?'#ffcd87':'#93b7c9',1.25);
+ }
+ for(let e of data.survie.distribution){
+   const [x,y]=projector(e.position);
+   dots+=rect(x-.088,y-.088,.176,.176,'#7c9eb6a6');
+ }
+ let key='';
+ for(const b of bank){
+   const path=paths[b],s=path.map(projector);
+   const name=b==='A'?'Tranquility':'Zvezda';
+   const tank=data.survie.raccords.find(o=>o.objet.startsWith('O2 ')&&pt(o.jonction)===pt(path[0]));
+   traces+='<polyline fill="none" stroke="'+col[b]+'" stroke-width=".34" stroke-linejoin="round" stroke-linecap="round" points="'+s.map(p=>p.map(fn).join(',')).join(' ')+'"/>';
+   for(let i=0;i<path.length-1;i++){
+     let [x,y]=s[i];
+     const info=b+' · pas '+i+' · '+pt(path[i]);
+     traces+='<g class="voxel" data-info="'+info+'"><title>'+info+'</title>'+rect(x-.28,y-.28,.56,.56,col[b],'#192e42',.06,.18)+'</g>';
+   }
+   traces+=rect(s[0][0]-.63,s[0][1]-.63,1.26,1.26,col[b],'white',.12,.6);
+   key+='<span><i style="background:'+col[b]+'"></i>'+b+' · '+name+' · '+tank.objet.replace('O2 ','réservoir ')+ ' · '+(path.length-1)+' pas · '+length((path.length-1)*2.5)+' m</span>';
+ }
+ let [x,y]=projector(m.tap);
+ traces+=rect(x-.59,y-.59,1.18,1.18,'#fff','#09233a',.15,.59);
+ $('caption').textContent=active+'  /  '+m.name.toUpperCase()+'     •     '+['VUE OBLIQUE','PLAN Y / X','PROFIL Y / Z'][portView];
+ $('key').innerHTML=key+'<span><i style="background:#fff;border:1px solid #789"></i>Arrivée · '+pt(m.tap)+'</span>';
+ $('status').textContent='Trajets dans le réseau commun. Un pas vaut 2,5 m.';
+ $('gasbuttons').innerHTML=['AB','A','B'].map(b=>'<button data-bank="'+b+'" aria-pressed="'+(b===bank)+'">'+(b==='AB'?'A et B':'Banc '+b)+'</button>').join('')+'<button id="orient">Changer de vue</button>';
+ return svg(bounds(allPoints,1.5),body+'<g pointer-events="none">'+dots+names+'</g>'+traces);
+}
+document.addEventListener('click',e=>{
+ if(e.target.dataset.bank){bank=e.target.dataset.bank;draw()}
+ if(e.target.id==='orient'){portView=(portView+1)%3;draw()}
+});
+function ventilation(m){
+ const z=data.survie.zones[active];
+ const entries=data.survie.raccords.filter(o=>o.zone===active&&o.objet!=='Évent');
+ let html='<small>Ventilation &nbsp;·&nbsp; '+(z.sas?'sas isolable':'volume habité ou de service')+'</small><dl>';
+ html+='<div><dt>O₂ estimé à 100 %</dt><dd>'+length(z.oxygene_L)+' L</dd></div><div><dt>Cellules libres</dt><dd>'+z.cellules+'</dd></div>';
+ html+='<div><dt>Évent</dt><dd>'+pt(m.vent)+'</dd></div><div><dt>Soufflage '+z.soufflage+'</dt><dd>'+pt(m.flow)+'</dd></div><div><dt>Arrivée commune</dt><dd>'+pt(m.tap)+'</dd></div>';
+ html+='<div><dt>Jonctions de la zone</dt><dd>'+z.jonctions+'</dd></div></dl>';
+ html+='<p class="hint">'+(z.sas?'Isoler avant le cycle. Vérifier le volume libre des réservoirs O₂ avant toute récupération.':'Maintenir l’évent alimenté en mode pressurisation. Seuil thermique par défaut du mod de 70 %, cible normale de 100 %.')+'</p>';
+ if(entries.length){
+  html+='<h3>Raccords à la conduite</h3><dl>'+entries.map(o=>'<div><dt>'+o.objet+' '+o.sens+'</dt><dd>'+pt(o.jonction)+'</dd></div>').join('')+'</dl>';
+ }
+ $('gasbox').innerHTML=html;
+ $('gasbox').hidden=view!==7;
+ const routes=$('routes');
+ routes.hidden=view!==7;
+ if(view!==7)return;
+ routes.innerHTML='<small>Du réservoir à l’évent · '+m.name+'</small><p class="hint">Les projections peuvent superposer des tronçons situés à des profondeurs différentes. Les deux chemins partagent uniquement la jonction d’arrivée. La perte de cette jonction ou de la bouche prive la zone de cette alimentation.</p>'+
+ ['A','B'].map(b=>'<details><summary>Banc '+b+' &nbsp;·&nbsp; '+(z.trajets[b].length-1)+' pas &nbsp;·&nbsp; coordonnées</summary><div class="steps">'+z.trajets[b].map((p,i)=>'<div><b>'+i+'</b> '+pt(p)+'</div>').join('')+'</div></details>').join('');
+}
+
+function draw(){
+ info();
+ document.querySelectorAll('nav button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===view)));
+ $('gasbuttons').hidden=view!==7;$('controls').hidden=view>1;$('levels').hidden=view!==6;$('key').innerHTML=mainKey;
+ $('flip').textContent=up===1?'Voir du dessous':'Voir du dessus';$('zoom').textContent=zoom?'Reculer':'Cadrer la zone';
+ $('caption').textContent=views[view][1]+(view<=1?'    /    '+(up===1?'ZÉNITH':'NADIR'):'');
+ $('status').textContent=view>1?'Vert clair · Passage     /     Orange · Sortie':active+'   /   '+M[active].name;
+ $('fig').innerHTML=view===7?network():view===6?slice():view>1?flat():iso();
+}
+draw();
+</script></body></html>

@@ -1,0 +1,67 @@
+﻿Nom terminal;Grille;Poste;Barre;Touche;Groupe;X ou i;Y ou j;Z ou k;Axe;Support XYZ;Repère XYZ;Écart angulaire degrés;Usage
+ISS CAM-01 | Avant | +Y;ISS;Cupola et Zvezda;1;1;Horizons;-2;27;2;+Y;-2 26 2;-2 95 2;0.0;Champ lointain, axe dégagé sur 170 m.
+ISS CAM-02 | Arrière | -Y;ISS;Cupola et Zvezda;1;2;Horizons;-2;-36;2;-Y;-2 -35 2;-2 -104 2;0.0;Champ lointain, axe dégagé sur 170 m.
+ISS CAM-03 | Bâbord | -X;ISS;Cupola et Zvezda;1;3;Horizons;-55;8;8;-X;-54 8 8;-123 8 8;0.0;Champ lointain, axe dégagé sur 170 m.
+ISS CAM-04 | Tribord | +X;ISS;Cupola et Zvezda;1;4;Horizons;55;8;8;+X;54 8 8;123 8 8;0.0;Champ lointain, axe dégagé sur 170 m.
+ISS CAM-05 | Zénith | +Z;ISS;Cupola et Zvezda;1;5;Horizons;-4;8;10;+Z;-4 8 9;-4 8 78;0.0;Champ lointain, axe dégagé sur 170 m.
+ISS CAM-06 | Nadir | -Z;ISS;Cupola et Zvezda;1;6;Horizons;-2;-23;-23;-Z;-2 -23 -22;-2 -23 -91;0.0;Champ lointain, axe dégagé sur 170 m.
+ISS CAM-07 | Horizon Cupola | -Z;ISS;Cupola et Zvezda;1;7;Horizons;-7;-1;-7;-Z;-7 -1 -6;-7 -1 -75;0.0;Champ lointain, axe dégagé sur 170 m.
+ISS CAM-08 | Horizon Kibō | -X;ISS;Cupola et Zvezda;1;8;Horizons;-28;18;0;-X;-27 18 0;-96 18 0;0.0;Champ lointain, axe dégagé sur 170 m.
+ISS CAM-09 | Horizon Columbus | +Y;ISS;Cupola et Zvezda;1;9;Horizons;8;21;0;+Y;8 20 0;8 89 0;0.0;Champ lointain, axe dégagé sur 170 m.
+ISS CAM-10 | A1 PMA-2 + IDA-2 | +Y;ISS;Cupola et Zvezda;2;1;Amarrages;1;27;1;+Y;1 26 1;0 34 0;11.42;Alignement de la zone d’approche à 17,5 m de la prise A1.
+ISS CAM-11 | A2 PMA-3 + IDA-3 | +Z;ISS;Cupola et Zvezda;2;2;Amarrages;-1;19;8;+Z;-1 19 7;0 18 15;11.42;Alignement de la zone d’approche à 17,5 m de la prise A2.
+ISS CAM-12 | A3 Harmony | -Z;ISS;Cupola et Zvezda;2;3;Amarrages;-1;19;-3;-Z;-1 19 -2;0 18 -10;11.42;Alignement de la zone d’approche à 17,5 m de la prise A3.
+ISS CAM-13 | A4 Unity | -Z;ISS;Cupola et Zvezda;2;4;Amarrages;1;1;-3;-Z;1 1 -2;0 0 -10;11.42;Alignement de la zone d’approche à 17,5 m de la prise A4.
+ISS CAM-14 | A5 Rassvet | -Z;ISS;Cupola et Zvezda;2;5;Amarrages;-1;-10;-10;-Z;-1 -10 -9;0 -9 -17;11.42;Alignement de la zone d’approche à 17,5 m de la prise A5.
+ISS CAM-15 | A6 Zvezda | -Y;ISS;Cupola et Zvezda;2;6;Amarrages;1;-36;-1;-Y;1 -35 -1;0 -43 0;11.42;Alignement de la zone d’approche à 17,5 m de la prise A6.
+ISS CAM-16 | A7 Poisk | +Z;ISS;Cupola et Zvezda;2;7;Amarrages;1;-22;8;+Z;1 -22 7;0 -23 15;11.42;Alignement de la zone d’approche à 17,5 m de la prise A7.
+ISS CAM-17 | A8 Prichal | -Z;ISS;Cupola et Zvezda;2;8;Amarrages;1;-22;-23;-Z;1 -22 -22;0 -23 -30;11.42;Alignement de la zone d’approche à 17,5 m de la prise A8.
+ISS CAM-18 | EF transfert | +Z;ISS;Cupola et Zvezda;2;9;Amarrages;-24;17;1;+Z;-24 17 0;-24 17 69;0.0;Veille au-dessus de la palette japonaise.
+ISS CAM-19 | Sas PMA-2 + IDA-2 | +X;ISS;Cupola et Zvezda;3;1;Sorties;3;25;1;+X;2 25 1;9 24 0;13.26;Repère à 17,5 m du sas. Contrôler aussi le seuil avant ouverture.
+ISS CAM-20 | Sas PMA-3 + IDA-3 | +X;ISS;Cupola et Zvezda;3;2;Sorties;3;19;6;+X;2 19 6;9 18 5;13.26;Repère à 17,5 m du sas. Contrôler aussi le seuil avant ouverture.
+ISS CAM-21 | Sas Rassvet | +X;ISS;Cupola et Zvezda;3;3;Sorties;3;-8;-7;+X;2 -8 -7;9 -9 -6;13.26;Repère à 17,5 m du sas. Contrôler aussi le seuil avant ouverture.
+ISS CAM-22 | Sas Poisk | +X;ISS;Cupola et Zvezda;3;4;Sorties;3;-24;6;+X;2 -24 6;9 -23 5;13.26;Repère à 17,5 m du sas. Contrôler aussi le seuil avant ouverture.
+ISS CAM-23 | Sas Prichal | +X;ISS;Cupola et Zvezda;3;5;Sorties;3;-23;-19;+X;2 -23 -19;9 -22 -20;13.26;Repère à 17,5 m du sas. Contrôler aussi le seuil avant ouverture.
+ISS CAM-24 | Sas Bishop | -X;ISS;Cupola et Zvezda;3;6;Sorties;-15;1;1;-X;-14 1 1;-21 0 0;13.26;Repère à 17,5 m du sas. Contrôler aussi le seuil avant ouverture.
+ISS CAM-25 | Sas Quest | +X;ISS;Cupola et Zvezda;3;7;Sorties;11;1;1;+X;10 1 1;17 0 0;13.26;Repère à 17,5 m du sas. Contrôler aussi le seuil avant ouverture.
+ISS CAM-26 | Kibō manutention | -Y;ISS;Cupola et Zvezda;3;8;Sorties;-19;13;0;-Y;-19 14 0;-19 -8 0;0.0;Contrôle du couloir à l’arrière de la palette EF.
+ISS CAM-27 | Survol Z1 | +Z;ISS;Cupola et Zvezda;3;9;Sorties;-2;0;7;+Z;-2 0 6;-2 0 75;0.0;Dégagement vertical au-dessus de Unity.
+ISS CAM-28 | P4 avant | +Y;ISS;Cupola et Zvezda;4;1;Voilures;-36;10;9;+Y;-36 9 9;-37 35 8.6;2.47;Contrôler la ligne des panneaux et le mât, au-dessus du plan solaire.
+ISS CAM-29 | P4 arrière | -Y;ISS;Cupola et Zvezda;4;2;Voilures;-36;6;9;-Y;-36 7 9;-37 -20 8.6;2.37;Contrôler la ligne des panneaux et le mât, au-dessus du plan solaire.
+ISS CAM-30 | P6 avant | +Y;ISS;Cupola et Zvezda;4;3;Voilures;-52;10;9;+Y;-52 9 9;-53 35 8.6;2.47;Contrôler la ligne des panneaux et le mât, au-dessus du plan solaire.
+ISS CAM-31 | P6 arrière | -Y;ISS;Cupola et Zvezda;4;4;Voilures;-52;6;9;-Y;-52 7 9;-53 -20 8.6;2.37;Contrôler la ligne des panneaux et le mât, au-dessus du plan solaire.
+ISS CAM-32 | S4 avant | +Y;ISS;Cupola et Zvezda;4;5;Voilures;36;10;9;+Y;36 9 9;37 35 8.6;2.47;Contrôler la ligne des panneaux et le mât, au-dessus du plan solaire.
+ISS CAM-33 | S4 arrière | -Y;ISS;Cupola et Zvezda;4;6;Voilures;36;6;9;-Y;36 7 9;37 -20 8.6;2.37;Contrôler la ligne des panneaux et le mât, au-dessus du plan solaire.
+ISS CAM-34 | S6 avant | +Y;ISS;Cupola et Zvezda;4;7;Voilures;52;10;9;+Y;52 9 9;53 35 8.6;2.47;Contrôler la ligne des panneaux et le mât, au-dessus du plan solaire.
+ISS CAM-35 | S6 arrière | -Y;ISS;Cupola et Zvezda;4;8;Voilures;52;6;9;-Y;52 7 9;53 -20 8.6;2.37;Contrôler la ligne des panneaux et le mât, au-dessus du plan solaire.
+ISS CAM-36 | Ailes Zvezda | -X;ISS;Cupola et Zvezda;4;9;Voilures;-3;-34;1;-X;-2 -34 1;-15 -31 0.6;14.16;Inspection du flanc bâbord de Zvezda.
+ISS CAM-37 | Radiateur P1 | -Y;ISS;Cupola et Zvezda;5;1;Maintenance;-10;6;9;-Y;-10 7 9;-10 -2 8.6;2.86;Surveillance du départ de la rangée de radiateurs.
+ISS CAM-38 | Radiateur P2 | -Y;ISS;Cupola et Zvezda;5;2;Maintenance;-15;6;9;-Y;-15 7 9;-15 -2 8.6;2.86;Surveillance du départ de la rangée de radiateurs.
+ISS CAM-39 | Radiateur P3 | -Y;ISS;Cupola et Zvezda;5;3;Maintenance;-20;6;9;-Y;-20 7 9;-20 -2 8.6;2.86;Surveillance du départ de la rangée de radiateurs.
+ISS CAM-40 | Radiateur S1 | -Y;ISS;Cupola et Zvezda;5;4;Maintenance;10;6;9;-Y;10 7 9;10 -2 8.6;2.86;Surveillance du départ de la rangée de radiateurs.
+ISS CAM-41 | Radiateur S2 | -Y;ISS;Cupola et Zvezda;5;5;Maintenance;15;6;9;-Y;15 7 9;15 -2 8.6;2.86;Surveillance du départ de la rangée de radiateurs.
+ISS CAM-42 | Radiateur S3 | -Y;ISS;Cupola et Zvezda;5;6;Maintenance;20;6;9;-Y;20 7 9;20 -2 8.6;2.86;Surveillance du départ de la rangée de radiateurs.
+ISS CAM-43 | Ailes Nauka | +X;ISS;Cupola et Zvezda;5;7;Maintenance;3;-23;-11;+X;2 -23 -11;12 -23 -11.4;2.54;Générateurs photovoltaïques de Nauka.
+ISS CAM-44 | ERA extérieur | +X;ISS;Cupola et Zvezda;5;8;Maintenance;7;-19;-8;+X;6 -19 -8;75 -19 -8;0.0;Veille latérale au repos du bras européen.
+ISS CAM-45 | Transporteur | +Z;ISS;Cupola et Zvezda;5;9;Maintenance;-1;8;10;+Z;-1 8 9;-1 8 78;0.0;Axe supérieur côté transporteur MBS.
+ISS CAM-46 | H01 embarquement | +X;ISS;Cupola et Zvezda;6;1;Évacuation;12;18;1;+X;11 18 1;12.55 18 0.7;28.61;Contrôle rapproché de la poupe, côté accès. Vérifier aussi la cabine au terminal.
+ISS CAM-47 | H01 sortie | +X;ISS;Cupola et Zvezda;6;2;Évacuation;21;21;0;+X;20 21 0;31 18 0.4;16.84;Surveillance du couloir à 27,5 m du portail.
+ISS CAM-48 | H01 dégagement | +X;ISS;Cupola et Zvezda;6;3;Évacuation;21;15;2;+X;20 15 2;47 18 0.4;7.45;Vérification de la séparation à 67,5 m du portail.
+ISS CAM-49 | H02 embarquement | -X;ISS;Cupola et Zvezda;6;4;Évacuation;-4;-15;1;-X;-3 -15 1;-4.55 -15 0.7;28.61;Contrôle rapproché de la poupe, côté accès. Vérifier aussi la cabine au terminal.
+ISS CAM-50 | H02 sortie | -X;ISS;Cupola et Zvezda;6;5;Évacuation;-13;-18;0;-X;-12 -18 0;-23 -15 0.4;16.84;Surveillance du couloir à 27,5 m du portail.
+ISS CAM-51 | H02 dégagement | -X;ISS;Cupola et Zvezda;6;6;Évacuation;-13;-12;2;-X;-12 -12 2;-39 -15 0.4;7.45;Vérification de la séparation à 67,5 m du portail.
+ISS CAM-52 | H03 embarquement | +X;ISS;Cupola et Zvezda;6;7;Évacuation;4;-24;1;+X;3 -24 1;4.55 -24 0.7;28.61;Contrôle rapproché de la poupe, côté accès. Vérifier aussi la cabine au terminal.
+ISS CAM-53 | H03 sortie | +X;ISS;Cupola et Zvezda;6;8;Évacuation;13;-21;0;+X;12 -21 0;23 -24 0.4;16.84;Surveillance du couloir à 27,5 m du portail.
+ISS CAM-54 | H03 dégagement | +X;ISS;Cupola et Zvezda;6;9;Évacuation;13;-27;2;+X;12 -27 2;39 -24 0.4;7.45;Vérification de la séparation à 67,5 m du portail.
+CS01 CAM-01 Nez | +i;CS01;Pilotage;2;1;Capsule;24;0;3;+i;Dossier de la capsule;;;Vue locale de la capsule
+CS01 CAM-02 Embarquement | -i;CS01;Pilotage;2;2;Capsule;0;-3;3;-i;Dossier de la capsule;;;Vue locale de la capsule
+CS01 CAM-03 Sol | -k;CS01;Pilotage;2;3;Capsule;12;0;-6;-k;Dossier de la capsule;;;Vue locale de la capsule
+CS01 CAM-04 Toit | +k;CS01;Pilotage;2;4;Capsule;14;0;7;+k;Dossier de la capsule;;;Vue locale de la capsule
+CS02 CAM-01 Nez | +i;CS02;Pilotage;2;1;Capsule;24;0;3;+i;Dossier de la capsule;;;Vue locale de la capsule
+CS02 CAM-02 Embarquement | -i;CS02;Pilotage;2;2;Capsule;0;-3;3;-i;Dossier de la capsule;;;Vue locale de la capsule
+CS02 CAM-03 Sol | -k;CS02;Pilotage;2;3;Capsule;12;0;-6;-k;Dossier de la capsule;;;Vue locale de la capsule
+CS02 CAM-04 Toit | +k;CS02;Pilotage;2;4;Capsule;14;0;7;+k;Dossier de la capsule;;;Vue locale de la capsule
+CS03 CAM-01 Nez | +i;CS03;Pilotage;2;1;Capsule;24;0;3;+i;Dossier de la capsule;;;Vue locale de la capsule
+CS03 CAM-02 Embarquement | -i;CS03;Pilotage;2;2;Capsule;0;-3;3;-i;Dossier de la capsule;;;Vue locale de la capsule
+CS03 CAM-03 Sol | -k;CS03;Pilotage;2;3;Capsule;12;0;-6;-k;Dossier de la capsule;;;Vue locale de la capsule
+CS03 CAM-04 Toit | +k;CS03;Pilotage;2;4;Capsule;14;0;7;+k;Dossier de la capsule;;;Vue locale de la capsule

@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Definition xsi:type="VR.ProceduralWorldEnvironment">
+    <Id Type="MyObjectBuilder_ProceduralWorldEnvironment" Subtype="DonJVenusMagellanEnvironment" />
+    <SectorSize>200</SectorSize>
+    <ItemsPerSqMeter>0.0034</ItemsPerSqMeter>
+    <MaxSyncLod>0</MaxSyncLod>
+    <ItemTypes>
+      <Item Name="VoxelMap">
+        <LodFrom>0</LodFrom>
+        <LodTo>-1</LodTo>
+        <Provider Type="MyObjectBuilder_ProceduralEnvironmentModuleDefinition" Subtype="Memory" />
+        <Proxy Type="MyObjectBuilder_EnvironmentModuleProxyDefinition" Subtype="VoxelMap" />
+      </Item>
+    </ItemTypes>
+    <!-- Le gravier fin vient du matériau. Je réserve la physique aux dalles,
+         aux groupes de fragments et à de rares blocs naturels du jeu. -->
+    <EnvironmentMappings>
+      <Mapping>
+        <Material>DonJVenusBasalt</Material>
+        <Biome>0</Biome>
+        <Item Type="VoxelMap" Subtype="DonJVenusMagellanBasaltRocks" Density="0.0175" />
+        <Item Type="VoxelMap" Subtype="DonJVenusBasaltSmallRocks" Density="0.00010" />
+        <Height Min="0" Max="1" />
+        <Latitude Min="0" Max="90" Mirror="true" />
+        <Longitude Min="-180" Max="180" />
+        <Slope Min="0" Max="23" />
+      </Mapping>
+      <Mapping>
+        <Material>DonJVenusLavaFlow</Material>
+        <Biome>0</Biome>
+        <Item Type="VoxelMap" Subtype="DonJVenusMagellanLavaFlowRocks" Density="0.0110" />
+        <Height Min="0" Max="1" />
+        <Latitude Min="0" Max="90" Mirror="true" />
+        <Longitude Min="-180" Max="180" />
+        <Slope Min="0" Max="21" />
+      </Mapping>
+      <Mapping>
+        <Material>DonJVenusRegolith</Material>
+        <Biome>0</Biome>
+        <Item Type="VoxelMap" Subtype="DonJVenusMagellanRegolithRocks" Density="0.0105" />
+        <Height Min="0" Max="1" />
+        <Latitude Min="0" Max="90" Mirror="true" />
+        <Longitude Min="-180" Max="180" />
+        <Slope Min="0" Max="19" />
+      </Mapping>
+      <Mapping>
+        <Material>DonJVenusTalus</Material>
+        <Biome>0</Biome>
+        <Item Type="VoxelMap" Subtype="DonJVenusMagellanTalusRocks" Density="0.0610" />
+        <Item Type="VoxelMap" Subtype="DonJVenusReliefTalusSmallRocks" Density="0.00075" />
+        <Height Min="0" Max="1" />
+        <Latitude Min="0" Max="90" Mirror="true" />
+        <Longitude Min="-180" Max="180" />
+        <Slope Min="0" Max="37" />
+      </Mapping>
+      <Mapping>
+        <Material>DonJVenusHighlands</Material>
+        <Biome>0</Biome>
+        <Item Type="VoxelMap" Subtype="DonJVenusMagellanHighlandsRocks" Density="0.0310" />
+        <Item Type="VoxelMap" Subtype="DonJVenusHighlandSmallRocks" Density="0.00040" />
+        <Height Min="0" Max="1" />
+        <Latitude Min="0" Max="90" Mirror="true" />
+        <Longitude Min="-180" Max="180" />
+        <Slope Min="0" Max="32" />
+      </Mapping>
+      <Mapping>
+        <Material>DonJVenusTessera</Material>
+        <Biome>0</Biome>
+        <Item Type="VoxelMap" Subtype="DonJVenusMagellanTesseraRocks" Density="0.0430" />
+        <Item Type="VoxelMap" Subtype="DonJVenusReliefTectonicSmallRocks" Density="0.00040" />
+        <Height Min="0" Max="1" />
+        <Latitude Min="0" Max="90" Mirror="true" />
+        <Longitude Min="-180" Max="180" />
+        <Slope Min="0" Max="33" />
+      </Mapping>
+      <Mapping>
+        <Material>DonJVenusCaldera</Material>
+        <Biome>0</Biome>
+        <Item Type="VoxelMap" Subtype="DonJVenusMagellanCalderaRocks" Density="0.0270" />
+        <Item Type="VoxelMap" Subtype="DonJVenusReliefVolcanicSmallRocks" Density="0.00022" />
+        <Height Min="0" Max="1" />
+        <Latitude Min="0" Max="90" Mirror="true" />
+        <Longitude Min="-180" Max="180" />
+        <Slope Min="0" Max="29" />
+      </Mapping>
+      <Mapping>
+        <Material>DonJVenusScarp</Material>
+        <Biome>0</Biome>
+        <Item Type="VoxelMap" Subtype="DonJVenusMagellanScarpRocks" Density="0.0095" />
+        <Item Type="VoxelMap" Subtype="DonJVenusReliefTectonicSmallRocks" Density="0.00012" />
+        <Height Min="0" Max="1" />
+        <Latitude Min="0" Max="90" Mirror="true" />
+        <Longitude Min="-180" Max="180" />
+        <Slope Min="0" Max="27" />
+      </Mapping>
+    </EnvironmentMappings>
+  </Definition>
+</Definitions>

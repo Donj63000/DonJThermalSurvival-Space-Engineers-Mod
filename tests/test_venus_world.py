@@ -147,6 +147,42 @@ class VenusWorldTests(unittest.TestCase):
         (self.source / "Backup").mkdir()
         (self.source / "Backup/old").write_bytes(b"backup")
 
+    def test_volcano_migration_preserves_session_name_and_original_storage(self):
+        self.prepare_world()
+        before = world.inventory(self.source)
+        result = world.stage(self.source, self.legacy, self.mod, self.out, volcans=True)
+        self.assertIn("valley_anchor_m", result)
+        self.assertEqual(self.source.name, result["world"])
+        self.assertEqual(world.VOLCANS_MOD, result["mod"])
+        copied = self.out / "Saves" / self.source.name
+        for name in ("Sandbox.sbc", "Sandbox_config.sbc"):
+            expected = (self.source / name).read_bytes().replace(world.OLD_MOD.encode(), world.VOLCANS_MOD.encode())
+            self.assertEqual((copied / name).read_bytes(), expected)
+        storage = copied / "Storage" / (world.VOLCANS_MOD + "_DonJThermal")
+        self.assertEqual((storage / "ThermalState0.xml").read_bytes(), b"<state/>")
+        self.assertEqual((storage / "ThermalConfiguration.xml").read_bytes(), b"<config/>")
+        self.assertEqual(before, world.inventory(self.source))
+        self.assertEqual((copied / "venus.vx2").read_bytes(), self.voxels.read_bytes())
+        with self.assertRaises(ValueError):
+            world.stage(self.source, self.legacy, self.mod, self.out, volcans=True, brume=True)
+
+    def test_valley_has_two_distinct_crests_and_a_clear_exit(self):
+        anchor = np.array([0, 0, -60000.0])
+        idx, mixes, ridges = [], [], []
+        for (row, col), mix, ridge, blend in world.valley_patch("front", 2048, anchor, 60000):
+            idx.append(np.stack((row, col), axis=1))
+            mixes.append(mix)
+            ridges.append(ridge * blend)
+        coords, heights = np.concatenate(idx), np.concatenate(ridges)
+        self.assertLessEqual(np.max(np.concatenate(mixes)), 1)
+        x, y = (coords[:, 1] - 1023.5) * 120000 / 2047, (1023.5 - coords[:, 0]) * 120000 / 2047
+        peaks = [np.max(heights[x * sign > 0]) for sign in (-1, 1)]
+        self.assertGreater(min(peaks), 38)
+        self.assertLess(max(peaks), 65)
+        self.assertGreater(abs(peaks[0] - peaks[1]), 4)
+        self.assertLess(np.max(heights[(np.abs(x) < 70) & (y > 0) & (y < 1300)]), 3)
+        self.assertLess(np.max(heights[np.hypot(x, y) > 1850]), 0.3)
+
     def test_cells_and_storage_coordinates(self):
         size, points = world.read_voxels(self.voxels, 12345, 60000)
         self.assertEqual(size, 131072)
@@ -174,6 +210,70 @@ class VenusWorldTests(unittest.TestCase):
         self.assertEqual(differences, list(range(start, start + 4)))
         self.assertEqual(emitted[start:start+4], struct.pack("<f", 10.15))
         self.assertEqual(world.gravity_offset(emitted, ET.parse(copied / world.SECTOR).getroot()), start)
+
+    def test_atmosphere_replaces_only_the_saved_visual_parameters_in_xml_and_cache(self):
+        self.prepare_world()
+        # Le secteur a sa propre atmosphère, y compris quand la gravité est déjà correcte.
+        original = (b"<AtmosphereSettings><RayleighScattering><X>24</X><Y>32</Y><Z>102</Z>"
+                    b"</RayleighScattering><MieColorScattering><X>28</X><Y>38</Y><Z>162</Z>"
+                    b"</MieColorScattering><MieG>0.22</MieG><Intensity>9</Intensity>"
+                    b"<FogIntensity>1.8</FogIntensity><Scale>1.01</Scale>"
+                    b"<SunColor><X>1</X><Y>0.86</Y><Z>0.4</Z></SunColor>"
+                    b"<SunSpecularColor><X>0.46</X><Y>0.38</Y><Z>0.13</Z></SunSpecularColor>"
+                    b"</AtmosphereSettings>")
+        sector_file = self.source / world.SECTOR
+        sector_file.write_bytes(sector_file.read_bytes().replace(
+            b"<GravityFalloff>2</GravityFalloff>", original + b"<GravityFalloff>10.15</GravityFalloff>"))
+        path = self.mod / "Data" / (world.PLANET + ".sbc")
+        shipped = ET.parse(world.ROOT / "Mod/Data" / path.name).find("Definition/AtmosphereSettings")
+        path.write_bytes(path.read_bytes().replace(b"</Definition>", ET.tostring(shipped) + b"</Definition>"))
+        def vector(x, y, z):
+            return field(1, 5, x) + field(4, 5, y) + field(7, 5, z)
+
+        payload = (field(1, 2, vector(24, 32, 102)) + field(7, 2, vector(28, 38, 162))
+                   + field(22, 5, 0.22) + field(25, 5, 9) + field(28, 5, 1.8) + field(37, 5, 1.01))
+        cache = self.source / (world.SECTOR + "B5")
+        data = sector_cache(extra=field(37, 2, payload), falloff=10.15)
+        cache.write_bytes(data)
+        before = world.inventory(self.source)
+        report = world.stage(self.source, self.legacy, self.mod, self.out)
+        self.assertEqual(world.inventory(self.source), before)
+        self.assertEqual(report["sector_cache"]["atmosphere_fields"], 9)
+        folder = self.out / "Saves" / world.WORLD
+        copied = ET.parse(folder / world.SECTOR).getroot()
+        self.assertEqual(copied.find("SectorObjects/*/AtmosphereSettings/Intensity").text, "9")
+        settings = world.find_venus(copied).find("AtmosphereSettings")
+        self.assertEqual(settings.findtext("Scale"), "1.01")
+        self.assertEqual(settings.findtext("SunColor/Z"), shipped.findtext("SunColor/Z"))
+        result = (folder / cache.name).read_bytes()
+        fields = world.sector_offsets(result, copied)
+        self.assertEqual(len(result), len(data))
+        expected = bytearray(data)
+        for key, start in fields.items():
+            if key != "GravityFalloff":
+                value = float(shipped.findtext(key.split("/", 1)[1]))
+                struct.pack_into("<f", expected, start, value)
+        self.assertEqual(result, expected)
+        self.assertNotEqual(data, result)
+        # Une valeur discordante doit empêcher la recopie d'un cache obsolète.
+        cache.write_bytes(sector_cache(extra=field(37, 2, payload.replace(
+            field(25, 5, 9), field(25, 5, 12))), falloff=10.15))
+        fallback = self.root / "fallback"
+        report = world.stage(self.source, self.legacy, self.mod, fallback)
+        self.assertEqual(report["sector_cache"]["mode"], "xml")
+        self.assertFalse((fallback / "Saves" / world.WORLD / cache.name).exists())
+
+    def test_low_characters_keep_their_ground_while_orbit_is_ignored(self):
+        self.prepare_world()
+        sector = ET.parse(self.source / world.SECTOR).getroot()
+        for altitude in (4, 150, 5000):
+            character = ET.SubElement(sector.find("SectorObjects"), "MyObjectBuilder_EntityBase",
+                                      {world.TYPE: "MyObjectBuilder_Character"})
+            pose = ET.SubElement(character, "PositionAndOrientation")
+            ET.SubElement(pose, "Position", x=str(60000 + altitude), y="0", z="0")
+        sites, report = world.protected_positions(self.source, sector, world.find_venus(sector))
+        self.assertEqual(report["characters"], 1)
+        np.testing.assert_array_equal(sites[-1], [60000, 0, 0])
 
     def test_stale_absent_unknown_or_ambiguous_cache_uses_only_xml(self):
         self.prepare_world()
@@ -250,6 +350,37 @@ class VenusWorldTests(unittest.TestCase):
             self.assertEqual(world.inventory(path), hashes)
         with self.assertRaises(FileExistsError):
             world.stage(self.source, self.legacy, self.mod, self.out)
+
+    def test_brume_copies_the_actual_iss_mod_and_preserves_equipment_and_thermal_data(self):
+        self.prepare_world()
+        for name in ("Sandbox.sbc", "Sandbox_config.sbc"):
+            path = self.source / name
+            data = path.read_bytes().replace(b"</World>", (
+                b"<VicinityArmorModelsCache><string>C:\\Mods\\DonJThermalSurvival\\Models\\Suit.mwm</string>"
+                b"</VicinityArmorModelsCache><Registry>DonJ_ISS_R04_Grids</Registry></World>"))
+            path.write_bytes(data.replace(world.OLD_MOD.encode(), world.ISS_MOD.encode()))
+        storage = self.source / "Storage"
+        (storage / (world.OLD_MOD + "_DonJThermal")).rename(storage / (world.ISS_MOD + "_DonJThermal"))
+        assets = ("Data/Prefabs/DonJ_ISS_R04.sbc", "Data/Scripts/DonJThermal/ISS/IssCost.cs")
+        for name in assets:
+            for directory in (self.mod, self.legacy):
+                (directory / name).parent.mkdir(parents=True, exist_ok=True)
+                (directory / name).write_bytes(b"Venera" if directory == self.legacy else b"Standard")
+        before = world.inventory(self.source)
+        report = world.stage(self.source, self.legacy, self.mod, self.out, brume=True)
+        self.assertEqual(report["mod"], world.BRUME_MOD)
+        copied = self.out / "Saves" / world.BRUME_WORLD
+        root = ET.parse(copied / "Sandbox.sbc")
+        self.assertEqual(root.findtext("SessionName"), world.BRUME_WORLD)
+        self.assertEqual(root.findtext("Mods/ModItem/Name"), world.BRUME_MOD)
+        self.assertIn(world.BRUME_MOD, root.findtext("VicinityArmorModelsCache/string"))
+        self.assertEqual(root.findtext("Registry"), "DonJ_ISS_R04_Grids")
+        self.assertTrue((copied / "Storage" / (world.BRUME_MOD + "_DonJThermal") / "ThermalState0.xml").is_file())
+        self.assertEqual(world.inventory(self.source), before)
+        for name in assets:
+            self.assertEqual((self.out / "Mods" / world.BRUME_MOD / name).read_bytes(), b"Venera")
+        with self.assertRaisesRegex(ValueError, "ambiguë"):
+            world.update_config(copied / "Sandbox_config.sbc", world.ISS_MOD, world.BRUME_MOD, world.BRUME_WORLD)
 
     def test_unmodified_planet_without_surface_grids_uses_the_complete_new_maps(self):
         self.prepare_world()

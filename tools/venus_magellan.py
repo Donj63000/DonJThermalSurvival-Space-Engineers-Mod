@@ -175,6 +175,7 @@ def build_face(face, size, directory, sample, rough, image, gis, structures, edg
     noise = [geology.spherical_noise(vectors, scale, seed)
              for scale, seed in ((56, 433), (178, 853), (405, 1471))]
     relief, line = geology.local_relief(h, roughness_map, masks, (radar, radar_support), noise)
+    relief += geology.valley_relief(vectors, h, relief, masks, noise)
     caldera, ejecta = geology.apply_structures(face, size, vectors, structures, relief, noise[1], masks)
     surface = geology.soften_steps(geology.bounded_elevation(h, relief), size)
     heights = base.encode_elevation(surface[inner])
@@ -228,7 +229,10 @@ def build(directory, output, size=2048, download=False):
                         for name, (url, n, digest) in SOURCES.items()},
             "stereo": "PDS 1.1, 600 m, moyenne 3x3 sur données valides, raccord progressif au GTDR",
             "geology": gis.metadata,
-            "relief": {"regional_scale": 1.0, "max_local_gain": 2.5, "min_diameter_px": 5,
+            "relief": {"regional_scale": 1.0, "max_local_gain": geology.MAX_LOCAL_GAIN, "min_diameter_px": 5,
+                       "valley_relief": "Crêtes asymétriques et vallées, avec modulation par province et relief existant.",
+                       "local_detail": "Venus Volcans. Contreforts, plis croisés, escarpements et fronts de coulées interprétés. "
+                                       "Rides de compression et vallées guidées par les tracés de Venus GIS.",
                        "craters": len(gis.craters), "volcanoes": len(gis.volcanoes),
                        "calderas": len(gis.calderas), "summit_detail": "Maat Mons",
                        "resolved_structures": sum(1 for s in structures if s.pixels >= 5),

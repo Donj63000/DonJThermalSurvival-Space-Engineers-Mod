@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ISS · Atlas de construction pour Space Engineers</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142d40;background:#ecf2f4;font:15px/1.45 'Segoe UI',system-ui,sans-serif}
+header{background:#0b2233;color:#f6fafc;border-bottom:3px solid #23ab9e}
+header>div,main{max-width:1640px;padding:20px clamp(14px,3vw,54px);margin:auto}
+header>div,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1,h2,p{margin:0}h1{font-size:clamp(22px,2.4vw,36px);letter-spacing:-.7px;font-weight:650}h2{font-size:26px;line-height:1.2}
+small,.small{font:600 12px/1.6 Consolas,monospace;text-transform:uppercase;letter-spacing:1px;color:#116c70}
+header small{color:#69decb}header .numbers{font-size:14px;color:#abc6d4}header b{font-size:19px;color:white}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(340px,31%,470px);align-items:start;gap:20px}
+section,aside{border-radius:15px;background:white;border:1px solid #d5e0e6;overflow:hidden;min-width:0;box-shadow:0 6px 26px #112c4007}
+nav{display:flex;flex-wrap:wrap;gap:5px;padding:12px}
+button,select{cursor:pointer;font:600 14px 'Segoe UI',sans-serif;color:#32516a;border:1px solid #d4e0e6;border-radius:7px;background:white;padding:9px 13px}
+button:hover{background:#e2f0f3}button[aria-pressed=true]{color:white;background:#096f70;border-color:#096f70}
+:focus-visible{outline:3px solid #fbab46;outline-offset:1px}
+#stage{position:relative;background-color:#0c2638;background-image:linear-gradient(to right,#1a3b4e 1px,transparent 1px),linear-gradient(to bottom,#1a3b4e 1px,transparent 1px);background-size:27px 27px;color:#c9e6f4}
+#fig{height:clamp(395px,55vh,770px);padding:0 8px}svg{width:100%;height:100%;display:block}
+#caption{padding:14px 18px 0;letter-spacing:.7px;font:600 13px Consolas,monospace;color:#84e4d7}
+#tools{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:10px 16px 15px;flex-wrap:wrap}
+#tools span{font-size:13px;color:#b1cdd9}#tools button{background:#153950;color:white;border:1px solid #4e6a7c;font-size:13px;margin:2px 3px;padding:8px 10px}
+#tools button:hover{background:#195473}#tools button:disabled{opacity:.35;cursor:default}
+g.room{cursor:pointer;outline:none}g.room:hover polygon,g.room:focus-visible polygon,g.room:focus-visible rect,g.room:hover rect{stroke:#fff;stroke-width:2px;vector-effect:non-scaling-stroke}svg text{font-family:Consolas,monospace;font-weight:700;user-select:none;pointer-events:none}
+#key{display:flex;gap:7px 17px;flex-wrap:wrap;font-size:13px;padding:13px 19px;border-bottom:1px solid #e1eaec}
+i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+.route,.panel{padding:17px 20px}.route button{font-size:13px;padding:6px 9px;margin:5px 0}.route span{color:#7a96a7;margin:4px}
+.route p,.hint,.note{font-size:13px;color:#546e7f;margin-top:8px}.route div+div{margin-top:5px}
+select{max-width:100%;width:100%;font-size:16px;margin:6px 0 17px;color:#102b40;padding:10px}
+.panel{padding:17px 20px 20px}#title{display:flex;align-items:center;gap:11px}
+#code{display:grid;place-items:center;flex:none;color:white;width:44px;height:44px;border-radius:9px;font:700 24px Consolas,monospace}
+#role{color:#486276;margin-top:3px;font-size:14px}
+#rooms{padding:12px 0}.callout{font-size:14px;color:#104e54;border-left:3px solid #1e938a;background:#e6f5f2;padding:11px 13px;margin-bottom:16px}
+h3{margin:16px 0 6px;font-size:15px;font-weight:700}#adj button{padding:6px 8px;margin:4px 4px 1px 0;font-size:13px}
+dl{margin:4px 0 0;font-size:14px}dl div{display:flex;gap:9px;justify-content:space-between;border-top:1px solid #dce5eb;padding:6px 0}
+dt{color:#456074}dd{font:600 14px/1.4 Consolas,monospace;margin:0;text-align:right}
+#bounds{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:7px 0 10px}#bounds div{background:#edf3f6;color:#38556b;padding:7px 8px;font-size:13px;border-radius:5px}
+#bounds b{display:block;color:#0a2e47;font:600 15px/1.5 Consolas,monospace}
+footer{padding:0 5px 14px;grid-column:1/-1;color:#4e687a;font-size:13px}#aux{font-size:13px;color:#546e7f;margin-top:6px}
+#status{font-size:13px;color:#b9d1e0;line-height:1.3}
+@media(min-width:1001px){section{position:sticky;top:10px}}
+@media(max-width:1000px){main{grid-template-columns:minmax(0,1fr)}#fig{height:clamp(310px,79vw,540px)}#tools{padding:7px 12px 12px}nav button{flex-grow:1}nav{padding:8px}.panel,.route{padding:14px 16px}header>div{padding-block:14px}main{padding-top:14px;gap:12px}}
+@media(max-width:500px){#fig{height:88vw}nav button{font-size:13px;padding:8px}#caption{font-size:12px;padding:12px}header .numbers{font-size:12px}header b{font-size:14px}#key{font-size:12px;gap:5px 10px;padding:10px 13px}#tools button{font-size:12px}#tools span{font-size:12px}#tools{gap:4px}}
+#levels button[aria-pressed=true]{background:#22837a;border-color:#76dfcc}
+.voxel{cursor:pointer}.voxel:hover rect,.voxel.current rect{stroke-width:.084;stroke:#ffb258}
+#levels button{padding:7px 8px}#tools span{white-space:pre-wrap}#tools #levels{max-width:100%}
+@media(max-width:500px){#tools #levels button{padding:6px;margin:2px;font-size:12px}header small{letter-spacing:.25px}}
+#gasbuttons button[aria-pressed=true]{background:#22837a;border-color:#76dfcc}
+#gasbox{margin:12px 0;background:#eef6f5;padding:12px;border-radius:8px}#gasbox dl div{gap:4px}
+#routes{padding:14px 20px;border-top:1px solid #d5e0e6}summary{cursor:pointer;color:#196369;font-weight:600;margin:9px 0}
+.steps{font:14px Consolas,monospace;display:grid;grid-template-columns:repeat(auto-fit,minmax(178px,1fr));gap:5px}
+.steps div{background:#edf4f6;padding:6px}.steps b{display:inline-block;width:25px;color:#0c746e}
+nav button{padding:8px 10px}#gasbuttons button{margin:2px;padding:7px}
+@media(min-width:1001px){section:has(details[open]){position:static}}
+</style></head>
+<body><header><div><div><small>Space Engineers &nbsp; / &nbsp; Plan R02 &nbsp;</small><h1>ISS &nbsp;·&nbsp; Station spatiale internationale</h1></div>
+<div class="numbers"><b>7</b> occupants &nbsp; / &nbsp; <b>22</b> zones &nbsp; / &nbsp; <b>2,5 m</b> par bloc</div></div></header>
+<main><section><nav id="nav" aria-label="Projections"></nav>
+<div id="stage"><div id="caption"></div><div id="fig"></div>
+<div id="tools"><div id="gasbuttons" hidden></div><div id="levels" hidden></div><div id="controls"><button id="rotate" title="Changer de côté de 90 degrés">Tourner de 90°</button><button id="flip">Voir du dessous</button><button id="zoom">Cadrer la zone</button></div><span id="status"></span></div></div>
+<div id="key"></div><div id="routes" hidden></div><div class="route"><small>Itinéraire depuis Unity</small><div id="path"></div><p id="routeHint"></p></div></section>
+<aside class="panel"><label for="picker" class="small">Accès aux 22 zones</label><select id="picker"></select>
+<div id="title" aria-live="polite"><div id="code"></div><div><h2 id="module"></h2><p id="role"></p></div></div>
+<div id="gasbox" hidden></div><p id="rooms"></p><div class="callout" id="rule"></div>
+<div class="row"><small>Enveloppe en blocs</small><b id="len"></b></div><div id="bounds"></div><p class="hint" id="real"></p>
+<h3>Liaisons directes</h3><div id="adj"></div>
+<h3>Implantation &nbsp;·&nbsp; X / Y / Z</h3><dl id="data"></dl><p id="aux"></p>
+</aside>
+<footer>Étude du 12 décembre 2026 &nbsp; • &nbsp; X positif vers tribord, Y vers l’avant et Z vers le zénith. Les cotes incluent les deux bornes. Une grille fixe hors gravité est prévue. Les essais d’étanchéité et de performances restent à faire dans Space Engineers. Sources détaillées sur les planches 10 et 14 du dossier imprimable.</footer>
+</main><script>
+'use strict';
+const data=__DATA__,M=data.modules,C=data.colors,items=data.equipements, $=id=>document.getElementById(id);
+const views=[
+ ['Modules 3D','VOLUMES PRESSURISÉS','',null],
+ ['Station entière','121 × 86 × 39 BLOCS    /    BRAS REPLIÉS','',null],
+ ['Plan principal','Z = 0    /    AVANT EN HAUT','UDHFKCTLB IQSP'.replace(' ',''),[0,1]],
+ ['Segment russe','X = 0    /    AVANT À DROITE','PAWRO NJ'.replace(' ',''),[1,2]],
+ ['Harmony','Y = 18    /    ZÉNITH EN HAUT','KHEZC',[0,2]],
+ ['Cupola','Y = 0    /    ZÉNITH EN HAUT','ITVUQS',[0,2]],
+ ['Intérieur','COUPE DU MODULE','',null],
+ ['Réseau de survie','VENTILATION','',null]
+];
+let active='U',view=0,turn=0,up=1,zoom=false;
+const keys=Object.keys(M),pt=p=>p.join(' / '),length=p=>p.toLocaleString('fr-FR',{maximumFractionDigits:2}),fn=(n,a)=>Math.round(n*100)/100;
+$('picker').innerHTML=keys.map(k=>'<option value="'+k+'">'+k+'   ·   '+M[k].name+'</option>').join('');
+
+$('picker').onchange=e=>pick(e.target.value);
+$('nav').innerHTML=views.map((v,i)=>'<button data-view="'+i+'">'+v[0]+'</button>').join('');
+$('key').innerHTML=Object.entries(C).map(([k,c])=>'<span><i style="background:'+c+'"></i>'+data.labels[k]+'</span>').join('')+'<span><i style="background:#ffa952"></i>Sélection</span>';
+const mainKey=$('key').innerHTML;
+function pick(k){
+ active=k;layer=2;
+ if(view>1&&view<6&&!views[view][2].includes(k))view=views.findIndex(v=>v[2].includes(k));
+ draw();
+}
+document.addEventListener('click',e=>{
+ const hit=e.target.closest('[data-key],[data-view]');
+ if(!hit)return;
+ if(hit.dataset.key)pick(hit.dataset.key);
+ else{view=+hit.dataset.view;zoom=false;layer=2;if(view>1&&view<6&&!views[view][2].includes(active))active=['','','U','W','H','V'][view];draw()}
+});
+document.addEventListener('keydown',e=>{if(e.target.matches('g.room')&&['Enter',' '].includes(e.key)){e.preventDefault();pick(e.target.dataset.key);document.querySelector('g[data-key="'+active+'"]')?.focus()}});
+$('rotate').onclick=()=>{turn=(turn+1)%4;draw()};
+$('flip').onclick=()=>{up=-up;draw()};
+$('zoom').onclick=()=>{zoom=!zoom;draw()};
+const choice=(k,c=false)=>'<button data-key="'+k+'" aria-pressed="'+c+'">'+k+' · '+M[k].name+'</button>';
+function info(){
+ let m=M[active];ventilation(m);$('picker').value=active;
+ $('code').style.background=C[m.kind];$('code').textContent=active;
+ $('module').textContent=m.name;$('role').textContent=m.role;
+ $('rooms').textContent=m.room;$('rule').textContent=m.check;
+ $('len').textContent=length(m.length*2.5)+' m sur '+m.axis;
+ $('bounds').innerHTML=m.lo.map((l,i)=>'<div>'+('XYZ'[i])+' · '+(m.hi[i]-l+1)+' bl.<b>'+l+' … '+m.hi[i]+'</b></div>').join('');
+ $('real').textContent=active==='S'||active==='Q'?'Quest réel, ensemble des deux parties de 5,5 × 4 m.':m.real.includes('×')?'Référence réelle, longueur ou hauteur × diamètre de '+m.real+' m.':'Géométrie adaptée à la grande grille du jeu.';
+ const adj=keys.filter(k=>m.parent===k||M[k].parent===active);
+ $('adj').innerHTML=adj.map(k=>choice(k)).join('');
+ $('path').innerHTML=m.walk.map(k=>choice(k,k===active)).join('<span>›</span>');
+ $('routeHint').textContent=m.walk.length===1?'Unity sert d’origine aux trois axes. Sélectionne une zone sur le dessin ou dans la liste pour suivre le trajet.':(m.walk.length-1)+(m.walk.length>2?' portes intérieures':' porte intérieure')+' depuis Unity. Les codes renvoient aux planches 02 à 06. Sélectionne une étape pour consulter sa fiche.';
+ let rows=m.parent?[['Découpe côté '+m.parent,m.cut],['Porte '+m.normal,m.entry]]:[['Origine',[0,0,0]]];
+ rows.push(['Évent',m.vent],['Jonction arrière',m.tap]);
+ items[active].forEach(o=>{if(o.item!=='Évent')rows.push([o.item+(o.size[2]===2?' (2 en Z)':''),o.pos])});
+ if(data.issues[active])rows.push(['Sortie '+(active==='I'?'fret':'équipage'),data.issues[active]]);
+ data.connecteurs.forEach(([k,p,s],i)=>{if(k===active)rows.push(['Amarrage A'+(i+1)+' '+s,p])});
+ if(active==='V')data.vitres.forEach((p,i)=>rows.push([i===0?'Hublot au nadir':'Baie '+i,p]));
+ $('data').innerHTML=rows.map(([t,p])=>'<div><dt>'+t+'</dt><dd>'+pt(p)+'</dd></div>').join('');
+ $('aux').textContent='Les coordonnées indiquent la première cellule de chaque équipement. Les amarrages servent au transfert de ressources. Les joueurs entrent par les sas.';
+}
+

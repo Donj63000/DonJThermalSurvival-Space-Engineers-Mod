@@ -22,12 +22,11 @@ namespace DonJThermal.Presentation
             public Vector3D Position;
             public Vector3D Up;
             public double Intensity;
-            public double Plume;
             public double Phase;
         }
 
-        private const int HalfGrid = 2;
-        private const int GridWidth = 2 * HalfGrid + 1;
+        private const int HalfGrid = VenusConvection.HalfGrid;
+        private const int GridWidth = VenusConvection.GridWidth;
         private const double Spacing = 16.0;
         private const double MaxDistance = VenusConvection.Range;
         private static readonly Vector3D Summit = new Vector3D(VenusRelief.VentX, VenusRelief.VentY, VenusRelief.VentZ);
@@ -35,7 +34,8 @@ namespace DonJThermal.Presentation
         private static readonly Vector3D North = Vector3D.Cross(Summit, East);
 
         private readonly List<MyPlanet> _planets = new List<MyPlanet>();
-        private readonly Vent[] _vents = new Vent[GridWidth * GridWidth];
+        private Vent[] _vents = new Vent[GridWidth * GridWidth];
+        private Vent[] _previousVents = new Vent[GridWidth * GridWidth];
         private readonly VenusRefraction _refraction = new VenusRefraction();
         private bool _refract;
         private bool _enhanced;
@@ -51,10 +51,14 @@ namespace DonJThermal.Presentation
         private bool _contested;
         private float _density;
         private float? _atmosphere;
+        private float? _multiplier;
         private Vector3 _color;
         private MyStringId _material;
         private MyStringId _ripples;
         private MyStringId _plume;
+        private MyStringId _vapor;
+        private MyStringId _mist;
+        private readonly VenusVentField _volcanoes = new VenusVentField();
         private MyPlanet _ventPlanet;
         private int _cellX;
         private int _cellY;
@@ -70,6 +74,8 @@ namespace DonJThermal.Presentation
             {
                 _material = MyStringId.GetOrCompute("DonJVenusThermalVeil");
                 _ripples = MyStringId.GetOrCompute("DonJVenusRipples");
+                _vapor = MyStringId.GetOrCompute("DonJVenusVapor");
+                _mist = MyStringId.GetOrCompute("DonJVenusMist");
                 _plume = MyStringId.GetOrCompute("DonJVenusMineralPlume");
                 _utilities = MyAPIGateway.Utilities;
                 _utilities.MessageEnteredSender += OnMessage;
@@ -90,7 +96,8 @@ namespace DonJThermal.Presentation
         private void OnMessage(ulong sender, string text, ref bool sendToOthers)
         {
             bool refraction = string.Equals(text, "/djvenus refraction", StringComparison.OrdinalIgnoreCase);
-            if (!refraction && !string.Equals(text, "/djvenus", StringComparison.OrdinalIgnoreCase))
+            bool volcanoes = string.Equals(text, "/djvenus volcans", StringComparison.OrdinalIgnoreCase);
+            if (!refraction && !volcanoes && !string.Equals(text, "/djvenus", StringComparison.OrdinalIgnoreCase))
                 return;
             var session = MyAPIGateway.Session;
             if (session == null || session.Player == null || (sender != 0 && sender != session.Player.SteamUserId))
@@ -122,6 +129,11 @@ namespace DonJThermal.Presentation
                     return;
                 }
                 var entries = session.GPS.GetGpsList(session.Player.IdentityId);
+                if (volcanoes)
+                {
+                    MarkVolcanoes(session.GPS, entries, planet, camera.Position);
+                    return;
+                }
                 if (planet.Generator.Id.SubtypeName == VenusReliefs.SubtypeId)
                 {
                     foreach (var site in VenusReliefs.Sites)
@@ -140,6 +152,35 @@ namespace DonJThermal.Presentation
             {
                 ThermalSession.Log("Repérage de Vénus indisponible. " + exception);
             }
+        }
+
+        private void MarkVolcanoes(IMyGpsCollection gps, List<IMyGps> entries, MyPlanet planet, Vector3D camera)
+        {
+            if (planet.Generator.Id.SubtypeName != VenusReliefs.SubtypeId)
+            {
+                _utilities.ShowMessage("DonJ", "Les évents actifs se trouvent sur Venus (Reliefs).");
+                return;
+            }
+            Vector3D u = Vector3D.Normalize(camera - planet.WorldMatrix.Translation);
+            int first = VenusVolcanism.Nearest(u.X, u.Y, u.Z, 1, -1, -1);
+            int second = VenusVolcanism.Nearest(u.X, u.Y, u.Z, 1, first, -1);
+            int third = VenusVolcanism.Nearest(u.X, u.Y, u.Z, 1, first, second);
+            int major = VenusVolcanism.Nearest(u.X, u.Y, u.Z, 3, -1, -1);
+            MarkVolcano(gps, entries, planet, first);
+            MarkVolcano(gps, entries, planet, second);
+            MarkVolcano(gps, entries, planet, third);
+            if (major != first && major != second && major != third)
+                MarkVolcano(gps, entries, planet, major);
+            _utilities.ShowMessage("DonJ", "GPS local · Trois sites proches et le grand panache le plus proche. Gardez vos distances.");
+        }
+
+        private static void MarkVolcano(IMyGpsCollection gps, List<IMyGps> entries, MyPlanet planet, int i)
+        {
+            VenusVent vent = VenusVolcanism.Vents[i];
+            string kind = vent.Tier == 3 ? "Grand panache" : vent.Tier == 2 ? "Fissure" : "Fumerolles";
+            string name = i == 0 ? "Maat Mons" : "V" + (1 + i / VenusVolcanism.Stride);
+            MarkSite(gps, entries, planet, SurfaceVent.Direction(vent), kind + " · " + name,
+                "Évent actif. Chaleur sur " + vent.HeatRadius + " m et petites bouches alentour.");
         }
 
         private static void MarkSite(IMyGpsCollection gps, List<IMyGps> entries, MyPlanet planet,
@@ -173,6 +214,7 @@ namespace DonJThermal.Presentation
             {
                 if (planet == _ventPlanet)
                     ClearVents();
+                _volcanoes.Clear();
                 _refresh = 0;
             }
         }
@@ -190,6 +232,7 @@ namespace DonJThermal.Presentation
                 if (planet == null)
                 {
                     ClearVents();
+                    _volcanoes.Clear();
                     UpdateFog(null, default(VenusCloudPassage));
                     return;
                 }
@@ -215,6 +258,16 @@ namespace DonJThermal.Presentation
                     double phase = offset.X * 0.021 + offset.Y * 0.013 + offset.Z * 0.019 + time * 0.34;
                     UpdateFog(session.WeatherEffects, VenusCloudPassage.Sample(height, phase));
                 }
+                // Le champ des panaches ne dépend ni de la grille de convection ni de son plafond de 24 m.
+                if (enhanced)
+                {
+                    _volcanoes.Update(planet, camera.Position, true);
+                    if (_volcanoes.Count > 0 && (InsideGrid(camera.Position)
+                        || Vector3D.Dot(camera.Position - planet.GetClosestSurfacePointGlobal(camera.Position), offset) < -radius))
+                        _volcanoes.Clear();
+                }
+                else
+                    _volcanoes.Clear();
                 UpdateVents(planet, offset, radius, enhanced);
                 if (_refract && _enhanced && _count > 0)
                     UpdateRefraction(camera.Position, camera.WorldMatrix.Forward);
@@ -263,7 +316,8 @@ namespace DonJThermal.Presentation
                 ReleaseFog();
             bool useSky = profile.Atmosphere > 0;
             if (_weather != null && (_weather.FogDensityOverride != _density || _weather.FogColorOverride != _color
-                || (_atmosphere.HasValue && (_weather.FogAtmoOverride != _atmosphere || _weather.FogSkyboxOverride != 1f))))
+                || (_atmosphere.HasValue && (_weather.FogAtmoOverride != _atmosphere || _weather.FogSkyboxOverride != 1f
+                    || _weather.FogMultiplierOverride != _multiplier))))
             {
                 _contested = true;
                 ReleaseFog();
@@ -271,7 +325,8 @@ namespace DonJThermal.Presentation
             }
             if (_weather == null && (weather.FogDensityOverride.HasValue || weather.FogColorOverride.HasValue))
                 return;
-            if (useSky && !_atmosphere.HasValue && (weather.FogAtmoOverride.HasValue || weather.FogSkyboxOverride.HasValue))
+            if (useSky && !_atmosphere.HasValue && (weather.FogAtmoOverride.HasValue
+                || weather.FogSkyboxOverride.HasValue || weather.FogMultiplierOverride.HasValue))
             {
                 ReleaseFog();
                 return;
@@ -281,6 +336,10 @@ namespace DonJThermal.Presentation
             if (useSky)
             {
                 _atmosphere = profile.Atmosphere;
+                // La météo peut être partiellement mélangée dans un secteur déjà
+                // sauvegardé. Je maîtrise le coefficient seulement près de Venus.
+                _multiplier = profile.Multiplier;
+                weather.FogMultiplierOverride = _multiplier;
                 weather.FogAtmoOverride = _atmosphere;
                 weather.FogSkyboxOverride = 1f;
             }
@@ -301,6 +360,9 @@ namespace DonJThermal.Presentation
                 _weather.FogAtmoOverride = null;
             if (_weather.FogSkyboxOverride == 1f)
                 _weather.FogSkyboxOverride = null;
+            if (_weather.FogMultiplierOverride == _multiplier)
+                _weather.FogMultiplierOverride = null;
+            _multiplier = null;
             _atmosphere = null;
         }
 
@@ -391,6 +453,16 @@ namespace DonJThermal.Presentation
             int y = (int)Math.Round(Vector3D.Dot(projection, _north) / Spacing);
             if (!recenter && x == _cellX && y == _cellY)
                 return;
+            // L'ancienne variante ignore certains évents, son tableau n'est pas une grille complète.
+            bool reuse = enhanced && !recenter && _count == _vents.Length;
+            int previousX = _cellX;
+            int previousY = _cellY;
+            if (reuse)
+            {
+                var previous = _vents;
+                _vents = _previousVents;
+                _previousVents = previous;
+            }
             _cellX = x;
             _cellY = y;
             _ventPlanet = planet;
@@ -402,6 +474,15 @@ namespace DonJThermal.Presentation
             {
                 for (int j = y - HalfGrid; j <= y + HalfGrid; j++)
                 {
+                    if (reuse)
+                    {
+                        int index = VenusConvection.PreviousIndex(i - previousX, j - previousY);
+                        if (index >= 0)
+                        {
+                            _vents[_count++] = _previousVents[index];
+                            continue;
+                        }
+                    }
                     double seed = Math.Sin(i * 35.39 + j * 3.73 + region) * 11.1;
                     Vector3D direction = Vector3D.Normalize(_anchor * radius
                         + _east * (Spacing * i + 3.0 * Math.Sin(seed))
@@ -416,7 +497,6 @@ namespace DonJThermal.Presentation
                         Position = surface,
                         Up = direction,
                         Intensity = heat,
-                        Plume = enhanced ? VenusConvection.Plume(seed, heat) : 0.0,
                         Phase = seed
                     };
                 }
@@ -447,7 +527,7 @@ namespace DonJThermal.Presentation
 
         public override void Draw()
         {
-            if (_count == 0)
+            if (_count == 0 && _volcanoes.Count == 0)
                 return;
             try
             {
@@ -459,6 +539,8 @@ namespace DonJThermal.Presentation
                 Vector3D position = camera.Position;
                 Vector3D forward = camera.WorldMatrix.Forward;
                 double time = (double)session.GameplayFrameCounter / MyEngineConstants.UPDATE_STEPS_PER_SECOND;
+                if (_volcanoes.Count > 0)
+                    DrawVolcanoes(position, forward, time);
                 for (int i = 0; i < _count; i++)
                 {
                     Vent vent = _vents[i];
@@ -519,16 +601,101 @@ namespace DonJThermal.Presentation
                 MyTransparentGeometry.AddBillboardOriented(_ripples, color, center, (Vector3)left, (Vector3)up,
                     (float)(2.4 + age * 1.15), (float)(0.47 + wave * 0.08 + 0.18 * vent.Intensity));
             }
+        }
 
-            if (vent.Plume <= 0.0)
+        private void DrawVolcanoes(Vector3D camera, Vector3D forward, double time)
+        {
+            double daylight = VenusVolcanism.Fade((_sunDot + 0.30) / 0.99);
+            Vector3 tint = Vector3.Lerp(new Vector3(0.13f, 0.11f, 0.095f),
+                new Vector3(0.95f, 0.79f, 0.52f), (float)daylight);
+            for (int i = 0; i < _volcanoes.Count; i++)
+            {
+                SurfaceVent vent = _volcanoes.Nearby[i];
+                VenusVent source = vent.Source;
+                Vector3D ray = camera - vent.Position;
+                double distance = ray.Length();
+                double visibility = source.Visibility(distance);
+                double height = source.Height;
+                if (!(distance > 0.01 && visibility > 0) || Vector3D.Dot(ray, forward) > height + 12)
+                    continue;
+
+                ray /= distance;
+                Vector3D left = Vector3D.Cross(ray, vent.Up);
+                double horizon = left.Length();
+                left = horizon < 0.001 ? vent.Wind : left / horizon;
+                Vector3D up = Vector3D.Normalize(Vector3D.Cross(left, ray));
+                double phase = source.Phase;
+                double pulse = 0.86 + 0.14 * Math.Sin(time * 0.72 + phase);
+                // Je garde une bouche lisible pendant le renouvellement des bouffées.
+                double near = VenusVolcanism.Fade((125 - distance) / 45);
+                if (near > 0)
+                {
+                    float scale = (float)(1.2 + 0.42 * source.Tier);
+                    Vector3D jet = vent.Position + vent.Up * scale * 0.57 + vent.Wind * 0.13;
+                    DrawGas(_plume, jet, camera, left, up, tint, visibility * near * pulse * 0.85,
+                        scale * 1.65, scale * 1.68);
+                    if (distance < 32)
+                    {
+                        double ripple = VenusConvection.Age(time, 0.71, phase);
+                        DrawGas(_ripples, jet + vent.Up * ripple, camera, left, up, tint,
+                            0.24 * Math.Sin(ripple * Math.PI) * VenusVolcanism.Fade((32 - distance) / 12),
+                            3 + ripple, 0.95);
+                    }
+                }
+
+                // Les couches lointaines perdent leurs petites volutes avant de disparaître dans la brume.
+                int count = 6 + source.Tier * 2;
+                double frequency = 0.26 / Math.Sqrt(height * 0.55);
+                double fine = VenusVolcanism.Fade((source.Range * 0.66 - distance) / (source.Range * 0.22));
+                Vector3D crosswind = Vector3D.Cross(vent.Up, vent.Wind);
+                for (int j = 0; j < count; j++)
+                {
+                    bool detail = (j & 1) != 0;
+                    if (detail && fine <= 0)
+                        continue;
+                    double age = VenusConvection.Age(time, frequency, phase + (double)j / count);
+                    double swirl = Math.Sin(phase + 5.2 * age + 1.76 * j + time * 0.38);
+                    double spread = 0.35 + height * (0.027 + 0.19 * age);
+                    double lift = height * (age * (1.22 - 0.22 * age));
+                    double drift = height * (0.08 + 0.33 * age) * age;
+                    Vector3D center = vent.Position + vent.Up * (0.23 + lift)
+                        + vent.Wind * (drift + spread * 0.32 * swirl)
+                        + crosswind * (spread * 0.41 * Math.Cos(phase + j + 4.5 * age));
+                    double fade = VenusVolcanism.Fade(age * count * 2) * VenusVolcanism.Fade((1 - age) / 0.63);
+                    double density = visibility * fade * pulse * (detail ? fine * 0.45 : 0.59);
+                    Vector3 smoke = tint * (float)(0.78 + 0.18 * swirl + 0.12 * age);
+                    DrawGas(detail ? _mist : _vapor, center, camera, left, up, smoke, density,
+                        spread * (2.9 + 0.38 * swirl), spread * 1.6 + height * 3.9 / count);
+                }
+
+                // La nappe rampe sous le vent, très près du sol. Elle s'estompe
+                // à la verticale pour ne pas former un disque vu depuis l'orbite.
+                if (source.Tier == 0 || distance >= 195)
+                    continue;
+                double low = visibility * VenusVolcanism.Fade((195 - distance) / 76) * horizon;
+                for (int j = 0; j < 5; j++)
+                {
+                    double age = VenusConvection.Age(time, 0.076, phase + 0.2 * j);
+                    double width = (4 + 2.4 * source.Tier) * (1 + 1.7 * age);
+                    Vector3D center = vent.Position + vent.Up * (0.29 + 0.67 * age)
+                        + vent.Wind * ((age - 0.14) * width * 0.79)
+                        + crosswind * (1.8 * Math.Sin(j * 3.76 + phase + 3 * age));
+                    DrawGas(_mist, center, camera, left, up, tint, low * 0.41 * Math.Sin(age * Math.PI),
+                        width, 1.6 + 2.1 * age);
+                }
+            }
+        }
+
+        private static void DrawGas(MyStringId material, Vector3D center, Vector3D camera, Vector3D left,
+            Vector3D up, Vector3 tint, double opacity, double width, double height)
+        {
+            // Les particules proches ne doivent jamais recouvrir le casque d'un aplat.
+            double clearance = Vector3D.Distance(camera, center);
+            float alpha = (float)(opacity * VenusVolcanism.Fade((clearance - 0.34) / (0.8 + width * 0.32)));
+            if (alpha < 0.003f)
                 return;
-            // Le panache s'élargit, dérive et se dissipe. Le vent n'entraîne aucun changement de gameplay.
-            double progress = VenusConvection.Age(time, 0.14 + 0.02 * Math.Cos(vent.Phase), vent.Phase);
-            double drift = 2.4 * progress + 0.17 * Math.Sin(vent.Phase + progress * 7.0);
-            Vector3D plume = vent.Position + vent.Up * (0.8 + 3.4 * progress) + _east * drift;
-            float opacity = (float)(0.21 * visible * vent.Plume * Math.Sin(progress * Math.PI) * (1.0 - 0.55 * progress));
-            MyTransparentGeometry.AddBillboardOriented(_plume, new Vector4(tint * (opacity * 0.65f), opacity),
-                plume, (Vector3)left, (Vector3)up, (float)(1.15 + 2.5 * progress), (float)(1.55 + 1.8 * progress));
+            MyTransparentGeometry.AddBillboardOriented(material, new Vector4(tint * alpha, alpha),
+                center, (Vector3)left, (Vector3)up, (float)width, (float)height);
         }
 
         private void Disable(Exception exception)
@@ -540,6 +707,7 @@ namespace DonJThermal.Presentation
         private void Stop()
         {
             ClearVents();
+            _volcanoes.Clear();
             _refract = false;
             if (_utilities != null)
             {

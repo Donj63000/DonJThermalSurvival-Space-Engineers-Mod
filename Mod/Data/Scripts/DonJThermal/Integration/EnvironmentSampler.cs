@@ -43,6 +43,7 @@ namespace DonJThermal.Integration
         private const double ContactWPerK = 3.0;
         private const double RestMetabolicW = 100.0;
 
+        private readonly VenusVentField _volcanoes = new VenusVentField();
         private readonly ThermalConfiguration _configuration;
         private readonly ShelterDetector _shelter;
         private readonly Vector3D _climateAxis;
@@ -131,12 +132,15 @@ namespace DonJThermal.Integration
             ObservePlanets(chest, ref input, out atmosphere, out ground, out groundPoint);
 
             double temperatureIndex = SampleAtmosphere(atmosphere, chest, sun, ref input);
+            if (input.ShelterStatus == ShelterStatus.Exterior && !(character.Parent is IMyCockpit)
+                && input.AtmosphereSubtypeId == VenusReliefs.SubtypeId && input.AtmosphericDensity > 0)
+                input.VentHeat = VolcanicHeat(atmosphere, chest);
             if (ground != null)
             {
                 input.HasGroundReference = true;
                 input.GroundSubtypeId = ground.Generator.Id.SubtypeName;
                 input.GroundK = TerrainTemperature(ground, groundPoint, sun,
-                    ground == atmosphere ? temperatureIndex : 1.0);
+                    ground == atmosphere ? temperatureIndex : 1.0, ground == atmosphere ? input.VentHeat : 0);
             }
 
             MyPlanet dominantDisk = ComposePlanetRadiation(atmosphere, sun, temperatureIndex, ref input);
@@ -358,7 +362,25 @@ namespace DonJThermal.Integration
             return false;
         }
 
-        private double TerrainTemperature(MyPlanet planet, Vector3D point, Vector3D sun, double temperatureIndex)
+        private double VolcanicHeat(MyPlanet planet, Vector3D chest)
+        {
+            _volcanoes.Update(planet, chest, false);
+            double heat = 0;
+            for (int i = 0; i < _volcanoes.Count; i++)
+            {
+                var vent = _volcanoes.Nearby[i];
+                Vector3D jet = vent.Position + vent.Up * 1.1;
+                double distance = Vector3D.Distance(chest, jet);
+                double intensity = vent.Source.Heat(distance);
+                // Le rayonnement direct ne traverse ni les rochers ni les cloisons.
+                if (intensity > heat && (distance < 0.05 || FirstObstacle(chest, jet) == null))
+                    heat = intensity;
+            }
+            return heat;
+        }
+
+        private double TerrainTemperature(MyPlanet planet, Vector3D point, Vector3D sun, double temperatureIndex,
+            double ventHeat = 0)
         {
             Vector3D outward = point - planet.WorldMatrix.Translation;
             double radius = outward.Length();
@@ -374,6 +396,9 @@ namespace DonJThermal.Integration
                 elevation = VenusReliefs.GroundElevation(subtype, elevation, normal.X, normal.Y, normal.Z);
                 anomaly = VenusRelief.VentTemperatureRiseK * VenusReliefs.HeatFraction(subtype, normal.X, normal.Y, normal.Z);
             }
+            // Au sommet de Maat, je garde l'anomalie la plus chaude sans additionner les deux.
+            if (profile.UseVenusAtmosphere && subtype == VenusReliefs.SubtypeId)
+                anomaly = Math.Max(anomaly, VenusVolcanism.SurfaceRiseK * ventHeat);
             return SurfaceTemperature(profile, normal, sun, elevation, temperatureIndex) + anomaly;
         }
 
@@ -401,7 +426,8 @@ namespace DonJThermal.Integration
             var voxel = entity as MyVoxelBase;
             var planet = voxel == null ? null : voxel.RootVoxel as MyPlanet;
             if (planet != null && planet.Generator != null)
-                input.ContactK = TerrainTemperature(planet, contact.Position, sun, planet == atmosphere ? temperatureIndex : 1.0);
+                input.ContactK = TerrainTemperature(planet, contact.Position, sun,
+                    planet == atmosphere ? temperatureIndex : 1.0, planet == atmosphere ? input.VentHeat : 0);
             else if (voxel != null || entity is IMyCubeGrid || entity is IMyCubeBlock
                 || entity.GetTopMostParent() is IMyCubeGrid)
                 input.ContactK = input.WallK;

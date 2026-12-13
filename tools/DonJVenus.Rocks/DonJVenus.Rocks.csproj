@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <SpaceEngineersBin Condition="'$(SpaceEngineersBin)' == ''">$(MSBuildProgramFiles32)\Steam\steamapps\common\SpaceEngineers\Bin64</SpaceEngineersBin>
+  </PropertyGroup>
+  <ItemGroup>
+    <GameAssembly Include="Sandbox.Common;Sandbox.Game;Sandbox.Graphics;SpaceEngineers.Game;SpaceEngineers.ObjectBuilders;VRage;VRage.Game;VRage.Input;VRage.Library;VRage.Math;VRage.Render;VRage.Scripting;VRage.UserInterface;ProtoBuf.Net;ProtoBuf.Net.Core" />
+    <Reference Include="@(GameAssembly->'$(SpaceEngineersBin)\%(Identity).dll')" />
+  </ItemGroup>
+</Project>

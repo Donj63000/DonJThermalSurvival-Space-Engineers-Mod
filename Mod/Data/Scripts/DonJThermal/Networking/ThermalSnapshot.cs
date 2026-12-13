@@ -17,7 +17,7 @@ namespace DonJThermal.Networking
     {
         public const int PacketSize = 108;
         private const byte Version = 3;
-        private const int KnownFlags = 31;
+        private const int KnownFlags = 63;
 
         public long Sequence;
         public long CharacterId;
@@ -37,6 +37,7 @@ namespace DonJThermal.Networking
         public bool InSun;
         public bool GenericProfile;
         public bool IsVenusAtmosphere;
+        public bool VolcanicExposure;
         public ShelterStatus Shelter;
         public ThermalRegulation Regulation;
 
@@ -45,7 +46,7 @@ namespace DonJThermal.Networking
             var data = new byte[PacketSize];
             data[0] = Version;
             data[1] = (byte)((HasAir ? 1 : 0) | (HasSurface ? 2 : 0)
-                | (InSun ? 4 : 0) | (GenericProfile ? 8 : 0) | (IsVenusAtmosphere ? 16 : 0));
+                | (InSun ? 4 : 0) | (GenericProfile ? 8 : 0) | (IsVenusAtmosphere ? 16 : 0) | (VolcanicExposure ? 32 : 0));
             data[2] = (byte)Shelter;
             data[3] = (byte)Regulation;
             WriteLong(data, 4, Sequence);
@@ -95,6 +96,7 @@ namespace DonJThermal.Networking
                 InSun = (data[1] & 4) != 0,
                 GenericProfile = (data[1] & 8) != 0,
                 IsVenusAtmosphere = (data[1] & 16) != 0,
+                VolcanicExposure = (data[1] & 32) != 0,
                 Shelter = (ShelterStatus)data[2],
                 Regulation = (ThermalRegulation)data[3]
             };
@@ -107,6 +109,7 @@ namespace DonJThermal.Networking
                 || !InRange(snapshot.PressurePa, 0.0, VenusAtmosphere.MaximumPressurePa)
                 || (snapshot.IsVenusAtmosphere && (!snapshot.HasAir
                     || snapshot.Shelter == ShelterStatus.Maintained || snapshot.PressurePa <= 0.0))
+                || (snapshot.VolcanicExposure && (!snapshot.IsVenusAtmosphere || snapshot.Shelter != ShelterStatus.Exterior))
                 || (!snapshot.IsVenusAtmosphere && snapshot.PressurePa != 0.0)
                 || !InRange(snapshot.CoreTrendKPerMinute, -100.0, 100.0)
                 || !InRange(snapshot.HudX, 0.0, 1.0) || !InRange(snapshot.HudY, 0.0, 1.0)

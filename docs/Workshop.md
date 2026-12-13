@@ -4,7 +4,7 @@
 
 **DonJ Thermal Survival — Températures, Vénus et survie**
 
-Gérez la chaleur de votre combinaison et votre batterie entre le vide, le sol et les abris. Dans Space Engineers 1 sur PC, créez **Venus** à 120 km de diamètre et enfilez la combinaison renforcée. Tapez `/djvenus` à proximité pour repérer dix sites, des crêtes de Maxwell Montes aux plaines de Venera. La géographie vient des mesures de Magellan. Dalles fracturées, éboulis, brume jaune soufre, ondulations de chaleur et nuages sont des restitutions procédurales.
+Gérez la chaleur de votre combinaison et votre batterie entre le vide, le sol et les abris. Dans Space Engineers 1 sur PC, créez **Venus** à 120 km de diamètre et enfilez la combinaison renforcée. Tapez `/djvenus` à proximité pour repérer treize sites, des crêtes de Maxwell Montes aux plaines de Venera. La géographie vient des mesures de Magellan. Dalles fracturées, éboulis, brume dorée, ondulations de chaleur et nuages sont des restitutions procédurales.
 
 Pour les visuels, prendre de nouvelles captures en jeu du sol en journée, du HUD thermique et du disque depuis l’orbite. Les images historiques du dépôt concernent la version précédente. Indiquer le build utilisé et vérifier les droits de redistribution avant publication.
 

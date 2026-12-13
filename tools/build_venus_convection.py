@@ -56,6 +56,18 @@ def plume():
     return premultiplied_mask(np.clip(alpha * (0.76 + eddies), 0.0, 1.0))
 
 
+def vapor(seed):
+    # Je creuse les bords avec trois échelles de turbulence. Le centre dense
+    # diffuse la lumière, les volutes périphériques disparaissent progressivement.
+    y, x = np.mgrid[-1:1:256j, -1:1:256j]
+    billow = turbulence(seed, x.shape, [(19, 24, 0.17), (8, 11, 0.10), (4, 5, 0.058), (1.5, 2, 0.028)])
+    swirl = turbulence(seed + 1, x.shape, [(23, 16, 0.18), (6, 9, 0.08)])
+    distance = (x + 0.43 * swirl) ** 2 + (y + 0.33 * billow) ** 2
+    density = np.clip(0.82 - 1.07 * distance + billow + 0.08 * np.sin(12 * (x + swirl)), 0, 1)
+    edge = np.clip((1 - x * x) * (1 - y * y), 0, 1) ** 2
+    return premultiplied_mask(0.82 * density * edge)
+
+
 def refraction_normals():
     # U monte le long du voile, V traverse le panache. Les bords restent presque plans.
     y, x = np.mgrid[-1:1:256j, 0:1:128j]
@@ -82,6 +94,8 @@ def refraction_mesh(path):
 def build(mod):
     directory = mod / "Textures/DonJVenusConvection"
     directory.mkdir(parents=True, exist_ok=True)
+    save_dds_mipmaps(vapor(117), directory / "Vapor_ca.dds")
+    save_dds_mipmaps(vapor(331), directory / "Mist_ca.dds")
     save_dds_mipmaps(thermal_veil(), directory / "ThermalVeil_ca.dds")
     save_dds_mipmaps(ripples(), directory / "Ripples_ca.dds")
     save_dds_mipmaps(plume(), directory / "MineralPlume_ca.dds")

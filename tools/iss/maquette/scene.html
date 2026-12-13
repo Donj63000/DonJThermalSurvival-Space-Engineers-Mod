@@ -1,0 +1,90 @@
+<div id="iss-v04" lang="fr">
+  <style>
+    #iss-v04{display:flex;flex-direction:column;gap:calc(var(--font-size-base)*.55);min-width:0;container-type:inline-size}
+    #iss-v04 .iss-header,#iss-v04 .iss-row{display:flex;align-items:center;gap:calc(var(--font-size-base)*.5);flex-wrap:wrap}
+    #iss-v04 .iss-header{justify-content:space-between}
+    #iss-v04 .iss-tools{display:flex;flex:1;align-items:center;flex-wrap:wrap;gap:calc(var(--font-size-base)*.45)}
+    #iss-v04 .iss-field{min-width:0;flex:1 1 36%;max-width:100%}
+    #iss-v04 .iss-world{position:relative;min-width:0;width:100%;aspect-ratio:1.55;min-height:290px}
+    #iss-v04 .iss-world canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+    #iss-v04 .iss-world canvas:active{cursor:grabbing}
+    #iss-v04 .iss-info{min-width:0;display:flex;align-items:center;justify-content:space-between;gap:calc(var(--font-size-base)*.5);flex-wrap:wrap}
+    #iss-v04 .iss-slider{min-width:100px;flex:1}
+    #iss-v04 [hidden]{display:none!important}
+    #iss-v04 .iss-measure{font-variant-numeric:tabular-nums}
+    @container(max-width:499px){
+      #iss-v04 .iss-tools{flex-basis:100%}
+      #iss-v04 .iss-field{flex-basis:44%}
+      #iss-v04 .iss-world{aspect-ratio:1.05}
+      #iss-v04 .iss-info{justify-content:flex-start}
+      #iss-v04 .iss-header .iss-tools{order:2}
+    }
+  </style>
+  <div class="iss-header">
+    <div class="iss-tools">
+      <label class="iss-field"><span class="sr-only">Vue de la maquette</span>
+      <select class="form-select" id="im-mode" aria-label="Vue de la maquette">
+        <option value="station">Station entière</option>
+        <option value="room">Intérieur des modules</option>
+        <option value="flight">Évacuation</option>
+        <option value="ship">Capsule en coupe</option>
+        <option value="air">Circuits d’air</option>
+        <option value="camera">Caméras</option>
+      </select></label>
+      <label class="iss-field"><span class="sr-only">Élément du plan</span><select class="form-select" id="im-obj" aria-label="Élément du plan"></select></label>
+    </div>
+    <div class="iss-row">
+      <button class="btn" type="button" id="im-target">Cadrer</button>
+      <label class="form-check"><input class="form-check-input" id="im-label" type="checkbox" checked><span class="form-check-label">Repères</span></label>
+    </div>
+  </div>
+  <div class="iss-world">
+    <canvas id="im-canvas" role="img" aria-label="Station ISS en trois dimensions, version R04. Vue manipulable à la souris ou avec les commandes de cadrage.">Maquette 3D de l’ISS</canvas>
+  </div>
+  <div class="iss-info" aria-live="polite">
+    <span id="im-name"></span>
+    <span class="text-small text-muted iss-measure" id="im-data"></span>
+  </div>
+  <div class="iss-row" id="im-cycle" hidden>
+    <button class="btn btn-primary" type="button" id="im-play">Simuler le départ</button>
+    <div class="iss-slider"><label class="form-label text-small" for="im-clock" id="im-step">Embarquement</label><input id="im-clock" class="form-range" type="range" min="0" max="1000" step="1" value="0"></div>
+    <label class="form-check"><input class="form-check-input" type="checkbox" id="im-follow"><span class="form-check-label">Suivre</span></label>
+  </div>
+  <div class="iss-row" id="im-slicing" hidden>
+    <div><select class="form-select" id="im-plane" aria-label="Sens de coupe"><option value="2">Dessus</option><option value="1">Flanc</option><option value="0">Avant</option></select></div>
+    <div class="iss-slider"><label class="form-label text-small" for="im-depth" id="im-section"></label><input class="form-range" id="im-depth" type="range" step="1" min="-7" max="7"></div>
+    <label class="form-check" id="im-netbox"><input class="form-check-input" type="checkbox" id="im-net"><span class="form-check-label">Conduites</span></label>
+  </div>
+  <div class="iss-row" id="im-bank" hidden>
+    <div><select id="im-circuit" class="form-select" aria-label="Alimentation"><option value="AB">Deux bancs</option><option value="A">A · Tranquility</option><option value="B">B · Zvezda</option></select></div>
+    <div id="im-inlets"><select class="form-select" aria-label="Bouche du hangar" id="im-inlet"><option value="0">Évent 1</option><option value="1">Évent 2</option></select></div>
+  </div>
+  <div class="iss-row">
+    <div class="viz-row">
+      <button class="btn" type="button" id="im-out" aria-label="Réduire le zoom">−</button>
+      <button class="btn" type="button" id="im-in" aria-label="Agrandir">+</button>
+      <button class="btn" type="button" id="im-left" aria-label="Tourner à gauche">↶</button>
+      <button class="btn" type="button" id="im-right" aria-label="Tourner à droite">↷</button>
+    </div>
+    <div class="viz-row">
+      <button class="btn" type="button" data-pose="iso">3/4</button>
+      <button class="btn" type="button" data-pose="top">Dessus</button>
+      <button class="btn" type="button" data-pose="side">Profil</button>
+      <button class="btn" type="button" data-pose="base">Dessous</button>
+      <button class="btn" type="button" id="im-frame">Vue complète</button>
+    </div>
+  </div>
+</div>
+<script>
+(()=>{
+'use strict';
+const root=document.getElementById('iss-v04');
+const el=k=>root.querySelector('#im-'+k);
+const plan=/*DONNEES*/;
+const mods=plan.modules, bays=plan.hangars, parts=plan.pieces, cams=plan.cameras;
+const canvas=el('canvas'), ctx=canvas.getContext('2d',{alpha:true});
+// MOTEUR
+// MODELE
+// INTERACTIONS
+})();
+</script>

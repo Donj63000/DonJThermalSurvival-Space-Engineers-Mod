@@ -5,6 +5,31 @@ using Xunit;
 public sealed class VenusConvectionTests
 {
     [Theory]
+    [InlineData(0, 0, 25)]
+    [InlineData(1, 0, 20)]
+    [InlineData(0, -1, 20)]
+    [InlineData(-1, 1, 16)]
+    [InlineData(4, -4, 1)]
+    [InlineData(0, 5, 0)]
+    [InlineData(-100, 2, 0)]
+    public void MovingGridReusesEachOverlappingSurfacePointExactlyOnce(int x, int y, int expected)
+    {
+        var seen = new System.Collections.Generic.HashSet<int>();
+        for (int i = x - 2; i <= x + 2; i++)
+        for (int j = y - 2; j <= y + 2; j++)
+        {
+            int index = VenusConvection.PreviousIndex(i, j);
+            if (index == -1)
+                continue;
+            Assert.InRange(index, 0, 24);
+            Assert.Equal(i, index / 5 - 2);
+            Assert.Equal(j, index % 5 - 2);
+            Assert.True(seen.Add(index));
+        }
+        Assert.Equal(expected, seen.Count);
+    }
+
+    [Theory]
     [InlineData(-2.0, 0.0)]
     [InlineData(-1.0, 0.0)]
     [InlineData(-0.5, 0.5)]
@@ -36,9 +61,8 @@ public sealed class VenusConvectionTests
     }
 
     [Fact]
-    public void OnlyTheCalderaProducesPlumesAndStrongConvection()
+    public void HotGroundAmplifiesRipplesIndependentlyOfVolcanoLocations()
     {
-        int sources = 0;
         double maximum = 0;
         double minimum = 1;
         for (int i = -500; i < 500; i++)
@@ -50,14 +74,10 @@ public sealed class VenusConvectionTests
             minimum = Math.Min(day, minimum);
             Assert.InRange(day, 0.01, 0.25);
             Assert.True(night > 0 && night < day);
-            Assert.Equal(0.0, VenusConvection.Plume(seed, 0));
-            Assert.Equal(0.0, VenusConvection.Plume(seed, 0.2));
+            Assert.True(VenusConvection.Amplitude(seed, 0.2, 1) > day);
             Assert.Equal(1.0, VenusConvection.Amplitude(seed, 1, -1), 8);
-            if (VenusConvection.Plume(seed, 1) > 0)
-                sources++;
         }
         Assert.True(maximum - minimum > 0.20);
-        Assert.InRange(sources, 100, 450);
     }
 
     [Fact]

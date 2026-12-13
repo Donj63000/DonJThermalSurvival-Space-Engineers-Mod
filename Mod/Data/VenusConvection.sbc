@@ -39,6 +39,32 @@
       <SoftParticleDistanceScale>1.5</SoftParticleDistanceScale>
       <TriangleFaceCulling>false</TriangleFaceCulling>
     </TransparentMaterial>
+    <TransparentMaterial>
+      <Id>
+        <TypeId>TransparentMaterialDefinition</TypeId>
+        <SubtypeId>DonJVenusVapor</SubtypeId>
+      </Id>
+      <Texture>Textures/DonJVenusConvection/Vapor_ca.dds</Texture>
+      <UseAtlas>false</UseAtlas>
+      <AlphaMistingEnable>false</AlphaMistingEnable>
+      <CanBeAffectedByOtherLights>false</CanBeAffectedByOtherLights>
+      <IgnoreDepth>false</IgnoreDepth>
+      <SoftParticleDistanceScale>1.7</SoftParticleDistanceScale>
+      <TriangleFaceCulling>false</TriangleFaceCulling>
+    </TransparentMaterial>
+    <TransparentMaterial>
+      <Id>
+        <TypeId>TransparentMaterialDefinition</TypeId>
+        <SubtypeId>DonJVenusMist</SubtypeId>
+      </Id>
+      <Texture>Textures/DonJVenusConvection/Mist_ca.dds</Texture>
+      <UseAtlas>false</UseAtlas>
+      <AlphaMistingEnable>false</AlphaMistingEnable>
+      <CanBeAffectedByOtherLights>false</CanBeAffectedByOtherLights>
+      <IgnoreDepth>false</IgnoreDepth>
+      <SoftParticleDistanceScale>0.85</SoftParticleDistanceScale>
+      <TriangleFaceCulling>false</TriangleFaceCulling>
+    </TransparentMaterial>
     <!-- Le modèle d'essai utilise SHIELD pour lire le décor à travers des normales animées. -->
     <TransparentMaterial>
       <Id>

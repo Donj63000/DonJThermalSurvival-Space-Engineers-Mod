@@ -10,6 +10,7 @@ import xml.etree.ElementTree as ET
 
 import numpy as np
 from PIL import Image
+from scipy import ndimage
 
 from tools import venus_volcanic_surface as surfaces
 
@@ -155,6 +156,29 @@ class VenusSurfaceDefinitionTests(unittest.TestCase):
 
 
 class VenusSurfaceTextureTests(unittest.TestCase):
+    def test_basalt_slabs_remain_legible_behind_the_near_surface_details(self):
+        _, levels = read_bc7_levels(SURFACE / "Basalt_cm.dds")
+        for level in (0, 3, 5):
+            with self.subTest(level=level):
+                pixels = np.asarray(levels[level])[:, :, :3].astype(np.float32)
+                red, green, blue = pixels.mean(axis=(0, 1))
+                self.assertTrue(102 < red < 139)
+                self.assertTrue(blue < green < red < 1.28 * blue)
+                dark, light = np.quantile(pixels[:, :, 1], (0.10, 0.90))
+                self.assertGreater(light - dark, 25)
+
+    def test_volcanic_sheets_and_folded_ridges_keep_distinct_patterns_in_flight(self):
+        # À 32 texels par tuile, seules les grandes unités géologiques
+        # doivent encore se distinguer. Les graviers ont disparu.
+        patterns = []
+        for name in DISTANT_NAMES:
+            _, levels = read_bc7_levels(RELIEF_SURFACE / f"{name}_cm.dds")
+            pattern = np.asarray(levels[6])[:, :, 1].astype(np.float32)
+            self.assertEqual(pattern.shape, (32, 32))
+            self.assertGreater(float(pattern.std()), 7)
+            patterns.append(pattern.ravel())
+        self.assertLess(abs(float(np.corrcoef(patterns)[0, 1])), 0.30)
+
     def test_only_two_distant_triplets_are_shipped_in_the_surface_budget(self):
         names = {f"{name}_{suffix}.dds" for name in MATERIAL_NAMES + RELIEF_NAMES + DISTANT_NAMES
                  for suffix in ("cm", "ng", "add")}
@@ -198,6 +222,30 @@ class VenusSurfaceTextureTests(unittest.TestCase):
 
 
 class VenusSurfaceBuilderTests(unittest.TestCase):
+    def test_angular_fragments_cover_multiple_sizes_and_keep_flat_faces(self):
+        field = surfaces.fragment_field(1024, np.random.default_rng(265))
+        footprint = field > 0
+        self.assertTrue(0.27 < footprint.mean() < 0.55)
+        labels, _ = ndimage.label(footprint)
+        areas = np.bincount(labels.ravel())[1:]
+        self.assertGreater(np.count_nonzero((areas >= 3) & (areas <= 25)), 1000)
+        self.assertGreater(np.count_nonzero(areas > 160), 180)
+        # Sur une facette plane, l'inclinaison ne change pas d'un texel
+        # à l'autre. Un champ de galets bombés échouerait ici.
+        for axis in (0, 1):
+            lines = np.moveaxis(field, axis, 1)
+            upper = lines[:, 1:-1] > 0.005
+            curvature = np.abs(np.diff(lines, n=2, axis=1))
+            self.assertGreater(np.mean(curvature[upper] < 1e-7), 0.55)
+
+    def test_bad_worker_count_cannot_replace_the_textures(self):
+        with tempfile.TemporaryDirectory() as work:
+            output = Path(work) / "Mod"
+            for count in (0, 5, 1.5):
+                with self.subTest(count=count), self.assertRaises(ValueError):
+                    surfaces.build_surfaces(output, workers=count)
+            self.assertFalse(output.exists())
+
     def test_partial_rebuild_updates_only_its_assets_and_the_linked_manifest(self):
         with tempfile.TemporaryDirectory() as work:
             output = Path(work) / "Mod"

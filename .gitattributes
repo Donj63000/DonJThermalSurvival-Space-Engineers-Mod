@@ -1,1 +1,4 @@
 Mod/Data/PlanetDataFiles/*/provenance.json text eol=lf
+# Je conserve les fins de ligne des plans comparés octet par octet aux archives ISS.
+docs/ISS/** -text whitespace=cr-at-eol
+docs/ISS/**/*.pdf binary

@@ -2,7 +2,7 @@
   "planet_subtype": "DonJVenusRelief",
   "reference_radius_m": 6051000.0,
   "source": "urn:nasa:pds:magellan_gxdr:data:gtdr_sinus::1.0",
-  "source_manifest_sha256": "941cdbfeac622f78de8263a87b0092dbfc983b261b0539b40431539fd5c10052",
+  "source_manifest_sha256": "e83d87632ddc20179cbc7e566a034877082f9780165f459c071fe16c14520493",
   "visual_range_m": [
     -8000.0,
     30000.0

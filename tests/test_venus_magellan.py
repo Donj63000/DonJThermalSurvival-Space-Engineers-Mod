@@ -103,6 +103,40 @@ class MagellanTests(unittest.TestCase):
         self.assertTrue(np.all(terrain[0] == 310))
         self.assertFalse(terrain[1:12].any())
 
+    def test_compression_ridges_and_valleys_have_opposite_profiles(self):
+        g = venus.geology
+        zero = np.zeros((96, 96), np.float32)
+        masks = {key: zero.copy() for key in venus.maps.LAYERS}
+        masks["wrinkle"][:, 25] = 0.6
+        masks["valley"][:, 68] = 0.6
+        plain, _ = g.local_relief(zero, zero, masks, (zero, zero), (zero, zero, zero))
+        self.assertGreater(plain[48, 25], 350)
+        self.assertLess(plain[48, 68], -700)
+        self.assertLess(abs(plain.mean()), 0.001)
+        self.assertLess(np.ptp(plain[:, 5:10]), 5)
+        masks["plain"].fill(1)
+        high, _ = g.local_relief(zero + 4300, zero, masks, (zero, zero), (zero, zero, zero))
+        self.assertGreater(high[48, 25], 0)
+        self.assertLess(np.ptp(high), 0.4 * np.ptp(plain))
+
+    def test_fault_blocks_and_lava_front_are_not_rounded_hills(self):
+        g = venus.geology
+        x = np.broadcast_to(np.linspace(-1, 1, 121), (67, 121))
+        zero = np.zeros_like(x)
+        masks = {key: zero.copy() for key in venus.maps.LAYERS}
+        masks["rift"].fill(1)
+        faults = g.tectonic_relief(x, zero, masks, zero, zero, zero)
+        # Le fond plat du fossé est nettement sous les deux lèvres.
+        self.assertGreater(min(faults[33, 33], faults[33, 87]) - faults[33, 60], 900)
+        self.assertLess(np.ptp(faults[33, 58:63]), 150)
+        masks["rift"].fill(0)
+        noise = (zero, x, zero)
+        plain = g.local_relief(zero, zero, masks, (zero, zero), noise)[0]
+        masks["flow"].fill(1)
+        lava = g.local_relief(zero, zero, masks, (zero, zero), noise)[0]
+        self.assertGreater(np.ptp(lava), 3 * np.ptp(plain))
+        self.assertLess(np.ptp(lava[:, :8]), 2)
+
     def test_volcanic_flow_is_limited_to_the_surveyed_edifice(self):
         g = venus.geology
         size = 161
@@ -168,6 +202,62 @@ class MagellanTests(unittest.TestCase):
 
 
 class DeliveredMagellanTests(unittest.TestCase):
+    def test_viewpoints_have_distinct_silhouettes_at_eye_level(self):
+        import re
+        code = (MOD / "Data/Scripts/DonJThermal/Core/VenusReliefs.cs").read_text(encoding="utf-8")
+        sites = re.findall(r'new Site\("([^"]+)".*?"Cap (\d+)° [^"]+", ([-.\d]+), ([-.\d]+)\)', code)
+        self.assertEqual(len(sites), 3)
+        heights = profiles.load_heights(MAPS, revised=True)
+        distances = np.arange(0, 801, 25)
+        for name, cap, lat, lon in sites:
+            center = profiles.transect(float(lat), float(lon), [0])[0]
+            angle = np.radians(float(lon))
+            east = np.array([np.cos(angle), 0, -np.sin(angle)])
+            north = np.cross(center, east)
+
+            def sight(bearing):
+                direction = np.sin(np.radians(bearing)) * east + np.cos(np.radians(bearing)) * north
+                arc = distances[:, None] / profiles.RADIUS
+                h = profiles.altitudes(heights, center * np.cos(arc) + direction * np.sin(arc))
+                # Je retire la courbure et place le regard à 1,90 m du sol.
+                z = h - h[0] - 1.9 - distances**2 / (2 * profiles.RADIUS)
+                return np.degrees(np.arctan(z[1:] / distances[1:]))
+
+            a = sight(float(cap))
+            if name.startswith("Panorama"):
+                self.assertGreater(a[5:12].max(), a[:5].max() + 2)
+                self.assertGreater(a[12:23].max(), a[5:12].max() + 2)
+            elif name.startswith("Gorge"):
+                for flank in (-60, 60):
+                    self.assertGreater(sight(float(cap) + flank)[5:12].max(), a[5:12].max() + 10)
+            else:
+                self.assertTrue(name.startswith("Dalles"))
+                self.assertLess(a.max(), 3)
+
+    def test_plains_and_steep_terrain_coexist_across_the_whole_planet(self):
+        # J'échantillonne chaque huitième pixel avec ses voisins immédiats.
+        # La pondération corrige la surreprésentation des coins du cube.
+        totals = np.zeros(4)
+        size = 2048
+        axis = np.arange(1, size - 1, 8)
+        y, x = np.meshgrid(axis, axis, indexing="ij")
+        u, v = 2 * x / (size - 1) - 1, 2 * y / (size - 1) - 1
+        d = 1 + u ** 2 + v ** 2
+        area = d ** -1.5
+        for face in venus.base.FACE_NAMES:
+            with Image.open(MAPS / (face + ".png")) as image:
+                data = np.asarray(image).astype(np.float32) * (15000 / 65535) - 3000
+            width = (6051000 + data[y, x]) * 4 / (size - 1)
+            du = (data[y, x + 1] - data[y, x - 1]) / width
+            dv = (data[y + 1, x] - data[y - 1, x]) / width
+            gradient = np.sqrt(d * (du ** 2 + dv ** 2 + (du*u + dv*v) ** 2))
+            angle = np.degrees(np.arctan(gradient))
+            totals += [area.sum(), area[angle < 1].sum(), area[angle > 5].sum(), area[angle > 10].sum()]
+        total, quiet, rough, steep = totals
+        self.assertGreater(quiet / total, 0.25)
+        self.assertGreater(rough / total, 0.10)
+        self.assertGreater(steep / total, 0.03)
+
     def test_site_profiles_and_summit_in_all_directions(self):
         heights = profiles.load_heights(MAPS, revised=True)
 
@@ -191,8 +281,10 @@ class DeliveredMagellanTests(unittest.TestCase):
         plateau = profiles.altitudes(heights, profiles.transect(68.6, 339.3))
         self.assertLess(np.ptp(plateau[np.abs(profiles.DISTANCES) <= 300]), 5)
         self.assertGreater(plateau.max() - plateau[len(plateau) // 2], 8)
-        for lat, lon, low, high in [(65.2, 3.3, 25, 55), (-14.8, 154.8, 21, 65),
-                                     (-25.5, 0.3, 12, 45)]:
+        # Je compare les mêmes coupes de 1,6 km à la version Venera (gain 5).
+        # Le sommet de Maxwell garde moins de marge que les basses terres.
+        for lat, lon, low, high in [(65.2, 3.3, 50, 64), (-14.8, 154.8, 77, 91),
+                                     (-25.5, 0.3, 41, 47), (-2.8, 85.6, 62, 71)]:
             profile = profiles.altitudes(heights, profiles.transect(lat, lon))
             self.assertTrue(low < np.ptp(profile) < high, (lat, lon, np.ptp(profile)))
 
@@ -205,7 +297,8 @@ class DeliveredMagellanTests(unittest.TestCase):
         self.assertEqual(manifest["relief"]["craters"], 961)
         self.assertEqual(manifest["relief"]["volcanoes"], 849)
         self.assertEqual(manifest["relief"]["calderas"], 97)
-        self.assertEqual(manifest["relief"]["max_local_gain"], 2.5)
+        self.assertEqual(manifest["relief"]["max_local_gain"], 7.0)
+        self.assertEqual(manifest["relief"]["regional_scale"], 1.0)
         counts = np.zeros(256, dtype=np.int64)
         heights = {}
         edges = {}

@@ -7,6 +7,17 @@ namespace DonJThermal.Core
     {
         internal const double Range = 34.0;
         internal const double Ceiling = 24.0;
+        internal const int HalfGrid = 2;
+        internal const int GridWidth = HalfGrid * 2 + 1;
+
+        // Je retrouve les évents déjà échantillonnés dans le même plan tangent.
+        // La première coordonnée est celle de la boucle extérieure de la grille.
+        internal static int PreviousIndex(int dx, int dy)
+        {
+            if (dx < -HalfGrid || dx > HalfGrid || dy < -HalfGrid || dy > HalfGrid)
+                return -1;
+            return (dx + HalfGrid) * GridWidth + dy + HalfGrid;
+        }
 
         private static double Ramp(double x)
         {
@@ -36,12 +47,6 @@ namespace DonJThermal.Core
             double exposure = 0.52 + 0.48 * Ramp((sunDot + 0.45) / 1.2);
             double ambient = (0.13 + 0.12 * Math.Sin(seed * 3.71)) * exposure;
             return ambient + (1.0 - ambient) * volcanicHeat;
-        }
-
-        internal static double Plume(double seed, double volcanicHeat)
-        {
-            // Seuls quelques évents de la caldeira alimentent un panache distinct.
-            return Ramp((volcanicHeat - 0.2) / 0.6) * Ramp((Math.Cos(seed * 2.31) - 0.45) / 0.45);
         }
 
         internal static double Age(double seconds, double frequency, double phase)

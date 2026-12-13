@@ -1,0 +1,8978 @@
+{
+  "unite_m": 2.5,
+  "ordre": "X tribord, Y avant, Z zénith. Bornes incluses. Origine Unity.",
+  "modules": {
+    "U": {
+      "id": "U",
+      "name": "Unity",
+      "kind": "axe",
+      "real": "5,5 × 4,3",
+      "axis": "Y",
+      "lo": [
+        -2,
+        -3,
+        -2
+      ],
+      "hi": [
+        2,
+        3,
+        2
+      ],
+      "center": [
+        0,
+        0,
+        0
+      ],
+      "parent": null,
+      "role": "Carrefour central",
+      "room": "Table de repas rabattue contre la paroi, plan de bord et réserves communes.",
+      "check": "Garder libres les traversées X et Y. Z1 est une structure extérieure.",
+      "length": 7,
+      "doors": [
+        [
+          0,
+          3,
+          0
+        ],
+        [
+          -2,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          -3,
+          0
+        ]
+      ],
+      "vent": [
+        -1,
+        0,
+        1
+      ],
+      "tap": [
+        -1,
+        0,
+        2
+      ],
+      "flow": [
+        -1,
+        0,
+        0
+      ],
+      "walk": [
+        "U"
+      ]
+    },
+    "D": {
+      "id": "D",
+      "name": "Destiny",
+      "kind": "recherche",
+      "real": "8,5 × 4,3",
+      "axis": "Y",
+      "lo": [
+        -2,
+        4,
+        -2
+      ],
+      "hi": [
+        2,
+        13,
+        2
+      ],
+      "center": [
+        0,
+        8,
+        0
+      ],
+      "parent": "U",
+      "role": "Laboratoire américain",
+      "room": "Racks de recherche, pupitre de télémétrie, pharmacie et point de survie.",
+      "check": "La selle de S0 porte sur la coque au zénith. Ne pas percer le plafond.",
+      "length": 10,
+      "doors": [
+        [
+          0,
+          4,
+          0
+        ],
+        [
+          0,
+          13,
+          0
+        ]
+      ],
+      "entry": [
+        0,
+        4,
+        0
+      ],
+      "cut": [
+        0,
+        3,
+        0
+      ],
+      "normal": "+Y",
+      "vent": [
+        1,
+        8,
+        1
+      ],
+      "tap": [
+        1,
+        8,
+        2
+      ],
+      "flow": [
+        1,
+        8,
+        0
+      ],
+      "walk": [
+        "U",
+        "D"
+      ]
+    },
+    "H": {
+      "id": "H",
+      "name": "Harmony",
+      "kind": "axe",
+      "real": "6,71 × 4,48",
+      "axis": "Y",
+      "lo": [
+        -2,
+        14,
+        -2
+      ],
+      "hi": [
+        2,
+        21,
+        2
+      ],
+      "center": [
+        0,
+        17,
+        0
+      ],
+      "parent": "D",
+      "role": "Nœud des laboratoires",
+      "room": "Quatre couchettes individuelles, accès aux deux laboratoires et aux deux adaptateurs.",
+      "check": "Réserver la croisée Y = 18. Aucun lit devant les trappes.",
+      "length": 8,
+      "doors": [
+        [
+          0,
+          14,
+          0
+        ],
+        [
+          0,
+          21,
+          0
+        ],
+        [
+          0,
+          18,
+          2
+        ],
+        [
+          -2,
+          18,
+          0
+        ],
+        [
+          2,
+          18,
+          0
+        ]
+      ],
+      "entry": [
+        0,
+        14,
+        0
+      ],
+      "cut": [
+        0,
+        13,
+        0
+      ],
+      "normal": "+Y",
+      "vent": [
+        -1,
+        17,
+        1
+      ],
+      "tap": [
+        -1,
+        17,
+        2
+      ],
+      "flow": [
+        -1,
+        17,
+        0
+      ],
+      "walk": [
+        "U",
+        "D",
+        "H"
+      ]
+    },
+    "F": {
+      "id": "F",
+      "name": "PMA-2 + IDA-2",
+      "kind": "sas",
+      "real": "adaptateur",
+      "axis": "Y",
+      "lo": [
+        -2,
+        22,
+        -2
+      ],
+      "hi": [
+        2,
+        26,
+        2
+      ],
+      "center": [
+        0,
+        24,
+        0
+      ],
+      "parent": "H",
+      "role": "Accostage avant",
+      "room": "Vestibule, témoin de pression, réserve de bouteilles et accès de transfert latéral.",
+      "check": "Porte de service sur +X. Connecteur A1 en bout, sans traversée humaine.",
+      "length": 5,
+      "doors": [
+        [
+          0,
+          22,
+          0
+        ]
+      ],
+      "entry": [
+        0,
+        22,
+        0
+      ],
+      "cut": [
+        0,
+        21,
+        0
+      ],
+      "normal": "+Y",
+      "vent": [
+        -1,
+        24,
+        1
+      ],
+      "tap": [
+        -1,
+        24,
+        2
+      ],
+      "flow": [
+        -1,
+        24,
+        0
+      ],
+      "walk": [
+        "U",
+        "D",
+        "H",
+        "F"
+      ]
+    },
+    "Z": {
+      "id": "Z",
+      "name": "PMA-3 + IDA-3",
+      "kind": "sas",
+      "real": "adaptateur",
+      "axis": "Z",
+      "lo": [
+        -2,
+        16,
+        3
+      ],
+      "hi": [
+        2,
+        20,
+        7
+      ],
+      "center": [
+        0,
+        18,
+        5
+      ],
+      "parent": "H",
+      "role": "Accostage zénith",
+      "room": "Puits de transfert, repère vertical lumineux et panneau de cycle.",
+      "check": "Orienter la porte intérieure vers Z. Sortie latérale indépendante de A2.",
+      "length": 5,
+      "doors": [
+        [
+          0,
+          18,
+          3
+        ]
+      ],
+      "entry": [
+        0,
+        18,
+        3
+      ],
+      "cut": [
+        0,
+        18,
+        2
+      ],
+      "normal": "+Z",
+      "vent": [
+        -1,
+        19,
+        5
+      ],
+      "tap": [
+        -1,
+        20,
+        5
+      ],
+      "flow": [
+        -1,
+        18,
+        5
+      ],
+      "walk": [
+        "U",
+        "D",
+        "H",
+        "Z"
+      ]
+    },
+    "K": {
+      "id": "K",
+      "name": "Kibō • PM",
+      "kind": "recherche",
+      "real": "11,2 × 4,4",
+      "axis": "X",
+      "lo": [
+        -15,
+        16,
+        -2
+      ],
+      "hi": [
+        -3,
+        20,
+        2
+      ],
+      "center": [
+        -9,
+        18,
+        0
+      ],
+      "parent": "H",
+      "role": "Laboratoire japonais",
+      "room": "Deux files de racks, pupitre du bras japonais et hublot face à la palette.",
+      "check": "Trappe du magasin sur le dessus. La plateforme EF reste dans le vide.",
+      "length": 13,
+      "doors": [
+        [
+          -3,
+          18,
+          0
+        ],
+        [
+          -6,
+          18,
+          2
+        ]
+      ],
+      "entry": [
+        -3,
+        18,
+        0
+      ],
+      "cut": [
+        -2,
+        18,
+        0
+      ],
+      "normal": "-X",
+      "vent": [
+        -9,
+        19,
+        1
+      ],
+      "tap": [
+        -9,
+        19,
+        2
+      ],
+      "flow": [
+        -9,
+        19,
+        0
+      ],
+      "walk": [
+        "U",
+        "D",
+        "H",
+        "K"
+      ]
+    },
+    "E": {
+      "id": "E",
+      "name": "Kibō • ELM-PS",
+      "kind": "vie",
+      "real": "4,2 × 4,4",
+      "axis": "Z",
+      "lo": [
+        -8,
+        16,
+        3
+      ],
+      "hi": [
+        -4,
+        20,
+        7
+      ],
+      "center": [
+        -6,
+        18,
+        5
+      ],
+      "parent": "K",
+      "role": "Magasin japonais",
+      "room": "Casiers d’expériences, échantillons et réserve de consommables.",
+      "check": "Retour par le puits vers Kibō. Maintenir le centre dégagé.",
+      "length": 5,
+      "doors": [
+        [
+          -6,
+          18,
+          3
+        ]
+      ],
+      "entry": [
+        -6,
+        18,
+        3
+      ],
+      "cut": [
+        -6,
+        18,
+        2
+      ],
+      "normal": "+Z",
+      "vent": [
+        -7,
+        19,
+        5
+      ],
+      "tap": [
+        -7,
+        20,
+        5
+      ],
+      "flow": [
+        -7,
+        18,
+        5
+      ],
+      "walk": [
+        "U",
+        "D",
+        "H",
+        "K",
+        "E"
+      ]
+    },
+    "C": {
+      "id": "C",
+      "name": "Columbus",
+      "kind": "recherche",
+      "real": "6,87 × 4,48",
+      "axis": "X",
+      "lo": [
+        3,
+        16,
+        -2
+      ],
+      "hi": [
+        10,
+        20,
+        2
+      ],
+      "center": [
+        6,
+        18,
+        0
+      ],
+      "parent": "H",
+      "role": "Laboratoire européen",
+      "room": "Postes de biologie et de physique, écrans d’expérience et stockage sécurisé.",
+      "check": "Aucun accès intérieur aux charges utiles fixées sur la coque.",
+      "length": 8,
+      "doors": [
+        [
+          3,
+          18,
+          0
+        ]
+      ],
+      "entry": [
+        3,
+        18,
+        0
+      ],
+      "cut": [
+        2,
+        18,
+        0
+      ],
+      "normal": "+X",
+      "vent": [
+        6,
+        17,
+        1
+      ],
+      "tap": [
+        6,
+        17,
+        2
+      ],
+      "flow": [
+        6,
+        17,
+        0
+      ],
+      "walk": [
+        "U",
+        "D",
+        "H",
+        "C"
+      ]
+    },
+    "T": {
+      "id": "T",
+      "name": "Tranquility",
+      "kind": "vie",
+      "real": "6,71 × 4,48",
+      "axis": "X",
+      "lo": [
+        -10,
+        -2,
+        -2
+      ],
+      "hi": [
+        -3,
+        2,
+        2
+      ],
+      "center": [
+        -7,
+        0,
+        0
+      ],
+      "parent": "U",
+      "role": "Support-vie bâbord",
+      "room": "Banc de gaz A, hygiène, eau et exercice. Poste de surveillance des sas.",
+      "check": "Croisée X = -7 vers Cupola, Leonardo et BEAM. Équipements en retrait.",
+      "length": 8,
+      "doors": [
+        [
+          -3,
+          0,
+          0
+        ],
+        [
+          -7,
+          2,
+          0
+        ],
+        [
+          -7,
+          -2,
+          0
+        ],
+        [
+          -7,
+          0,
+          -2
+        ],
+        [
+          -10,
+          0,
+          0
+        ]
+      ],
+      "entry": [
+        -3,
+        0,
+        0
+      ],
+      "cut": [
+        -2,
+        0,
+        0
+      ],
+      "normal": "-X",
+      "vent": [
+        -7,
+        -1,
+        1
+      ],
+      "tap": [
+        -7,
+        -1,
+        2
+      ],
+      "flow": [
+        -7,
+        -1,
+        0
+      ],
+      "walk": [
+        "U",
+        "T"
+      ]
+    },
+    "L": {
+      "id": "L",
+      "name": "Leonardo • PMM",
+      "kind": "vie",
+      "real": "6,6 × 4,6",
+      "axis": "Y",
+      "lo": [
+        -9,
+        3,
+        -2
+      ],
+      "hi": [
+        -5,
+        9,
+        2
+      ],
+      "center": [
+        -7,
+        6,
+        0
+      ],
+      "parent": "T",
+      "role": "Magasin principal",
+      "room": "Garde-manger, pièces détachées et caisses de glace identifiées.",
+      "check": "Approvisionner les deux bancs. Accès unique depuis Tranquility.",
+      "length": 7,
+      "doors": [
+        [
+          -7,
+          3,
+          0
+        ]
+      ],
+      "entry": [
+        -7,
+        3,
+        0
+      ],
+      "cut": [
+        -7,
+        2,
+        0
+      ],
+      "normal": "+Y",
+      "vent": [
+        -6,
+        6,
+        1
+      ],
+      "tap": [
+        -6,
+        6,
+        2
+      ],
+      "flow": [
+        -6,
+        6,
+        0
+      ],
+      "walk": [
+        "U",
+        "T",
+        "L"
+      ]
+    },
+    "B": {
+      "id": "B",
+      "name": "BEAM",
+      "kind": "vie",
+      "real": "4,0 × 3,2",
+      "axis": "Y",
+      "lo": [
+        -9,
+        -7,
+        -2
+      ],
+      "hi": [
+        -5,
+        -3,
+        2
+      ],
+      "center": [
+        -7,
+        -5,
+        0
+      ],
+      "parent": "T",
+      "role": "Stockage souple",
+      "room": "Sacs de fret, textiles et fournitures de secours. Bandeaux reproduisant la toile.",
+      "check": "Isolable, sans lit permanent. Enveloppe rigide dans le jeu.",
+      "length": 5,
+      "doors": [
+        [
+          -7,
+          -3,
+          0
+        ]
+      ],
+      "entry": [
+        -7,
+        -3,
+        0
+      ],
+      "cut": [
+        -7,
+        -2,
+        0
+      ],
+      "normal": "-Y",
+      "vent": [
+        -6,
+        -5,
+        1
+      ],
+      "tap": [
+        -6,
+        -5,
+        2
+      ],
+      "flow": [
+        -6,
+        -5,
+        0
+      ],
+      "walk": [
+        "U",
+        "T",
+        "B"
+      ]
+    },
+    "V": {
+      "id": "V",
+      "name": "Cupola",
+      "kind": "vie",
+      "real": "1,50 × 2,96",
+      "axis": "Z",
+      "lo": [
+        -9,
+        -2,
+        -6
+      ],
+      "hi": [
+        -5,
+        2,
+        -3
+      ],
+      "center": [
+        -7,
+        0,
+        -5
+      ],
+      "parent": "T",
+      "role": "Observation nadir",
+      "room": "Sept baies, siège décalé, contrôle des manœuvres et vue vers la planète.",
+      "check": "Centre de la verrière et trappe alignés. Contrôler les joints vitrés.",
+      "length": 4,
+      "doors": [
+        [
+          -7,
+          0,
+          -3
+        ]
+      ],
+      "entry": [
+        -7,
+        0,
+        -3
+      ],
+      "cut": [
+        -7,
+        0,
+        -2
+      ],
+      "normal": "-Z",
+      "vent": [
+        -6,
+        1,
+        -5
+      ],
+      "tap": [
+        -6,
+        2,
+        -5
+      ],
+      "flow": [
+        -6,
+        0,
+        -5
+      ],
+      "walk": [
+        "U",
+        "T",
+        "V"
+      ]
+    },
+    "I": {
+      "id": "I",
+      "name": "Bishop",
+      "kind": "sas",
+      "real": "cloche",
+      "axis": "X",
+      "lo": [
+        -14,
+        -2,
+        -2
+      ],
+      "hi": [
+        -11,
+        2,
+        2
+      ],
+      "center": [
+        -13,
+        0,
+        0
+      ],
+      "parent": "T",
+      "role": "Sas de charge",
+      "room": "Caisson fixe de transfert des expériences avec support et porte externe.",
+      "check": "Interdire le cycle avec un joueur dans la cloche. Charge utile uniquement.",
+      "length": 4,
+      "doors": [
+        [
+          -11,
+          0,
+          0
+        ]
+      ],
+      "entry": [
+        -11,
+        0,
+        0
+      ],
+      "cut": [
+        -10,
+        0,
+        0
+      ],
+      "normal": "-X",
+      "vent": [
+        -13,
+        -1,
+        1
+      ],
+      "tap": [
+        -13,
+        -1,
+        2
+      ],
+      "flow": [
+        -13,
+        -1,
+        0
+      ],
+      "walk": [
+        "U",
+        "T",
+        "I"
+      ]
+    },
+    "Q": {
+      "id": "Q",
+      "name": "Quest • équipement",
+      "kind": "sas",
+      "real": "5,5 × 4,0 *",
+      "axis": "X",
+      "lo": [
+        3,
+        -2,
+        -2
+      ],
+      "hi": [
+        6,
+        2,
+        2
+      ],
+      "center": [
+        4,
+        0,
+        0
+      ],
+      "parent": "U",
+      "role": "Préparation des sorties",
+      "room": "Vestiaire, deux panoplies de réserve et contrôle manuel des deux portes.",
+      "check": "Le vestiaire doit rester pressurisé pendant le cycle de la chambre.",
+      "length": 4,
+      "doors": [
+        [
+          3,
+          0,
+          0
+        ],
+        [
+          6,
+          0,
+          0
+        ]
+      ],
+      "entry": [
+        3,
+        0,
+        0
+      ],
+      "cut": [
+        2,
+        0,
+        0
+      ],
+      "normal": "+X",
+      "vent": [
+        4,
+        1,
+        1
+      ],
+      "tap": [
+        4,
+        1,
+        2
+      ],
+      "flow": [
+        4,
+        1,
+        0
+      ],
+      "walk": [
+        "U",
+        "Q"
+      ]
+    },
+    "S": {
+      "id": "S",
+      "name": "Quest • équipage",
+      "kind": "sas",
+      "real": "* suite Quest",
+      "axis": "X",
+      "lo": [
+        7,
+        -2,
+        -2
+      ],
+      "hi": [
+        10,
+        2,
+        2
+      ],
+      "center": [
+        8,
+        0,
+        0
+      ],
+      "parent": "Q",
+      "role": "Sas de sortie principal",
+      "room": "Chambre pour un joueur à la fois, bouton intérieur, voyant et main courante externe.",
+      "check": "Tester séparément les portes X = 7 et X = 10 avec le casque fermé.",
+      "length": 4,
+      "doors": [
+        [
+          7,
+          0,
+          0
+        ]
+      ],
+      "entry": [
+        7,
+        0,
+        0
+      ],
+      "cut": [
+        6,
+        0,
+        0
+      ],
+      "normal": "+X",
+      "vent": [
+        8,
+        -1,
+        1
+      ],
+      "tap": [
+        8,
+        -1,
+        2
+      ],
+      "flow": [
+        8,
+        -1,
+        0
+      ],
+      "walk": [
+        "U",
+        "Q",
+        "S"
+      ]
+    },
+    "P": {
+      "id": "P",
+      "name": "PMA-1",
+      "kind": "axe",
+      "real": "adaptateur",
+      "axis": "Y",
+      "lo": [
+        -2,
+        -6,
+        -2
+      ],
+      "hi": [
+        2,
+        -4,
+        2
+      ],
+      "center": [
+        0,
+        -5,
+        0
+      ],
+      "parent": "U",
+      "role": "Jonction intersegment",
+      "room": "Couloir court, conduite d’air et balisage bilingue.",
+      "check": "Laisser le centre libre entre les deux portes. Repli vers Unity ou Zarya.",
+      "length": 3,
+      "doors": [
+        [
+          0,
+          -4,
+          0
+        ],
+        [
+          0,
+          -6,
+          0
+        ]
+      ],
+      "entry": [
+        0,
+        -4,
+        0
+      ],
+      "cut": [
+        0,
+        -3,
+        0
+      ],
+      "normal": "-Y",
+      "vent": [
+        -1,
+        -5,
+        1
+      ],
+      "tap": [
+        -1,
+        -5,
+        2
+      ],
+      "flow": [
+        -1,
+        -5,
+        0
+      ],
+      "walk": [
+        "U",
+        "P"
+      ]
+    },
+    "A": {
+      "id": "A",
+      "name": "Zarya • FGB",
+      "kind": "russe",
+      "real": "env. 12,6 × 4,1",
+      "axis": "Y",
+      "lo": [
+        -2,
+        -20,
+        -2
+      ],
+      "hi": [
+        2,
+        -7,
+        2
+      ],
+      "center": [
+        0,
+        -14,
+        0
+      ],
+      "parent": "P",
+      "role": "Fret et distribution",
+      "room": "Baies de puissance et de stockage, distribution de glace, étape de repli.",
+      "check": "Trappe de Rassvet près de l’avant. Panneaux représentés repliés.",
+      "length": 14,
+      "doors": [
+        [
+          0,
+          -7,
+          0
+        ],
+        [
+          0,
+          -9,
+          -2
+        ],
+        [
+          0,
+          -20,
+          0
+        ]
+      ],
+      "entry": [
+        0,
+        -7,
+        0
+      ],
+      "cut": [
+        0,
+        -6,
+        0
+      ],
+      "normal": "-Y",
+      "vent": [
+        1,
+        -14,
+        1
+      ],
+      "tap": [
+        1,
+        -14,
+        2
+      ],
+      "flow": [
+        1,
+        -14,
+        0
+      ],
+      "walk": [
+        "U",
+        "P",
+        "A"
+      ]
+    },
+    "R": {
+      "id": "R",
+      "name": "Rassvet",
+      "kind": "russe",
+      "real": "6,0 × 2,35",
+      "axis": "Z",
+      "lo": [
+        -2,
+        -11,
+        -9
+      ],
+      "hi": [
+        2,
+        -7,
+        -3
+      ],
+      "center": [
+        0,
+        -9,
+        -6
+      ],
+      "parent": "A",
+      "role": "Transit et fret",
+      "room": "Arrivée des équipages, casiers et indicateur de pression.",
+      "check": "Vestibule isolable avant toute sortie latérale. Connecteur A5 au nadir.",
+      "length": 7,
+      "doors": [
+        [
+          0,
+          -9,
+          -3
+        ]
+      ],
+      "entry": [
+        0,
+        -9,
+        -3
+      ],
+      "cut": [
+        0,
+        -9,
+        -2
+      ],
+      "normal": "-Z",
+      "vent": [
+        -1,
+        -8,
+        -6
+      ],
+      "tap": [
+        -1,
+        -7,
+        -6
+      ],
+      "flow": [
+        -1,
+        -9,
+        -6
+      ],
+      "walk": [
+        "U",
+        "P",
+        "A",
+        "R"
+      ]
+    },
+    "W": {
+      "id": "W",
+      "name": "Zvezda",
+      "kind": "russe",
+      "real": "13,1 × 4,1",
+      "axis": "Y",
+      "lo": [
+        -2,
+        -35,
+        -2
+      ],
+      "hi": [
+        2,
+        -21,
+        2
+      ],
+      "center": [
+        0,
+        -28,
+        0
+      ],
+      "parent": "A",
+      "role": "Poste de service russe",
+      "room": "Deux couchettes, carré, navigation de secours, banc de gaz B et point de survie.",
+      "check": "Préserver la verticale Poisk / Nauka et la interface arrière A6.",
+      "length": 15,
+      "doors": [
+        [
+          0,
+          -21,
+          0
+        ],
+        [
+          0,
+          -23,
+          2
+        ],
+        [
+          0,
+          -23,
+          -2
+        ]
+      ],
+      "entry": [
+        0,
+        -21,
+        0
+      ],
+      "cut": [
+        0,
+        -20,
+        0
+      ],
+      "normal": "-Y",
+      "vent": [
+        -1,
+        -29,
+        1
+      ],
+      "tap": [
+        -1,
+        -29,
+        2
+      ],
+      "flow": [
+        -1,
+        -29,
+        0
+      ],
+      "walk": [
+        "U",
+        "P",
+        "A",
+        "W"
+      ]
+    },
+    "O": {
+      "id": "O",
+      "name": "Poisk",
+      "kind": "russe",
+      "real": "4,05 × 2,55",
+      "axis": "Z",
+      "lo": [
+        -2,
+        -25,
+        3
+      ],
+      "hi": [
+        2,
+        -21,
+        7
+      ],
+      "center": [
+        0,
+        -23,
+        5
+      ],
+      "parent": "W",
+      "role": "Sas russe au zénith",
+      "room": "Préparation des sorties, écoutille latérale et réserve de bouteilles.",
+      "check": "Conserver le sas indépendant du connecteur A7, extérieur au zénith.",
+      "length": 5,
+      "doors": [
+        [
+          0,
+          -23,
+          3
+        ]
+      ],
+      "entry": [
+        0,
+        -23,
+        3
+      ],
+      "cut": [
+        0,
+        -23,
+        2
+      ],
+      "normal": "+Z",
+      "vent": [
+        -1,
+        -22,
+        5
+      ],
+      "tap": [
+        -1,
+        -21,
+        5
+      ],
+      "flow": [
+        -1,
+        -23,
+        5
+      ],
+      "walk": [
+        "U",
+        "P",
+        "A",
+        "W",
+        "O"
+      ]
+    },
+    "N": {
+      "id": "N",
+      "name": "Nauka • MLM",
+      "kind": "russe",
+      "real": "13,1 × 4,25",
+      "axis": "Z",
+      "lo": [
+        -2,
+        -25,
+        -17
+      ],
+      "hi": [
+        2,
+        -21,
+        -3
+      ],
+      "center": [
+        0,
+        -23,
+        -10
+      ],
+      "parent": "W",
+      "role": "Laboratoire russe",
+      "room": "Expériences, poste du bras ERA, hygiène et septième couchage.",
+      "check": "Puits continu vers Prichal. Prévoir des repères lumineux dans les deux sens.",
+      "length": 15,
+      "doors": [
+        [
+          0,
+          -23,
+          -3
+        ],
+        [
+          0,
+          -23,
+          -17
+        ]
+      ],
+      "entry": [
+        0,
+        -23,
+        -3
+      ],
+      "cut": [
+        0,
+        -23,
+        -2
+      ],
+      "normal": "-Z",
+      "vent": [
+        -1,
+        -22,
+        -10
+      ],
+      "tap": [
+        -1,
+        -21,
+        -10
+      ],
+      "flow": [
+        -1,
+        -23,
+        -10
+      ],
+      "walk": [
+        "U",
+        "P",
+        "A",
+        "W",
+        "N"
+      ]
+    },
+    "J": {
+      "id": "J",
+      "name": "Prichal",
+      "kind": "russe",
+      "real": "corps nodal",
+      "axis": "Z",
+      "lo": [
+        -2,
+        -25,
+        -22
+      ],
+      "hi": [
+        2,
+        -21,
+        -18
+      ],
+      "center": [
+        0,
+        -23,
+        -20
+      ],
+      "parent": "N",
+      "role": "Nœud russe au nadir",
+      "room": "Volume sphérique suggéré, quatre colliers latéraux factices et un port axial.",
+      "check": "Amarrage A8 en bas. Décaler l’issue du collier +X et accéder par Nauka.",
+      "length": 5,
+      "doors": [
+        [
+          0,
+          -23,
+          -18
+        ]
+      ],
+      "entry": [
+        0,
+        -23,
+        -18
+      ],
+      "cut": [
+        0,
+        -23,
+        -17
+      ],
+      "normal": "-Z",
+      "vent": [
+        -1,
+        -22,
+        -20
+      ],
+      "tap": [
+        -1,
+        -21,
+        -20
+      ],
+      "flow": [
+        -1,
+        -23,
+        -20
+      ],
+      "walk": [
+        "U",
+        "P",
+        "A",
+        "W",
+        "N",
+        "J"
+      ]
+    }
+  },
+  "equipements": {
+    "H": [
+      {
+        "item": "Lit 1",
+        "pos": [
+          -1,
+          15,
+          0
+        ],
+        "size": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "item": "Lit 2",
+        "pos": [
+          1,
+          15,
+          0
+        ],
+        "size": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "item": "Lit 3",
+        "pos": [
+          -1,
+          16,
+          0
+        ],
+        "size": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "item": "Lit 4",
+        "pos": [
+          1,
+          16,
+          0
+        ],
+        "size": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "item": "Évent",
+        "pos": [
+          -1,
+          17,
+          1
+        ],
+        "size": [
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    "W": [
+      {
+        "item": "Lit 5",
+        "pos": [
+          -1,
+          -33,
+          0
+        ],
+        "size": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "item": "Lit 6",
+        "pos": [
+          -1,
+          -31,
+          0
+        ],
+        "size": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "item": "O2 3",
+        "pos": [
+          1,
+          -33,
+          -1
+        ],
+        "size": [
+          1,
+          1,
+          2
+        ],
+        "tap": [
+          1,
+          -33,
+          -2
+        ]
+      },
+      {
+        "item": "O2 4",
+        "pos": [
+          1,
+          -27,
+          -1
+        ],
+        "size": [
+          1,
+          1,
+          2
+        ],
+        "tap": [
+          1,
+          -27,
+          -2
+        ]
+      },
+      {
+        "item": "Générateur",
+        "pos": [
+          1,
+          -30,
+          -1
+        ],
+        "size": [
+          1,
+          1,
+          2
+        ],
+        "tap": [
+          1,
+          -30,
+          -2
+        ]
+      },
+      {
+        "item": "H2",
+        "pos": [
+          1,
+          -28,
+          -1
+        ],
+        "size": [
+          1,
+          1,
+          2
+        ],
+        "tap": [
+          1,
+          -28,
+          -2
+        ]
+      },
+      {
+        "item": "Survie 2",
+        "pos": [
+          -1,
+          -28,
+          0
+        ],
+        "size": [
+          1,
+          1,
+          1
+        ],
+        "tap": [
+          -2,
+          -28,
+          0
+        ]
+      },
+      {
+        "item": "Commande",
+        "pos": [
+          -1,
+          -26,
+          0
+        ],
+        "size": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "item": "Évent",
+        "pos": [
+          -1,
+          -29,
+          1
+        ],
+        "size": [
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    "N": [
+      {
+        "item": "Lit 7",
+        "pos": [
+          -1,
+          -23,
+          -14
+        ],
+        "size": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "item": "Hygiène",
+        "pos": [
+          -1,
+          -24,
+          -10
+        ],
+        "size": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "item": "ERA",
+        "pos": [
+          1,
+          -23,
+          -7
+        ],
+        "size": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "item": "Évent",
+        "pos": [
+          -1,
+          -22,
+          -10
+        ],
+        "size": [
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    "T": [
+      {
+        "item": "O2 1",
+        "pos": [
+          -9,
+          1,
+          -1
+        ],
+        "size": [
+          1,
+          1,
+          2
+        ],
+        "tap": [
+          -9,
+          1,
+          -2
+        ]
+      },
+      {
+        "item": "O2 2",
+        "pos": [
+          -5,
+          1,
+          -1
+        ],
+        "size": [
+          1,
+          1,
+          2
+        ],
+        "tap": [
+          -5,
+          1,
+          -2
+        ]
+      },
+      {
+        "item": "Générateur",
+        "pos": [
+          -8,
+          1,
+          -1
+        ],
+        "size": [
+          1,
+          1,
+          2
+        ],
+        "tap": [
+          -8,
+          1,
+          -2
+        ]
+      },
+      {
+        "item": "H2",
+        "pos": [
+          -6,
+          1,
+          -1
+        ],
+        "size": [
+          1,
+          1,
+          2
+        ],
+        "tap": [
+          -6,
+          1,
+          -2
+        ]
+      },
+      {
+        "item": "Hygiène",
+        "pos": [
+          -4,
+          -1,
+          0
+        ],
+        "size": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "item": "Exercice",
+        "pos": [
+          -9,
+          -1,
+          0
+        ],
+        "size": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "item": "Évent",
+        "pos": [
+          -7,
+          -1,
+          1
+        ],
+        "size": [
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    "D": [
+      {
+        "item": "Survie 1",
+        "pos": [
+          -1,
+          8,
+          0
+        ],
+        "size": [
+          1,
+          1,
+          1
+        ],
+        "tap": [
+          -2,
+          8,
+          0
+        ]
+      },
+      {
+        "item": "Commande",
+        "pos": [
+          1,
+          10,
+          0
+        ],
+        "size": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "item": "Sciences",
+        "pos": [
+          1,
+          6,
+          0
+        ],
+        "size": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "item": "Évent",
+        "pos": [
+          1,
+          8,
+          1
+        ],
+        "size": [
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    "V": [
+      {
+        "item": "Siège",
+        "pos": [
+          -8,
+          0,
+          -5
+        ],
+        "size": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "item": "Évent",
+        "pos": [
+          -6,
+          1,
+          -5
+        ],
+        "size": [
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    "K": [
+      {
+        "item": "Pupitre",
+        "pos": [
+          -11,
+          19,
+          0
+        ],
+        "size": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "item": "Racks",
+        "pos": [
+          -9,
+          17,
+          0
+        ],
+        "size": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "item": "Évent",
+        "pos": [
+          -9,
+          19,
+          1
+        ],
+        "size": [
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    "L": [
+      {
+        "item": "Vivres",
+        "pos": [
+          -8,
+          6,
+          0
+        ],
+        "size": [
+          1,
+          1,
+          1
+        ],
+        "tap": [
+          -9,
+          6,
+          0
+        ]
+      },
+      {
+        "item": "Pièces",
+        "pos": [
+          -6,
+          5,
+          0
+        ],
+        "size": [
+          1,
+          1,
+          1
+        ],
+        "tap": [
+          -5,
+          5,
+          0
+        ]
+      },
+      {
+        "item": "Évent",
+        "pos": [
+          -6,
+          6,
+          1
+        ],
+        "size": [
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    "A": [
+      {
+        "item": "Glace",
+        "pos": [
+          -1,
+          -14,
+          0
+        ],
+        "size": [
+          1,
+          1,
+          1
+        ],
+        "tap": [
+          -2,
+          -14,
+          0
+        ]
+      },
+      {
+        "item": "Fret",
+        "pos": [
+          1,
+          -17,
+          0
+        ],
+        "size": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "item": "Évent",
+        "pos": [
+          1,
+          -14,
+          1
+        ],
+        "size": [
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    "U": [
+      {
+        "item": "Repas",
+        "pos": [
+          -1,
+          2,
+          0
+        ],
+        "size": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "item": "Évent",
+        "pos": [
+          -1,
+          0,
+          1
+        ],
+        "size": [
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    "Q": [
+      {
+        "item": "Vestiaire",
+        "pos": [
+          4,
+          -1,
+          0
+        ],
+        "size": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "item": "Évent",
+        "pos": [
+          4,
+          1,
+          1
+        ],
+        "size": [
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    "E": [
+      {
+        "item": "Stocks",
+        "pos": [
+          -5,
+          17,
+          5
+        ],
+        "size": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "item": "Évent",
+        "pos": [
+          -7,
+          19,
+          5
+        ],
+        "size": [
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    "B": [
+      {
+        "item": "Textiles",
+        "pos": [
+          -8,
+          -5,
+          0
+        ],
+        "size": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "item": "Évent",
+        "pos": [
+          -6,
+          -5,
+          1
+        ],
+        "size": [
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    "C": [
+      {
+        "item": "Biologie",
+        "pos": [
+          7,
+          17,
+          0
+        ],
+        "size": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "item": "Physique",
+        "pos": [
+          5,
+          19,
+          0
+        ],
+        "size": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "item": "Évent",
+        "pos": [
+          6,
+          17,
+          1
+        ],
+        "size": [
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    "F": [
+      {
+        "item": "Évent",
+        "pos": [
+          -1,
+          24,
+          1
+        ],
+        "size": [
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    "Z": [
+      {
+        "item": "Évent",
+        "pos": [
+          -1,
+          19,
+          5
+        ],
+        "size": [
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    "I": [
+      {
+        "item": "Évent",
+        "pos": [
+          -13,
+          -1,
+          1
+        ],
+        "size": [
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    "S": [
+      {
+        "item": "Évent",
+        "pos": [
+          8,
+          -1,
+          1
+        ],
+        "size": [
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    "P": [
+      {
+        "item": "Évent",
+        "pos": [
+          -1,
+          -5,
+          1
+        ],
+        "size": [
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    "R": [
+      {
+        "item": "Évent",
+        "pos": [
+          -1,
+          -8,
+          -6
+        ],
+        "size": [
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    "O": [
+      {
+        "item": "Évent",
+        "pos": [
+          -1,
+          -22,
+          5
+        ],
+        "size": [
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    "J": [
+      {
+        "item": "Évent",
+        "pos": [
+          -1,
+          -22,
+          -20
+        ],
+        "size": [
+          1,
+          1,
+          1
+        ]
+      }
+    ]
+  },
+  "liaisons": [
+    [
+      "U",
+      "D",
+      [
+        0,
+        3,
+        0
+      ],
+      [
+        0,
+        4,
+        0
+      ],
+      "+Y"
+    ],
+    [
+      "D",
+      "H",
+      [
+        0,
+        13,
+        0
+      ],
+      [
+        0,
+        14,
+        0
+      ],
+      "+Y"
+    ],
+    [
+      "H",
+      "F",
+      [
+        0,
+        21,
+        0
+      ],
+      [
+        0,
+        22,
+        0
+      ],
+      "+Y"
+    ],
+    [
+      "H",
+      "Z",
+      [
+        0,
+        18,
+        2
+      ],
+      [
+        0,
+        18,
+        3
+      ],
+      "+Z"
+    ],
+    [
+      "H",
+      "K",
+      [
+        -2,
+        18,
+        0
+      ],
+      [
+        -3,
+        18,
+        0
+      ],
+      "-X"
+    ],
+    [
+      "K",
+      "E",
+      [
+        -6,
+        18,
+        2
+      ],
+      [
+        -6,
+        18,
+        3
+      ],
+      "+Z"
+    ],
+    [
+      "H",
+      "C",
+      [
+        2,
+        18,
+        0
+      ],
+      [
+        3,
+        18,
+        0
+      ],
+      "+X"
+    ],
+    [
+      "U",
+      "T",
+      [
+        -2,
+        0,
+        0
+      ],
+      [
+        -3,
+        0,
+        0
+      ],
+      "-X"
+    ],
+    [
+      "T",
+      "L",
+      [
+        -7,
+        2,
+        0
+      ],
+      [
+        -7,
+        3,
+        0
+      ],
+      "+Y"
+    ],
+    [
+      "T",
+      "B",
+      [
+        -7,
+        -2,
+        0
+      ],
+      [
+        -7,
+        -3,
+        0
+      ],
+      "-Y"
+    ],
+    [
+      "T",
+      "V",
+      [
+        -7,
+        0,
+        -2
+      ],
+      [
+        -7,
+        0,
+        -3
+      ],
+      "-Z"
+    ],
+    [
+      "T",
+      "I",
+      [
+        -10,
+        0,
+        0
+      ],
+      [
+        -11,
+        0,
+        0
+      ],
+      "-X"
+    ],
+    [
+      "U",
+      "Q",
+      [
+        2,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0
+      ],
+      "+X"
+    ],
+    [
+      "Q",
+      "S",
+      [
+        6,
+        0,
+        0
+      ],
+      [
+        7,
+        0,
+        0
+      ],
+      "+X"
+    ],
+    [
+      "U",
+      "P",
+      [
+        0,
+        -3,
+        0
+      ],
+      [
+        0,
+        -4,
+        0
+      ],
+      "-Y"
+    ],
+    [
+      "P",
+      "A",
+      [
+        0,
+        -6,
+        0
+      ],
+      [
+        0,
+        -7,
+        0
+      ],
+      "-Y"
+    ],
+    [
+      "A",
+      "R",
+      [
+        0,
+        -9,
+        -2
+      ],
+      [
+        0,
+        -9,
+        -3
+      ],
+      "-Z"
+    ],
+    [
+      "A",
+      "W",
+      [
+        0,
+        -20,
+        0
+      ],
+      [
+        0,
+        -21,
+        0
+      ],
+      "-Y"
+    ],
+    [
+      "W",
+      "O",
+      [
+        0,
+        -23,
+        2
+      ],
+      [
+        0,
+        -23,
+        3
+      ],
+      "+Z"
+    ],
+    [
+      "W",
+      "N",
+      [
+        0,
+        -23,
+        -2
+      ],
+      [
+        0,
+        -23,
+        -3
+      ],
+      "-Z"
+    ],
+    [
+      "N",
+      "J",
+      [
+        0,
+        -23,
+        -17
+      ],
+      [
+        0,
+        -23,
+        -18
+      ],
+      "-Z"
+    ]
+  ],
+  "issues": {
+    "F": [
+      2,
+      24,
+      0
+    ],
+    "Z": [
+      2,
+      18,
+      5
+    ],
+    "R": [
+      2,
+      -9,
+      -6
+    ],
+    "O": [
+      2,
+      -23,
+      5
+    ],
+    "J": [
+      2,
+      -22,
+      -20
+    ],
+    "I": [
+      -14,
+      0,
+      0
+    ],
+    "S": [
+      10,
+      0,
+      0
+    ]
+  },
+  "connecteurs": [
+    [
+      "F",
+      [
+        0,
+        27,
+        0
+      ],
+      "+Y"
+    ],
+    [
+      "Z",
+      [
+        0,
+        18,
+        8
+      ],
+      "+Z"
+    ],
+    [
+      "H",
+      [
+        0,
+        18,
+        -3
+      ],
+      "-Z"
+    ],
+    [
+      "U",
+      [
+        0,
+        0,
+        -3
+      ],
+      "-Z"
+    ],
+    [
+      "R",
+      [
+        0,
+        -9,
+        -10
+      ],
+      "-Z"
+    ],
+    [
+      "W",
+      [
+        0,
+        -36,
+        0
+      ],
+      "-Y"
+    ],
+    [
+      "O",
+      [
+        0,
+        -23,
+        8
+      ],
+      "+Z"
+    ],
+    [
+      "J",
+      [
+        0,
+        -23,
+        -23
+      ],
+      "-Z"
+    ]
+  ],
+  "vitres": [
+    [
+      -7,
+      0,
+      -6
+    ],
+    [
+      -9,
+      -1,
+      -5
+    ],
+    [
+      -9,
+      1,
+      -5
+    ],
+    [
+      -5,
+      -1,
+      -5
+    ],
+    [
+      -5,
+      1,
+      -5
+    ],
+    [
+      -7,
+      2,
+      -5
+    ],
+    [
+      -7,
+      -2,
+      -5
+    ]
+  ],
+  "jonctions": [
+    [
+      -13,
+      -1,
+      2
+    ],
+    [
+      -12,
+      -1,
+      2
+    ],
+    [
+      -11,
+      -1,
+      2
+    ],
+    [
+      -10,
+      -1,
+      2
+    ],
+    [
+      -9,
+      -1,
+      2
+    ],
+    [
+      -9,
+      1,
+      -2
+    ],
+    [
+      -9,
+      6,
+      0
+    ],
+    [
+      -9,
+      6,
+      1
+    ],
+    [
+      -9,
+      6,
+      2
+    ],
+    [
+      -9,
+      19,
+      2
+    ],
+    [
+      -8,
+      -1,
+      2
+    ],
+    [
+      -8,
+      1,
+      -2
+    ],
+    [
+      -8,
+      6,
+      2
+    ],
+    [
+      -8,
+      19,
+      2
+    ],
+    [
+      -7,
+      -1,
+      2
+    ],
+    [
+      -7,
+      1,
+      -2
+    ],
+    [
+      -7,
+      6,
+      2
+    ],
+    [
+      -7,
+      19,
+      2
+    ],
+    [
+      -7,
+      19,
+      3
+    ],
+    [
+      -7,
+      20,
+      3
+    ],
+    [
+      -7,
+      20,
+      4
+    ],
+    [
+      -7,
+      20,
+      5
+    ],
+    [
+      -6,
+      -5,
+      2
+    ],
+    [
+      -6,
+      -4,
+      2
+    ],
+    [
+      -6,
+      -3,
+      2
+    ],
+    [
+      -6,
+      -2,
+      2
+    ],
+    [
+      -6,
+      -1,
+      2
+    ],
+    [
+      -6,
+      1,
+      -2
+    ],
+    [
+      -6,
+      2,
+      -5
+    ],
+    [
+      -6,
+      6,
+      2
+    ],
+    [
+      -6,
+      19,
+      2
+    ],
+    [
+      -5,
+      -1,
+      2
+    ],
+    [
+      -5,
+      1,
+      -2
+    ],
+    [
+      -5,
+      2,
+      -5
+    ],
+    [
+      -5,
+      2,
+      -4
+    ],
+    [
+      -5,
+      2,
+      -3
+    ],
+    [
+      -5,
+      2,
+      -2
+    ],
+    [
+      -5,
+      2,
+      -1
+    ],
+    [
+      -5,
+      2,
+      0
+    ],
+    [
+      -5,
+      3,
+      0
+    ],
+    [
+      -5,
+      4,
+      0
+    ],
+    [
+      -5,
+      5,
+      0
+    ],
+    [
+      -5,
+      5,
+      1
+    ],
+    [
+      -5,
+      5,
+      2
+    ],
+    [
+      -5,
+      6,
+      2
+    ],
+    [
+      -5,
+      19,
+      2
+    ],
+    [
+      -4,
+      -1,
+      2
+    ],
+    [
+      -4,
+      1,
+      -2
+    ],
+    [
+      -4,
+      2,
+      0
+    ],
+    [
+      -4,
+      19,
+      2
+    ],
+    [
+      -3,
+      -1,
+      2
+    ],
+    [
+      -3,
+      1,
+      -2
+    ],
+    [
+      -3,
+      2,
+      0
+    ],
+    [
+      -3,
+      19,
+      2
+    ],
+    [
+      -2,
+      -29,
+      2
+    ],
+    [
+      -2,
+      -28,
+      0
+    ],
+    [
+      -2,
+      -28,
+      1
+    ],
+    [
+      -2,
+      -28,
+      2
+    ],
+    [
+      -2,
+      -27,
+      -2
+    ],
+    [
+      -2,
+      -27,
+      -1
+    ],
+    [
+      -2,
+      -27,
+      0
+    ],
+    [
+      -2,
+      -26,
+      0
+    ],
+    [
+      -2,
+      -25,
+      0
+    ],
+    [
+      -2,
+      -24,
+      0
+    ],
+    [
+      -2,
+      -23,
+      0
+    ],
+    [
+      -2,
+      -22,
+      0
+    ],
+    [
+      -2,
+      -21,
+      0
+    ],
+    [
+      -2,
+      -14,
+      0
+    ],
+    [
+      -2,
+      -14,
+      1
+    ],
+    [
+      -2,
+      -14,
+      2
+    ],
+    [
+      -2,
+      -13,
+      0
+    ],
+    [
+      -2,
+      -12,
+      0
+    ],
+    [
+      -2,
+      -11,
+      0
+    ],
+    [
+      -2,
+      -10,
+      0
+    ],
+    [
+      -2,
+      -9,
+      0
+    ],
+    [
+      -2,
+      -8,
+      0
+    ],
+    [
+      -2,
+      -7,
+      0
+    ],
+    [
+      -2,
+      -1,
+      -2
+    ],
+    [
+      -2,
+      -1,
+      -1
+    ],
+    [
+      -2,
+      -1,
+      0
+    ],
+    [
+      -2,
+      -1,
+      1
+    ],
+    [
+      -2,
+      -1,
+      2
+    ],
+    [
+      -2,
+      0,
+      -2
+    ],
+    [
+      -2,
+      0,
+      1
+    ],
+    [
+      -2,
+      0,
+      2
+    ],
+    [
+      -2,
+      1,
+      -2
+    ],
+    [
+      -2,
+      2,
+      0
+    ],
+    [
+      -2,
+      3,
+      0
+    ],
+    [
+      -2,
+      4,
+      0
+    ],
+    [
+      -2,
+      5,
+      0
+    ],
+    [
+      -2,
+      6,
+      0
+    ],
+    [
+      -2,
+      7,
+      0
+    ],
+    [
+      -2,
+      8,
+      0
+    ],
+    [
+      -2,
+      8,
+      1
+    ],
+    [
+      -2,
+      8,
+      2
+    ],
+    [
+      -2,
+      17,
+      -2
+    ],
+    [
+      -2,
+      17,
+      -1
+    ],
+    [
+      -2,
+      17,
+      0
+    ],
+    [
+      -2,
+      17,
+      1
+    ],
+    [
+      -2,
+      17,
+      2
+    ],
+    [
+      -2,
+      17,
+      3
+    ],
+    [
+      -2,
+      17,
+      4
+    ],
+    [
+      -2,
+      17,
+      5
+    ],
+    [
+      -2,
+      17,
+      6
+    ],
+    [
+      -2,
+      17,
+      7
+    ],
+    [
+      -2,
+      18,
+      -2
+    ],
+    [
+      -2,
+      18,
+      2
+    ],
+    [
+      -2,
+      18,
+      5
+    ],
+    [
+      -2,
+      18,
+      7
+    ],
+    [
+      -2,
+      19,
+      2
+    ],
+    [
+      -2,
+      19,
+      5
+    ],
+    [
+      -2,
+      20,
+      5
+    ],
+    [
+      -1,
+      -29,
+      2
+    ],
+    [
+      -1,
+      -27,
+      -2
+    ],
+    [
+      -1,
+      -23,
+      -22
+    ],
+    [
+      -1,
+      -23,
+      7
+    ],
+    [
+      -1,
+      -22,
+      -22
+    ],
+    [
+      -1,
+      -22,
+      7
+    ],
+    [
+      -1,
+      -21,
+      -22
+    ],
+    [
+      -1,
+      -21,
+      -21
+    ],
+    [
+      -1,
+      -21,
+      -20
+    ],
+    [
+      -1,
+      -21,
+      -19
+    ],
+    [
+      -1,
+      -21,
+      -18
+    ],
+    [
+      -1,
+      -21,
+      -17
+    ],
+    [
+      -1,
+      -21,
+      -16
+    ],
+    [
+      -1,
+      -21,
+      -15
+    ],
+    [
+      -1,
+      -21,
+      -14
+    ],
+    [
+      -1,
+      -21,
+      -13
+    ],
+    [
+      -1,
+      -21,
+      -12
+    ],
+    [
+      -1,
+      -21,
+      -11
+    ],
+    [
+      -1,
+      -21,
+      -10
+    ],
+    [
+      -1,
+      -21,
+      -9
+    ],
+    [
+      -1,
+      -21,
+      -8
+    ],
+    [
+      -1,
+      -21,
+      -7
+    ],
+    [
+      -1,
+      -21,
+      -6
+    ],
+    [
+      -1,
+      -21,
+      -5
+    ],
+    [
+      -1,
+      -21,
+      -4
+    ],
+    [
+      -1,
+      -21,
+      -3
+    ],
+    [
+      -1,
+      -21,
+      -2
+    ],
+    [
+      -1,
+      -21,
+      -1
+    ],
+    [
+      -1,
+      -21,
+      0
+    ],
+    [
+      -1,
+      -21,
+      1
+    ],
+    [
+      -1,
+      -21,
+      2
+    ],
+    [
+      -1,
+      -21,
+      3
+    ],
+    [
+      -1,
+      -21,
+      4
+    ],
+    [
+      -1,
+      -21,
+      5
+    ],
+    [
+      -1,
+      -21,
+      6
+    ],
+    [
+      -1,
+      -21,
+      7
+    ],
+    [
+      -1,
+      -20,
+      2
+    ],
+    [
+      -1,
+      -19,
+      2
+    ],
+    [
+      -1,
+      -18,
+      2
+    ],
+    [
+      -1,
+      -17,
+      2
+    ],
+    [
+      -1,
+      -16,
+      2
+    ],
+    [
+      -1,
+      -15,
+      2
+    ],
+    [
+      -1,
+      -14,
+      2
+    ],
+    [
+      -1,
+      -9,
+      -9
+    ],
+    [
+      -1,
+      -8,
+      -9
+    ],
+    [
+      -1,
+      -7,
+      -9
+    ],
+    [
+      -1,
+      -7,
+      -8
+    ],
+    [
+      -1,
+      -7,
+      -7
+    ],
+    [
+      -1,
+      -7,
+      -6
+    ],
+    [
+      -1,
+      -7,
+      -5
+    ],
+    [
+      -1,
+      -7,
+      -4
+    ],
+    [
+      -1,
+      -7,
+      -3
+    ],
+    [
+      -1,
+      -7,
+      -2
+    ],
+    [
+      -1,
+      -7,
+      0
+    ],
+    [
+      -1,
+      -6,
+      -2
+    ],
+    [
+      -1,
+      -6,
+      -1
+    ],
+    [
+      -1,
+      -6,
+      0
+    ],
+    [
+      -1,
+      -6,
+      1
+    ],
+    [
+      -1,
+      -6,
+      2
+    ],
+    [
+      -1,
+      -5,
+      2
+    ],
+    [
+      -1,
+      -4,
+      2
+    ],
+    [
+      -1,
+      -3,
+      2
+    ],
+    [
+      -1,
+      -2,
+      2
+    ],
+    [
+      -1,
+      -1,
+      2
+    ],
+    [
+      -1,
+      0,
+      -2
+    ],
+    [
+      -1,
+      0,
+      2
+    ],
+    [
+      -1,
+      1,
+      2
+    ],
+    [
+      -1,
+      8,
+      2
+    ],
+    [
+      -1,
+      9,
+      2
+    ],
+    [
+      -1,
+      10,
+      2
+    ],
+    [
+      -1,
+      11,
+      2
+    ],
+    [
+      -1,
+      12,
+      2
+    ],
+    [
+      -1,
+      13,
+      2
+    ],
+    [
+      -1,
+      14,
+      2
+    ],
+    [
+      -1,
+      15,
+      2
+    ],
+    [
+      -1,
+      16,
+      2
+    ],
+    [
+      -1,
+      17,
+      2
+    ],
+    [
+      -1,
+      18,
+      -2
+    ],
+    [
+      -1,
+      18,
+      7
+    ],
+    [
+      -1,
+      20,
+      5
+    ],
+    [
+      -1,
+      24,
+      2
+    ],
+    [
+      0,
+      -35,
+      0
+    ],
+    [
+      0,
+      -27,
+      -2
+    ],
+    [
+      0,
+      -23,
+      -22
+    ],
+    [
+      0,
+      -23,
+      7
+    ],
+    [
+      0,
+      -14,
+      2
+    ],
+    [
+      0,
+      -9,
+      -9
+    ],
+    [
+      0,
+      0,
+      -2
+    ],
+    [
+      0,
+      1,
+      2
+    ],
+    [
+      0,
+      8,
+      2
+    ],
+    [
+      0,
+      17,
+      2
+    ],
+    [
+      0,
+      18,
+      -2
+    ],
+    [
+      0,
+      18,
+      7
+    ],
+    [
+      0,
+      19,
+      -2
+    ],
+    [
+      0,
+      20,
+      -2
+    ],
+    [
+      0,
+      21,
+      -2
+    ],
+    [
+      0,
+      22,
+      -2
+    ],
+    [
+      0,
+      23,
+      -2
+    ],
+    [
+      0,
+      24,
+      -2
+    ],
+    [
+      0,
+      24,
+      2
+    ],
+    [
+      0,
+      25,
+      -2
+    ],
+    [
+      0,
+      25,
+      2
+    ],
+    [
+      0,
+      26,
+      -2
+    ],
+    [
+      0,
+      26,
+      -1
+    ],
+    [
+      0,
+      26,
+      0
+    ],
+    [
+      0,
+      26,
+      1
+    ],
+    [
+      0,
+      26,
+      2
+    ],
+    [
+      1,
+      -35,
+      -2
+    ],
+    [
+      1,
+      -35,
+      -1
+    ],
+    [
+      1,
+      -35,
+      0
+    ],
+    [
+      1,
+      -34,
+      -2
+    ],
+    [
+      1,
+      -33,
+      -2
+    ],
+    [
+      1,
+      -32,
+      -2
+    ],
+    [
+      1,
+      -31,
+      -2
+    ],
+    [
+      1,
+      -30,
+      -2
+    ],
+    [
+      1,
+      -29,
+      -2
+    ],
+    [
+      1,
+      -28,
+      -2
+    ],
+    [
+      1,
+      -27,
+      -2
+    ],
+    [
+      1,
+      -14,
+      2
+    ],
+    [
+      1,
+      1,
+      2
+    ],
+    [
+      1,
+      8,
+      2
+    ],
+    [
+      1,
+      17,
+      2
+    ],
+    [
+      2,
+      1,
+      2
+    ],
+    [
+      2,
+      17,
+      2
+    ],
+    [
+      3,
+      1,
+      2
+    ],
+    [
+      3,
+      17,
+      2
+    ],
+    [
+      4,
+      -1,
+      2
+    ],
+    [
+      4,
+      0,
+      2
+    ],
+    [
+      4,
+      1,
+      2
+    ],
+    [
+      4,
+      17,
+      2
+    ],
+    [
+      5,
+      -1,
+      2
+    ],
+    [
+      5,
+      17,
+      2
+    ],
+    [
+      6,
+      -1,
+      2
+    ],
+    [
+      6,
+      17,
+      2
+    ],
+    [
+      7,
+      -1,
+      2
+    ],
+    [
+      8,
+      -1,
+      2
+    ]
+  ],
+  "batteries": [
+    [
+      -13,
+      8,
+      8
+    ],
+    [
+      -12,
+      8,
+      8
+    ],
+    [
+      -11,
+      8,
+      8
+    ],
+    [
+      -10,
+      8,
+      8
+    ],
+    [
+      -5,
+      8,
+      8
+    ],
+    [
+      -4,
+      8,
+      8
+    ],
+    [
+      -3,
+      8,
+      8
+    ],
+    [
+      -2,
+      8,
+      8
+    ],
+    [
+      10,
+      8,
+      8
+    ],
+    [
+      11,
+      8,
+      8
+    ],
+    [
+      12,
+      8,
+      8
+    ],
+    [
+      13,
+      8,
+      8
+    ]
+  ],
+  "exterieur": [
+    {
+      "id": "Z1",
+      "type": "Treillis",
+      "lo": [
+        -2,
+        -2,
+        3
+      ],
+      "hi": [
+        2,
+        2,
+        6
+      ]
+    },
+    {
+      "id": "SEL",
+      "type": "Selle",
+      "lo": [
+        -1,
+        7,
+        3
+      ],
+      "hi": [
+        1,
+        9,
+        6
+      ]
+    },
+    {
+      "id": "S0",
+      "type": "Treillis",
+      "lo": [
+        -7,
+        7,
+        7
+      ],
+      "hi": [
+        7,
+        9,
+        9
+      ]
+    },
+    {
+      "id": "P1",
+      "type": "Treillis",
+      "lo": [
+        -22,
+        7,
+        7
+      ],
+      "hi": [
+        -8,
+        9,
+        9
+      ]
+    },
+    {
+      "id": "S1",
+      "type": "Treillis",
+      "lo": [
+        8,
+        7,
+        7
+      ],
+      "hi": [
+        22,
+        9,
+        9
+      ]
+    },
+    {
+      "id": "P3",
+      "type": "Treillis",
+      "lo": [
+        -27,
+        7,
+        7
+      ],
+      "hi": [
+        -23,
+        9,
+        9
+      ]
+    },
+    {
+      "id": "S3",
+      "type": "Treillis",
+      "lo": [
+        23,
+        7,
+        7
+      ],
+      "hi": [
+        27,
+        9,
+        9
+      ]
+    },
+    {
+      "id": "P4",
+      "type": "Treillis",
+      "lo": [
+        -38,
+        7,
+        7
+      ],
+      "hi": [
+        -28,
+        9,
+        9
+      ]
+    },
+    {
+      "id": "S4",
+      "type": "Treillis",
+      "lo": [
+        28,
+        7,
+        7
+      ],
+      "hi": [
+        38,
+        9,
+        9
+      ]
+    },
+    {
+      "id": "P5",
+      "type": "Treillis",
+      "lo": [
+        -42,
+        7,
+        7
+      ],
+      "hi": [
+        -39,
+        9,
+        9
+      ]
+    },
+    {
+      "id": "S5",
+      "type": "Treillis",
+      "lo": [
+        39,
+        7,
+        7
+      ],
+      "hi": [
+        42,
+        9,
+        9
+      ]
+    },
+    {
+      "id": "P6",
+      "type": "Treillis",
+      "lo": [
+        -52,
+        7,
+        7
+      ],
+      "hi": [
+        -43,
+        9,
+        9
+      ]
+    },
+    {
+      "id": "S6",
+      "type": "Treillis",
+      "lo": [
+        43,
+        7,
+        7
+      ],
+      "hi": [
+        52,
+        9,
+        9
+      ]
+    },
+    {
+      "id": "PEXT",
+      "type": "Chape",
+      "lo": [
+        -54,
+        7,
+        8
+      ],
+      "hi": [
+        -53,
+        9,
+        8
+      ]
+    },
+    {
+      "id": "SEXT",
+      "type": "Chape",
+      "lo": [
+        53,
+        7,
+        8
+      ],
+      "hi": [
+        54,
+        9,
+        8
+      ]
+    },
+    {
+      "id": "PR1",
+      "type": "Radiateur",
+      "lo": [
+        -12,
+        -17,
+        8
+      ],
+      "hi": [
+        -9,
+        6,
+        8
+      ]
+    },
+    {
+      "id": "SR1",
+      "type": "Radiateur",
+      "lo": [
+        9,
+        -17,
+        8
+      ],
+      "hi": [
+        12,
+        6,
+        8
+      ]
+    },
+    {
+      "id": "PR2",
+      "type": "Radiateur",
+      "lo": [
+        -17,
+        -17,
+        8
+      ],
+      "hi": [
+        -14,
+        6,
+        8
+      ]
+    },
+    {
+      "id": "SR2",
+      "type": "Radiateur",
+      "lo": [
+        14,
+        -17,
+        8
+      ],
+      "hi": [
+        17,
+        6,
+        8
+      ]
+    },
+    {
+      "id": "PR3",
+      "type": "Radiateur",
+      "lo": [
+        -22,
+        -17,
+        8
+      ],
+      "hi": [
+        -19,
+        6,
+        8
+      ]
+    },
+    {
+      "id": "SR3",
+      "type": "Radiateur",
+      "lo": [
+        19,
+        -17,
+        8
+      ],
+      "hi": [
+        22,
+        6,
+        8
+      ]
+    },
+    {
+      "id": "P6 AR",
+      "type": "Voilure",
+      "lo": [
+        -60,
+        -33,
+        8
+      ],
+      "hi": [
+        -48,
+        6,
+        8
+      ]
+    },
+    {
+      "id": "P6 AV",
+      "type": "Voilure",
+      "lo": [
+        -60,
+        10,
+        8
+      ],
+      "hi": [
+        -48,
+        49,
+        8
+      ]
+    },
+    {
+      "id": "P4 AR",
+      "type": "Voilure",
+      "lo": [
+        -42,
+        -33,
+        8
+      ],
+      "hi": [
+        -30,
+        6,
+        8
+      ]
+    },
+    {
+      "id": "P4 AV",
+      "type": "Voilure",
+      "lo": [
+        -42,
+        10,
+        8
+      ],
+      "hi": [
+        -30,
+        49,
+        8
+      ]
+    },
+    {
+      "id": "S4 AR",
+      "type": "Voilure",
+      "lo": [
+        30,
+        -33,
+        8
+      ],
+      "hi": [
+        42,
+        6,
+        8
+      ]
+    },
+    {
+      "id": "S4 AV",
+      "type": "Voilure",
+      "lo": [
+        30,
+        10,
+        8
+      ],
+      "hi": [
+        42,
+        49,
+        8
+      ]
+    },
+    {
+      "id": "S6 AR",
+      "type": "Voilure",
+      "lo": [
+        48,
+        -33,
+        8
+      ],
+      "hi": [
+        60,
+        6,
+        8
+      ]
+    },
+    {
+      "id": "S6 AV",
+      "type": "Voilure",
+      "lo": [
+        48,
+        10,
+        8
+      ],
+      "hi": [
+        60,
+        49,
+        8
+      ]
+    },
+    {
+      "id": "PZV",
+      "type": "Solaire russe",
+      "lo": [
+        -16,
+        -32,
+        0
+      ],
+      "hi": [
+        -3,
+        -29,
+        0
+      ]
+    },
+    {
+      "id": "SZV",
+      "type": "Solaire russe",
+      "lo": [
+        3,
+        -32,
+        0
+      ],
+      "hi": [
+        16,
+        -29,
+        0
+      ]
+    },
+    {
+      "id": "PNA",
+      "type": "Solaire russe",
+      "lo": [
+        -14,
+        -25,
+        -12
+      ],
+      "hi": [
+        -3,
+        -22,
+        -12
+      ]
+    },
+    {
+      "id": "SNA",
+      "type": "Solaire russe",
+      "lo": [
+        3,
+        -25,
+        -12
+      ],
+      "hi": [
+        14,
+        -22,
+        -12
+      ]
+    },
+    {
+      "id": "EF",
+      "type": "Plateforme de Kibō",
+      "lo": [
+        -27,
+        14,
+        -1
+      ],
+      "hi": [
+        -16,
+        22,
+        0
+      ]
+    },
+    {
+      "id": "MBS",
+      "type": "Transporteur",
+      "lo": [
+        2,
+        7,
+        10
+      ],
+      "hi": [
+        5,
+        9,
+        10
+      ]
+    },
+    {
+      "id": "AMS",
+      "type": "Spectromètre",
+      "lo": [
+        12,
+        7,
+        10
+      ],
+      "hi": [
+        15,
+        9,
+        12
+      ]
+    },
+    {
+      "id": "PELC1",
+      "type": "Porte-charge",
+      "lo": [
+        -19,
+        10,
+        7
+      ],
+      "hi": [
+        -16,
+        13,
+        8
+      ]
+    },
+    {
+      "id": "PELC2",
+      "type": "Porte-charge",
+      "lo": [
+        -27,
+        10,
+        7
+      ],
+      "hi": [
+        -24,
+        13,
+        8
+      ]
+    },
+    {
+      "id": "SELC1",
+      "type": "Porte-charge",
+      "lo": [
+        16,
+        10,
+        7
+      ],
+      "hi": [
+        19,
+        13,
+        8
+      ]
+    },
+    {
+      "id": "SELC2",
+      "type": "Porte-charge",
+      "lo": [
+        24,
+        10,
+        7
+      ],
+      "hi": [
+        27,
+        13,
+        8
+      ]
+    },
+    {
+      "id": "A1",
+      "type": "Accostage F",
+      "lo": [
+        0,
+        27,
+        0
+      ],
+      "hi": [
+        0,
+        27,
+        0
+      ]
+    },
+    {
+      "id": "A2",
+      "type": "Accostage Z",
+      "lo": [
+        0,
+        18,
+        8
+      ],
+      "hi": [
+        0,
+        18,
+        8
+      ]
+    },
+    {
+      "id": "A3",
+      "type": "Accostage H",
+      "lo": [
+        0,
+        18,
+        -3
+      ],
+      "hi": [
+        0,
+        18,
+        -3
+      ]
+    },
+    {
+      "id": "A4",
+      "type": "Accostage U",
+      "lo": [
+        0,
+        0,
+        -3
+      ],
+      "hi": [
+        0,
+        0,
+        -3
+      ]
+    },
+    {
+      "id": "A5",
+      "type": "Accostage R",
+      "lo": [
+        0,
+        -9,
+        -10
+      ],
+      "hi": [
+        0,
+        -9,
+        -10
+      ]
+    },
+    {
+      "id": "A6",
+      "type": "Accostage W",
+      "lo": [
+        0,
+        -36,
+        0
+      ],
+      "hi": [
+        0,
+        -36,
+        0
+      ]
+    },
+    {
+      "id": "A7",
+      "type": "Accostage O",
+      "lo": [
+        0,
+        -23,
+        8
+      ],
+      "hi": [
+        0,
+        -23,
+        8
+      ]
+    },
+    {
+      "id": "A8",
+      "type": "Accostage J",
+      "lo": [
+        0,
+        -23,
+        -23
+      ],
+      "hi": [
+        0,
+        -23,
+        -23
+      ]
+    }
+  ],
+  "bras": {
+    "Canadarm2": [
+      [
+        3,
+        8,
+        11
+      ],
+      [
+        3,
+        8,
+        15
+      ],
+      [
+        3,
+        17,
+        15
+      ],
+      [
+        8,
+        17,
+        15
+      ],
+      [
+        8,
+        17,
+        14
+      ]
+    ],
+    "JEMRMS": [
+      [
+        -14,
+        18,
+        3
+      ],
+      [
+        -14,
+        18,
+        5
+      ],
+      [
+        -22,
+        18,
+        5
+      ],
+      [
+        -22,
+        18,
+        4
+      ]
+    ],
+    "ERA": [
+      [
+        3,
+        -23,
+        -5
+      ],
+      [
+        6,
+        -23,
+        -5
+      ],
+      [
+        6,
+        -19,
+        -5
+      ],
+      [
+        6,
+        -19,
+        -10
+      ]
+    ]
+  },
+  "panneaux": [
+    [
+      -60,
+      -33,
+      8,
+      2,
+      4,
+      "P6 AR"
+    ],
+    [
+      -60,
+      -29,
+      8,
+      2,
+      4,
+      "P6 AR"
+    ],
+    [
+      -60,
+      -25,
+      8,
+      2,
+      4,
+      "P6 AR"
+    ],
+    [
+      -60,
+      -21,
+      8,
+      2,
+      4,
+      "P6 AR"
+    ],
+    [
+      -60,
+      -17,
+      8,
+      2,
+      4,
+      "P6 AR"
+    ],
+    [
+      -60,
+      -13,
+      8,
+      2,
+      4,
+      "P6 AR"
+    ],
+    [
+      -60,
+      -9,
+      8,
+      2,
+      4,
+      "P6 AR"
+    ],
+    [
+      -60,
+      -5,
+      8,
+      2,
+      4,
+      "P6 AR"
+    ],
+    [
+      -60,
+      -1,
+      8,
+      2,
+      4,
+      "P6 AR"
+    ],
+    [
+      -60,
+      3,
+      8,
+      2,
+      4,
+      "P6 AR"
+    ],
+    [
+      -58,
+      -33,
+      8,
+      2,
+      4,
+      "P6 AR"
+    ],
+    [
+      -58,
+      -29,
+      8,
+      2,
+      4,
+      "P6 AR"
+    ],
+    [
+      -58,
+      -25,
+      8,
+      2,
+      4,
+      "P6 AR"
+    ],
+    [
+      -58,
+      -21,
+      8,
+      2,
+      4,
+      "P6 AR"
+    ],
+    [
+      -58,
+      -17,
+      8,
+      2,
+      4,
+      "P6 AR"
+    ],
+    [
+      -58,
+      -13,
+      8,
+      2,
+      4,
+      "P6 AR"
+    ],
+    [
+      -58,
+      -9,
+      8,
+      2,
+      4,
+      "P6 AR"
+    ],
+    [
+      -58,
+      -5,
+      8,
+      2,
+      4,
+      "P6 AR"
+    ],
+    [
+      -58,
+      -1,
+      8,
+      2,
+      4,
+      "P6 AR"
+    ],
+    [
+      -58,
+      3,
+      8,
+      2,
+      4,
+      "P6 AR"
+    ],
+    [
+      -56,
+      -33,
+      8,
+      2,
+      4,
+      "P6 AR"
+    ],
+    [
+      -56,
+      -29,
+      8,
+      2,
+      4,
+      "P6 AR"
+    ],
+    [
+      -56,
+      -25,
+      8,
+      2,
+      4,
+      "P6 AR"
+    ],
+    [
+      -56,
+      -21,
+      8,
+      2,
+      4,
+      "P6 AR"
+    ],
+    [
+      -56,
+      -17,
+      8,
+      2,
+      4,
+      "P6 AR"
+    ],
+    [
+      -56,
+      -13,
+      8,
+      2,
+      4,
+      "P6 AR"
+    ],
+    [
+      -56,
+      -9,
+      8,
+      2,
+      4,
+      "P6 AR"
+    ],
+    [
+      -56,
+      -5,
+      8,
+      2,
+      4,
+      "P6 AR"
+    ],
+    [
+      -56,
+      -1,
+      8,
+      2,
+      4,
+      "P6 AR"
+    ],
+    [
+      -56,
+      3,
+      8,
+      2,
+      4,
+      "P6 AR"
+    ],
+    [
+      -53,
+      -33,
+      8,
+      2,
+      4,
+      "P6 AR"
+    ],
+    [
+      -53,
+      -29,
+      8,
+      2,
+      4,
+      "P6 AR"
+    ],
+    [
+      -53,
+      -25,
+      8,
+      2,
+      4,
+      "P6 AR"
+    ],
+    [
+      -53,
+      -21,
+      8,
+      2,
+      4,
+      "P6 AR"
+    ],
+    [
+      -53,
+      -17,
+      8,
+      2,
+      4,
+      "P6 AR"
+    ],
+    [
+      -53,
+      -13,
+      8,
+      2,
+      4,
+      "P6 AR"
+    ],
+    [
+      -53,
+      -9,
+      8,
+      2,
+      4,
+      "P6 AR"
+    ],
+    [
+      -53,
+      -5,
+      8,
+      2,
+      4,
+      "P6 AR"
+    ],
+    [
+      -53,
+      -1,
+      8,
+      2,
+      4,
+      "P6 AR"
+    ],
+    [
+      -53,
+      3,
+      8,
+      2,
+      4,
+      "P6 AR"
+    ],
+    [
+      -51,
+      -33,
+      8,
+      2,
+      4,
+      "P6 AR"
+    ],
+    [
+      -51,
+      -29,
+      8,
+      2,
+      4,
+      "P6 AR"
+    ],
+    [
+      -51,
+      -25,
+      8,
+      2,
+      4,
+      "P6 AR"
+    ],
+    [
+      -51,
+      -21,
+      8,
+      2,
+      4,
+      "P6 AR"
+    ],
+    [
+      -51,
+      -17,
+      8,
+      2,
+      4,
+      "P6 AR"
+    ],
+    [
+      -51,
+      -13,
+      8,
+      2,
+      4,
+      "P6 AR"
+    ],
+    [
+      -51,
+      -9,
+      8,
+      2,
+      4,
+      "P6 AR"
+    ],
+    [
+      -51,
+      -5,
+      8,
+      2,
+      4,
+      "P6 AR"
+    ],
+    [
+      -51,
+      -1,
+      8,
+      2,
+      4,
+      "P6 AR"
+    ],
+    [
+      -51,
+      3,
+      8,
+      2,
+      4,
+      "P6 AR"
+    ],
+    [
+      -49,
+      -33,
+      8,
+      2,
+      4,
+      "P6 AR"
+    ],
+    [
+      -49,
+      -29,
+      8,
+      2,
+      4,
+      "P6 AR"
+    ],
+    [
+      -49,
+      -25,
+      8,
+      2,
+      4,
+      "P6 AR"
+    ],
+    [
+      -49,
+      -21,
+      8,
+      2,
+      4,
+      "P6 AR"
+    ],
+    [
+      -49,
+      -17,
+      8,
+      2,
+      4,
+      "P6 AR"
+    ],
+    [
+      -49,
+      -13,
+      8,
+      2,
+      4,
+      "P6 AR"
+    ],
+    [
+      -49,
+      -9,
+      8,
+      2,
+      4,
+      "P6 AR"
+    ],
+    [
+      -49,
+      -5,
+      8,
+      2,
+      4,
+      "P6 AR"
+    ],
+    [
+      -49,
+      -1,
+      8,
+      2,
+      4,
+      "P6 AR"
+    ],
+    [
+      -49,
+      3,
+      8,
+      2,
+      4,
+      "P6 AR"
+    ],
+    [
+      -60,
+      10,
+      8,
+      2,
+      4,
+      "P6 AV"
+    ],
+    [
+      -60,
+      14,
+      8,
+      2,
+      4,
+      "P6 AV"
+    ],
+    [
+      -60,
+      18,
+      8,
+      2,
+      4,
+      "P6 AV"
+    ],
+    [
+      -60,
+      22,
+      8,
+      2,
+      4,
+      "P6 AV"
+    ],
+    [
+      -60,
+      26,
+      8,
+      2,
+      4,
+      "P6 AV"
+    ],
+    [
+      -60,
+      30,
+      8,
+      2,
+      4,
+      "P6 AV"
+    ],
+    [
+      -60,
+      34,
+      8,
+      2,
+      4,
+      "P6 AV"
+    ],
+    [
+      -60,
+      38,
+      8,
+      2,
+      4,
+      "P6 AV"
+    ],
+    [
+      -60,
+      42,
+      8,
+      2,
+      4,
+      "P6 AV"
+    ],
+    [
+      -60,
+      46,
+      8,
+      2,
+      4,
+      "P6 AV"
+    ],
+    [
+      -58,
+      10,
+      8,
+      2,
+      4,
+      "P6 AV"
+    ],
+    [
+      -58,
+      14,
+      8,
+      2,
+      4,
+      "P6 AV"
+    ],
+    [
+      -58,
+      18,
+      8,
+      2,
+      4,
+      "P6 AV"
+    ],
+    [
+      -58,
+      22,
+      8,
+      2,
+      4,
+      "P6 AV"
+    ],
+    [
+      -58,
+      26,
+      8,
+      2,
+      4,
+      "P6 AV"
+    ],
+    [
+      -58,
+      30,
+      8,
+      2,
+      4,
+      "P6 AV"
+    ],
+    [
+      -58,
+      34,
+      8,
+      2,
+      4,
+      "P6 AV"
+    ],
+    [
+      -58,
+      38,
+      8,
+      2,
+      4,
+      "P6 AV"
+    ],
+    [
+      -58,
+      42,
+      8,
+      2,
+      4,
+      "P6 AV"
+    ],
+    [
+      -58,
+      46,
+      8,
+      2,
+      4,
+      "P6 AV"
+    ],
+    [
+      -56,
+      10,
+      8,
+      2,
+      4,
+      "P6 AV"
+    ],
+    [
+      -56,
+      14,
+      8,
+      2,
+      4,
+      "P6 AV"
+    ],
+    [
+      -56,
+      18,
+      8,
+      2,
+      4,
+      "P6 AV"
+    ],
+    [
+      -56,
+      22,
+      8,
+      2,
+      4,
+      "P6 AV"
+    ],
+    [
+      -56,
+      26,
+      8,
+      2,
+      4,
+      "P6 AV"
+    ],
+    [
+      -56,
+      30,
+      8,
+      2,
+      4,
+      "P6 AV"
+    ],
+    [
+      -56,
+      34,
+      8,
+      2,
+      4,
+      "P6 AV"
+    ],
+    [
+      -56,
+      38,
+      8,
+      2,
+      4,
+      "P6 AV"
+    ],
+    [
+      -56,
+      42,
+      8,
+      2,
+      4,
+      "P6 AV"
+    ],
+    [
+      -56,
+      46,
+      8,
+      2,
+      4,
+      "P6 AV"
+    ],
+    [
+      -53,
+      10,
+      8,
+      2,
+      4,
+      "P6 AV"
+    ],
+    [
+      -53,
+      14,
+      8,
+      2,
+      4,
+      "P6 AV"
+    ],
+    [
+      -53,
+      18,
+      8,
+      2,
+      4,
+      "P6 AV"
+    ],
+    [
+      -53,
+      22,
+      8,
+      2,
+      4,
+      "P6 AV"
+    ],
+    [
+      -53,
+      26,
+      8,
+      2,
+      4,
+      "P6 AV"
+    ],
+    [
+      -53,
+      30,
+      8,
+      2,
+      4,
+      "P6 AV"
+    ],
+    [
+      -53,
+      34,
+      8,
+      2,
+      4,
+      "P6 AV"
+    ],
+    [
+      -53,
+      38,
+      8,
+      2,
+      4,
+      "P6 AV"
+    ],
+    [
+      -53,
+      42,
+      8,
+      2,
+      4,
+      "P6 AV"
+    ],
+    [
+      -53,
+      46,
+      8,
+      2,
+      4,
+      "P6 AV"
+    ],
+    [
+      -51,
+      10,
+      8,
+      2,
+      4,
+      "P6 AV"
+    ],
+    [
+      -51,
+      14,
+      8,
+      2,
+      4,
+      "P6 AV"
+    ],
+    [
+      -51,
+      18,
+      8,
+      2,
+      4,
+      "P6 AV"
+    ],
+    [
+      -51,
+      22,
+      8,
+      2,
+      4,
+      "P6 AV"
+    ],
+    [
+      -51,
+      26,
+      8,
+      2,
+      4,
+      "P6 AV"
+    ],
+    [
+      -51,
+      30,
+      8,
+      2,
+      4,
+      "P6 AV"
+    ],
+    [
+      -51,
+      34,
+      8,
+      2,
+      4,
+      "P6 AV"
+    ],
+    [
+      -51,
+      38,
+      8,
+      2,
+      4,
+      "P6 AV"
+    ],
+    [
+      -51,
+      42,
+      8,
+      2,
+      4,
+      "P6 AV"
+    ],
+    [
+      -51,
+      46,
+      8,
+      2,
+      4,
+      "P6 AV"
+    ],
+    [
+      -49,
+      10,
+      8,
+      2,
+      4,
+      "P6 AV"
+    ],
+    [
+      -49,
+      14,
+      8,
+      2,
+      4,
+      "P6 AV"
+    ],
+    [
+      -49,
+      18,
+      8,
+      2,
+      4,
+      "P6 AV"
+    ],
+    [
+      -49,
+      22,
+      8,
+      2,
+      4,
+      "P6 AV"
+    ],
+    [
+      -49,
+      26,
+      8,
+      2,
+      4,
+      "P6 AV"
+    ],
+    [
+      -49,
+      30,
+      8,
+      2,
+      4,
+      "P6 AV"
+    ],
+    [
+      -49,
+      34,
+      8,
+      2,
+      4,
+      "P6 AV"
+    ],
+    [
+      -49,
+      38,
+      8,
+      2,
+      4,
+      "P6 AV"
+    ],
+    [
+      -49,
+      42,
+      8,
+      2,
+      4,
+      "P6 AV"
+    ],
+    [
+      -49,
+      46,
+      8,
+      2,
+      4,
+      "P6 AV"
+    ],
+    [
+      -42,
+      -33,
+      8,
+      2,
+      4,
+      "P4 AR"
+    ],
+    [
+      -42,
+      -29,
+      8,
+      2,
+      4,
+      "P4 AR"
+    ],
+    [
+      -42,
+      -25,
+      8,
+      2,
+      4,
+      "P4 AR"
+    ],
+    [
+      -42,
+      -21,
+      8,
+      2,
+      4,
+      "P4 AR"
+    ],
+    [
+      -42,
+      -17,
+      8,
+      2,
+      4,
+      "P4 AR"
+    ],
+    [
+      -42,
+      -13,
+      8,
+      2,
+      4,
+      "P4 AR"
+    ],
+    [
+      -42,
+      -9,
+      8,
+      2,
+      4,
+      "P4 AR"
+    ],
+    [
+      -42,
+      -5,
+      8,
+      2,
+      4,
+      "P4 AR"
+    ],
+    [
+      -42,
+      -1,
+      8,
+      2,
+      4,
+      "P4 AR"
+    ],
+    [
+      -42,
+      3,
+      8,
+      2,
+      4,
+      "P4 AR"
+    ],
+    [
+      -40,
+      -33,
+      8,
+      2,
+      4,
+      "P4 AR"
+    ],
+    [
+      -40,
+      -29,
+      8,
+      2,
+      4,
+      "P4 AR"
+    ],
+    [
+      -40,
+      -25,
+      8,
+      2,
+      4,
+      "P4 AR"
+    ],
+    [
+      -40,
+      -21,
+      8,
+      2,
+      4,
+      "P4 AR"
+    ],
+    [
+      -40,
+      -17,
+      8,
+      2,
+      4,
+      "P4 AR"
+    ],
+    [
+      -40,
+      -13,
+      8,
+      2,
+      4,
+      "P4 AR"
+    ],
+    [
+      -40,
+      -9,
+      8,
+      2,
+      4,
+      "P4 AR"
+    ],
+    [
+      -40,
+      -5,
+      8,
+      2,
+      4,
+      "P4 AR"
+    ],
+    [
+      -40,
+      -1,
+      8,
+      2,
+      4,
+      "P4 AR"
+    ],
+    [
+      -40,
+      3,
+      8,
+      2,
+      4,
+      "P4 AR"
+    ],
+    [
+      -38,
+      -33,
+      8,
+      2,
+      4,
+      "P4 AR"
+    ],
+    [
+      -38,
+      -29,
+      8,
+      2,
+      4,
+      "P4 AR"
+    ],
+    [
+      -38,
+      -25,
+      8,
+      2,
+      4,
+      "P4 AR"
+    ],
+    [
+      -38,
+      -21,
+      8,
+      2,
+      4,
+      "P4 AR"
+    ],
+    [
+      -38,
+      -17,
+      8,
+      2,
+      4,
+      "P4 AR"
+    ],
+    [
+      -38,
+      -13,
+      8,
+      2,
+      4,
+      "P4 AR"
+    ],
+    [
+      -38,
+      -9,
+      8,
+      2,
+      4,
+      "P4 AR"
+    ],
+    [
+      -38,
+      -5,
+      8,
+      2,
+      4,
+      "P4 AR"
+    ],
+    [
+      -38,
+      -1,
+      8,
+      2,
+      4,
+      "P4 AR"
+    ],
+    [
+      -38,
+      3,
+      8,
+      2,
+      4,
+      "P4 AR"
+    ],
+    [
+      -35,
+      -33,
+      8,
+      2,
+      4,
+      "P4 AR"
+    ],
+    [
+      -35,
+      -29,
+      8,
+      2,
+      4,
+      "P4 AR"
+    ],
+    [
+      -35,
+      -25,
+      8,
+      2,
+      4,
+      "P4 AR"
+    ],
+    [
+      -35,
+      -21,
+      8,
+      2,
+      4,
+      "P4 AR"
+    ],
+    [
+      -35,
+      -17,
+      8,
+      2,
+      4,
+      "P4 AR"
+    ],
+    [
+      -35,
+      -13,
+      8,
+      2,
+      4,
+      "P4 AR"
+    ],
+    [
+      -35,
+      -9,
+      8,
+      2,
+      4,
+      "P4 AR"
+    ],
+    [
+      -35,
+      -5,
+      8,
+      2,
+      4,
+      "P4 AR"
+    ],
+    [
+      -35,
+      -1,
+      8,
+      2,
+      4,
+      "P4 AR"
+    ],
+    [
+      -35,
+      3,
+      8,
+      2,
+      4,
+      "P4 AR"
+    ],
+    [
+      -33,
+      -33,
+      8,
+      2,
+      4,
+      "P4 AR"
+    ],
+    [
+      -33,
+      -29,
+      8,
+      2,
+      4,
+      "P4 AR"
+    ],
+    [
+      -33,
+      -25,
+      8,
+      2,
+      4,
+      "P4 AR"
+    ],
+    [
+      -33,
+      -21,
+      8,
+      2,
+      4,
+      "P4 AR"
+    ],
+    [
+      -33,
+      -17,
+      8,
+      2,
+      4,
+      "P4 AR"
+    ],
+    [
+      -33,
+      -13,
+      8,
+      2,
+      4,
+      "P4 AR"
+    ],
+    [
+      -33,
+      -9,
+      8,
+      2,
+      4,
+      "P4 AR"
+    ],
+    [
+      -33,
+      -5,
+      8,
+      2,
+      4,
+      "P4 AR"
+    ],
+    [
+      -33,
+      -1,
+      8,
+      2,
+      4,
+      "P4 AR"
+    ],
+    [
+      -33,
+      3,
+      8,
+      2,
+      4,
+      "P4 AR"
+    ],
+    [
+      -31,
+      -33,
+      8,
+      2,
+      4,
+      "P4 AR"
+    ],
+    [
+      -31,
+      -29,
+      8,
+      2,
+      4,
+      "P4 AR"
+    ],
+    [
+      -31,
+      -25,
+      8,
+      2,
+      4,
+      "P4 AR"
+    ],
+    [
+      -31,
+      -21,
+      8,
+      2,
+      4,
+      "P4 AR"
+    ],
+    [
+      -31,
+      -17,
+      8,
+      2,
+      4,
+      "P4 AR"
+    ],
+    [
+      -31,
+      -13,
+      8,
+      2,
+      4,
+      "P4 AR"
+    ],
+    [
+      -31,
+      -9,
+      8,
+      2,
+      4,
+      "P4 AR"
+    ],
+    [
+      -31,
+      -5,
+      8,
+      2,
+      4,
+      "P4 AR"
+    ],
+    [
+      -31,
+      -1,
+      8,
+      2,
+      4,
+      "P4 AR"
+    ],
+    [
+      -31,
+      3,
+      8,
+      2,
+      4,
+      "P4 AR"
+    ],
+    [
+      -42,
+      10,
+      8,
+      2,
+      4,
+      "P4 AV"
+    ],
+    [
+      -42,
+      14,
+      8,
+      2,
+      4,
+      "P4 AV"
+    ],
+    [
+      -42,
+      18,
+      8,
+      2,
+      4,
+      "P4 AV"
+    ],
+    [
+      -42,
+      22,
+      8,
+      2,
+      4,
+      "P4 AV"
+    ],
+    [
+      -42,
+      26,
+      8,
+      2,
+      4,
+      "P4 AV"
+    ],
+    [
+      -42,
+      30,
+      8,
+      2,
+      4,
+      "P4 AV"
+    ],
+    [
+      -42,
+      34,
+      8,
+      2,
+      4,
+      "P4 AV"
+    ],
+    [
+      -42,
+      38,
+      8,
+      2,
+      4,
+      "P4 AV"
+    ],
+    [
+      -42,
+      42,
+      8,
+      2,
+      4,
+      "P4 AV"
+    ],
+    [
+      -42,
+      46,
+      8,
+      2,
+      4,
+      "P4 AV"
+    ],
+    [
+      -40,
+      10,
+      8,
+      2,
+      4,
+      "P4 AV"
+    ],
+    [
+      -40,
+      14,
+      8,
+      2,
+      4,
+      "P4 AV"
+    ],
+    [
+      -40,
+      18,
+      8,
+      2,
+      4,
+      "P4 AV"
+    ],
+    [
+      -40,
+      22,
+      8,
+      2,
+      4,
+      "P4 AV"
+    ],
+    [
+      -40,
+      26,
+      8,
+      2,
+      4,
+      "P4 AV"
+    ],
+    [
+      -40,
+      30,
+      8,
+      2,
+      4,
+      "P4 AV"
+    ],
+    [
+      -40,
+      34,
+      8,
+      2,
+      4,
+      "P4 AV"
+    ],
+    [
+      -40,
+      38,
+      8,
+      2,
+      4,
+      "P4 AV"
+    ],
+    [
+      -40,
+      42,
+      8,
+      2,
+      4,
+      "P4 AV"
+    ],
+    [
+      -40,
+      46,
+      8,
+      2,
+      4,
+      "P4 AV"
+    ],
+    [
+      -38,
+      10,
+      8,
+      2,
+      4,
+      "P4 AV"
+    ],
+    [
+      -38,
+      14,
+      8,
+      2,
+      4,
+      "P4 AV"
+    ],
+    [
+      -38,
+      18,
+      8,
+      2,
+      4,
+      "P4 AV"
+    ],
+    [
+      -38,
+      22,
+      8,
+      2,
+      4,
+      "P4 AV"
+    ],
+    [
+      -38,
+      26,
+      8,
+      2,
+      4,
+      "P4 AV"
+    ],
+    [
+      -38,
+      30,
+      8,
+      2,
+      4,
+      "P4 AV"
+    ],
+    [
+      -38,
+      34,
+      8,
+      2,
+      4,
+      "P4 AV"
+    ],
+    [
+      -38,
+      38,
+      8,
+      2,
+      4,
+      "P4 AV"
+    ],
+    [
+      -38,
+      42,
+      8,
+      2,
+      4,
+      "P4 AV"
+    ],
+    [
+      -38,
+      46,
+      8,
+      2,
+      4,
+      "P4 AV"
+    ],
+    [
+      -35,
+      10,
+      8,
+      2,
+      4,
+      "P4 AV"
+    ],
+    [
+      -35,
+      14,
+      8,
+      2,
+      4,
+      "P4 AV"
+    ],
+    [
+      -35,
+      18,
+      8,
+      2,
+      4,
+      "P4 AV"
+    ],
+    [
+      -35,
+      22,
+      8,
+      2,
+      4,
+      "P4 AV"
+    ],
+    [
+      -35,
+      26,
+      8,
+      2,
+      4,
+      "P4 AV"
+    ],
+    [
+      -35,
+      30,
+      8,
+      2,
+      4,
+      "P4 AV"
+    ],
+    [
+      -35,
+      34,
+      8,
+      2,
+      4,
+      "P4 AV"
+    ],
+    [
+      -35,
+      38,
+      8,
+      2,
+      4,
+      "P4 AV"
+    ],
+    [
+      -35,
+      42,
+      8,
+      2,
+      4,
+      "P4 AV"
+    ],
+    [
+      -35,
+      46,
+      8,
+      2,
+      4,
+      "P4 AV"
+    ],
+    [
+      -33,
+      10,
+      8,
+      2,
+      4,
+      "P4 AV"
+    ],
+    [
+      -33,
+      14,
+      8,
+      2,
+      4,
+      "P4 AV"
+    ],
+    [
+      -33,
+      18,
+      8,
+      2,
+      4,
+      "P4 AV"
+    ],
+    [
+      -33,
+      22,
+      8,
+      2,
+      4,
+      "P4 AV"
+    ],
+    [
+      -33,
+      26,
+      8,
+      2,
+      4,
+      "P4 AV"
+    ],
+    [
+      -33,
+      30,
+      8,
+      2,
+      4,
+      "P4 AV"
+    ],
+    [
+      -33,
+      34,
+      8,
+      2,
+      4,
+      "P4 AV"
+    ],
+    [
+      -33,
+      38,
+      8,
+      2,
+      4,
+      "P4 AV"
+    ],
+    [
+      -33,
+      42,
+      8,
+      2,
+      4,
+      "P4 AV"
+    ],
+    [
+      -33,
+      46,
+      8,
+      2,
+      4,
+      "P4 AV"
+    ],
+    [
+      -31,
+      10,
+      8,
+      2,
+      4,
+      "P4 AV"
+    ],
+    [
+      -31,
+      14,
+      8,
+      2,
+      4,
+      "P4 AV"
+    ],
+    [
+      -31,
+      18,
+      8,
+      2,
+      4,
+      "P4 AV"
+    ],
+    [
+      -31,
+      22,
+      8,
+      2,
+      4,
+      "P4 AV"
+    ],
+    [
+      -31,
+      26,
+      8,
+      2,
+      4,
+      "P4 AV"
+    ],
+    [
+      -31,
+      30,
+      8,
+      2,
+      4,
+      "P4 AV"
+    ],
+    [
+      -31,
+      34,
+      8,
+      2,
+      4,
+      "P4 AV"
+    ],
+    [
+      -31,
+      38,
+      8,
+      2,
+      4,
+      "P4 AV"
+    ],
+    [
+      -31,
+      42,
+      8,
+      2,
+      4,
+      "P4 AV"
+    ],
+    [
+      -31,
+      46,
+      8,
+      2,
+      4,
+      "P4 AV"
+    ],
+    [
+      30,
+      -33,
+      8,
+      2,
+      4,
+      "S4 AR"
+    ],
+    [
+      30,
+      -29,
+      8,
+      2,
+      4,
+      "S4 AR"
+    ],
+    [
+      30,
+      -25,
+      8,
+      2,
+      4,
+      "S4 AR"
+    ],
+    [
+      30,
+      -21,
+      8,
+      2,
+      4,
+      "S4 AR"
+    ],
+    [
+      30,
+      -17,
+      8,
+      2,
+      4,
+      "S4 AR"
+    ],
+    [
+      30,
+      -13,
+      8,
+      2,
+      4,
+      "S4 AR"
+    ],
+    [
+      30,
+      -9,
+      8,
+      2,
+      4,
+      "S4 AR"
+    ],
+    [
+      30,
+      -5,
+      8,
+      2,
+      4,
+      "S4 AR"
+    ],
+    [
+      30,
+      -1,
+      8,
+      2,
+      4,
+      "S4 AR"
+    ],
+    [
+      30,
+      3,
+      8,
+      2,
+      4,
+      "S4 AR"
+    ],
+    [
+      32,
+      -33,
+      8,
+      2,
+      4,
+      "S4 AR"
+    ],
+    [
+      32,
+      -29,
+      8,
+      2,
+      4,
+      "S4 AR"
+    ],
+    [
+      32,
+      -25,
+      8,
+      2,
+      4,
+      "S4 AR"
+    ],
+    [
+      32,
+      -21,
+      8,
+      2,
+      4,
+      "S4 AR"
+    ],
+    [
+      32,
+      -17,
+      8,
+      2,
+      4,
+      "S4 AR"
+    ],
+    [
+      32,
+      -13,
+      8,
+      2,
+      4,
+      "S4 AR"
+    ],
+    [
+      32,
+      -9,
+      8,
+      2,
+      4,
+      "S4 AR"
+    ],
+    [
+      32,
+      -5,
+      8,
+      2,
+      4,
+      "S4 AR"
+    ],
+    [
+      32,
+      -1,
+      8,
+      2,
+      4,
+      "S4 AR"
+    ],
+    [
+      32,
+      3,
+      8,
+      2,
+      4,
+      "S4 AR"
+    ],
+    [
+      34,
+      -33,
+      8,
+      2,
+      4,
+      "S4 AR"
+    ],
+    [
+      34,
+      -29,
+      8,
+      2,
+      4,
+      "S4 AR"
+    ],
+    [
+      34,
+      -25,
+      8,
+      2,
+      4,
+      "S4 AR"
+    ],
+    [
+      34,
+      -21,
+      8,
+      2,
+      4,
+      "S4 AR"
+    ],
+    [
+      34,
+      -17,
+      8,
+      2,
+      4,
+      "S4 AR"
+    ],
+    [
+      34,
+      -13,
+      8,
+      2,
+      4,
+      "S4 AR"
+    ],
+    [
+      34,
+      -9,
+      8,
+      2,
+      4,
+      "S4 AR"
+    ],
+    [
+      34,
+      -5,
+      8,
+      2,
+      4,
+      "S4 AR"
+    ],
+    [
+      34,
+      -1,
+      8,
+      2,
+      4,
+      "S4 AR"
+    ],
+    [
+      34,
+      3,
+      8,
+      2,
+      4,
+      "S4 AR"
+    ],
+    [
+      37,
+      -33,
+      8,
+      2,
+      4,
+      "S4 AR"
+    ],
+    [
+      37,
+      -29,
+      8,
+      2,
+      4,
+      "S4 AR"
+    ],
+    [
+      37,
+      -25,
+      8,
+      2,
+      4,
+      "S4 AR"
+    ],
+    [
+      37,
+      -21,
+      8,
+      2,
+      4,
+      "S4 AR"
+    ],
+    [
+      37,
+      -17,
+      8,
+      2,
+      4,
+      "S4 AR"
+    ],
+    [
+      37,
+      -13,
+      8,
+      2,
+      4,
+      "S4 AR"
+    ],
+    [
+      37,
+      -9,
+      8,
+      2,
+      4,
+      "S4 AR"
+    ],
+    [
+      37,
+      -5,
+      8,
+      2,
+      4,
+      "S4 AR"
+    ],
+    [
+      37,
+      -1,
+      8,
+      2,
+      4,
+      "S4 AR"
+    ],
+    [
+      37,
+      3,
+      8,
+      2,
+      4,
+      "S4 AR"
+    ],
+    [
+      39,
+      -33,
+      8,
+      2,
+      4,
+      "S4 AR"
+    ],
+    [
+      39,
+      -29,
+      8,
+      2,
+      4,
+      "S4 AR"
+    ],
+    [
+      39,
+      -25,
+      8,
+      2,
+      4,
+      "S4 AR"
+    ],
+    [
+      39,
+      -21,
+      8,
+      2,
+      4,
+      "S4 AR"
+    ],
+    [
+      39,
+      -17,
+      8,
+      2,
+      4,
+      "S4 AR"
+    ],
+    [
+      39,
+      -13,
+      8,
+      2,
+      4,
+      "S4 AR"
+    ],
+    [
+      39,
+      -9,
+      8,
+      2,
+      4,
+      "S4 AR"
+    ],
+    [
+      39,
+      -5,
+      8,
+      2,
+      4,
+      "S4 AR"
+    ],
+    [
+      39,
+      -1,
+      8,
+      2,
+      4,
+      "S4 AR"
+    ],
+    [
+      39,
+      3,
+      8,
+      2,
+      4,
+      "S4 AR"
+    ],
+    [
+      41,
+      -33,
+      8,
+      2,
+      4,
+      "S4 AR"
+    ],
+    [
+      41,
+      -29,
+      8,
+      2,
+      4,
+      "S4 AR"
+    ],
+    [
+      41,
+      -25,
+      8,
+      2,
+      4,
+      "S4 AR"
+    ],
+    [
+      41,
+      -21,
+      8,
+      2,
+      4,
+      "S4 AR"
+    ],
+    [
+      41,
+      -17,
+      8,
+      2,
+      4,
+      "S4 AR"
+    ],
+    [
+      41,
+      -13,
+      8,
+      2,
+      4,
+      "S4 AR"
+    ],
+    [
+      41,
+      -9,
+      8,
+      2,
+      4,
+      "S4 AR"
+    ],
+    [
+      41,
+      -5,
+      8,
+      2,
+      4,
+      "S4 AR"
+    ],
+    [
+      41,
+      -1,
+      8,
+      2,
+      4,
+      "S4 AR"
+    ],
+    [
+      41,
+      3,
+      8,
+      2,
+      4,
+      "S4 AR"
+    ],
+    [
+      30,
+      10,
+      8,
+      2,
+      4,
+      "S4 AV"
+    ],
+    [
+      30,
+      14,
+      8,
+      2,
+      4,
+      "S4 AV"
+    ],
+    [
+      30,
+      18,
+      8,
+      2,
+      4,
+      "S4 AV"
+    ],
+    [
+      30,
+      22,
+      8,
+      2,
+      4,
+      "S4 AV"
+    ],
+    [
+      30,
+      26,
+      8,
+      2,
+      4,
+      "S4 AV"
+    ],
+    [
+      30,
+      30,
+      8,
+      2,
+      4,
+      "S4 AV"
+    ],
+    [
+      30,
+      34,
+      8,
+      2,
+      4,
+      "S4 AV"
+    ],
+    [
+      30,
+      38,
+      8,
+      2,
+      4,
+      "S4 AV"
+    ],
+    [
+      30,
+      42,
+      8,
+      2,
+      4,
+      "S4 AV"
+    ],
+    [
+      30,
+      46,
+      8,
+      2,
+      4,
+      "S4 AV"
+    ],
+    [
+      32,
+      10,
+      8,
+      2,
+      4,
+      "S4 AV"
+    ],
+    [
+      32,
+      14,
+      8,
+      2,
+      4,
+      "S4 AV"
+    ],
+    [
+      32,
+      18,
+      8,
+      2,
+      4,
+      "S4 AV"
+    ],
+    [
+      32,
+      22,
+      8,
+      2,
+      4,
+      "S4 AV"
+    ],
+    [
+      32,
+      26,
+      8,
+      2,
+      4,
+      "S4 AV"
+    ],
+    [
+      32,
+      30,
+      8,
+      2,
+      4,
+      "S4 AV"
+    ],
+    [
+      32,
+      34,
+      8,
+      2,
+      4,
+      "S4 AV"
+    ],
+    [
+      32,
+      38,
+      8,
+      2,
+      4,
+      "S4 AV"
+    ],
+    [
+      32,
+      42,
+      8,
+      2,
+      4,
+      "S4 AV"
+    ],
+    [
+      32,
+      46,
+      8,
+      2,
+      4,
+      "S4 AV"
+    ],
+    [
+      34,
+      10,
+      8,
+      2,
+      4,
+      "S4 AV"
+    ],
+    [
+      34,
+      14,
+      8,
+      2,
+      4,
+      "S4 AV"
+    ],
+    [
+      34,
+      18,
+      8,
+      2,
+      4,
+      "S4 AV"
+    ],
+    [
+      34,
+      22,
+      8,
+      2,
+      4,
+      "S4 AV"
+    ],
+    [
+      34,
+      26,
+      8,
+      2,
+      4,
+      "S4 AV"
+    ],
+    [
+      34,
+      30,
+      8,
+      2,
+      4,
+      "S4 AV"
+    ],
+    [
+      34,
+      34,
+      8,
+      2,
+      4,
+      "S4 AV"
+    ],
+    [
+      34,
+      38,
+      8,
+      2,
+      4,
+      "S4 AV"
+    ],
+    [
+      34,
+      42,
+      8,
+      2,
+      4,
+      "S4 AV"
+    ],
+    [
+      34,
+      46,
+      8,
+      2,
+      4,
+      "S4 AV"
+    ],
+    [
+      37,
+      10,
+      8,
+      2,
+      4,
+      "S4 AV"
+    ],
+    [
+      37,
+      14,
+      8,
+      2,
+      4,
+      "S4 AV"
+    ],
+    [
+      37,
+      18,
+      8,
+      2,
+      4,
+      "S4 AV"
+    ],
+    [
+      37,
+      22,
+      8,
+      2,
+      4,
+      "S4 AV"
+    ],
+    [
+      37,
+      26,
+      8,
+      2,
+      4,
+      "S4 AV"
+    ],
+    [
+      37,
+      30,
+      8,
+      2,
+      4,
+      "S4 AV"
+    ],
+    [
+      37,
+      34,
+      8,
+      2,
+      4,
+      "S4 AV"
+    ],
+    [
+      37,
+      38,
+      8,
+      2,
+      4,
+      "S4 AV"
+    ],
+    [
+      37,
+      42,
+      8,
+      2,
+      4,
+      "S4 AV"
+    ],
+    [
+      37,
+      46,
+      8,
+      2,
+      4,
+      "S4 AV"
+    ],
+    [
+      39,
+      10,
+      8,
+      2,
+      4,
+      "S4 AV"
+    ],
+    [
+      39,
+      14,
+      8,
+      2,
+      4,
+      "S4 AV"
+    ],
+    [
+      39,
+      18,
+      8,
+      2,
+      4,
+      "S4 AV"
+    ],
+    [
+      39,
+      22,
+      8,
+      2,
+      4,
+      "S4 AV"
+    ],
+    [
+      39,
+      26,
+      8,
+      2,
+      4,
+      "S4 AV"
+    ],
+    [
+      39,
+      30,
+      8,
+      2,
+      4,
+      "S4 AV"
+    ],
+    [
+      39,
+      34,
+      8,
+      2,
+      4,
+      "S4 AV"
+    ],
+    [
+      39,
+      38,
+      8,
+      2,
+      4,
+      "S4 AV"
+    ],
+    [
+      39,
+      42,
+      8,
+      2,
+      4,
+      "S4 AV"
+    ],
+    [
+      39,
+      46,
+      8,
+      2,
+      4,
+      "S4 AV"
+    ],
+    [
+      41,
+      10,
+      8,
+      2,
+      4,
+      "S4 AV"
+    ],
+    [
+      41,
+      14,
+      8,
+      2,
+      4,
+      "S4 AV"
+    ],
+    [
+      41,
+      18,
+      8,
+      2,
+      4,
+      "S4 AV"
+    ],
+    [
+      41,
+      22,
+      8,
+      2,
+      4,
+      "S4 AV"
+    ],
+    [
+      41,
+      26,
+      8,
+      2,
+      4,
+      "S4 AV"
+    ],
+    [
+      41,
+      30,
+      8,
+      2,
+      4,
+      "S4 AV"
+    ],
+    [
+      41,
+      34,
+      8,
+      2,
+      4,
+      "S4 AV"
+    ],
+    [
+      41,
+      38,
+      8,
+      2,
+      4,
+      "S4 AV"
+    ],
+    [
+      41,
+      42,
+      8,
+      2,
+      4,
+      "S4 AV"
+    ],
+    [
+      41,
+      46,
+      8,
+      2,
+      4,
+      "S4 AV"
+    ],
+    [
+      48,
+      -33,
+      8,
+      2,
+      4,
+      "S6 AR"
+    ],
+    [
+      48,
+      -29,
+      8,
+      2,
+      4,
+      "S6 AR"
+    ],
+    [
+      48,
+      -25,
+      8,
+      2,
+      4,
+      "S6 AR"
+    ],
+    [
+      48,
+      -21,
+      8,
+      2,
+      4,
+      "S6 AR"
+    ],
+    [
+      48,
+      -17,
+      8,
+      2,
+      4,
+      "S6 AR"
+    ],
+    [
+      48,
+      -13,
+      8,
+      2,
+      4,
+      "S6 AR"
+    ],
+    [
+      48,
+      -9,
+      8,
+      2,
+      4,
+      "S6 AR"
+    ],
+    [
+      48,
+      -5,
+      8,
+      2,
+      4,
+      "S6 AR"
+    ],
+    [
+      48,
+      -1,
+      8,
+      2,
+      4,
+      "S6 AR"
+    ],
+    [
+      48,
+      3,
+      8,
+      2,
+      4,
+      "S6 AR"
+    ],
+    [
+      50,
+      -33,
+      8,
+      2,
+      4,
+      "S6 AR"
+    ],
+    [
+      50,
+      -29,
+      8,
+      2,
+      4,
+      "S6 AR"
+    ],
+    [
+      50,
+      -25,
+      8,
+      2,
+      4,
+      "S6 AR"
+    ],
+    [
+      50,
+      -21,
+      8,
+      2,
+      4,
+      "S6 AR"
+    ],
+    [
+      50,
+      -17,
+      8,
+      2,
+      4,
+      "S6 AR"
+    ],
+    [
+      50,
+      -13,
+      8,
+      2,
+      4,
+      "S6 AR"
+    ],
+    [
+      50,
+      -9,
+      8,
+      2,
+      4,
+      "S6 AR"
+    ],
+    [
+      50,
+      -5,
+      8,
+      2,
+      4,
+      "S6 AR"
+    ],
+    [
+      50,
+      -1,
+      8,
+      2,
+      4,
+      "S6 AR"
+    ],
+    [
+      50,
+      3,
+      8,
+      2,
+      4,
+      "S6 AR"
+    ],
+    [
+      52,
+      -33,
+      8,
+      2,
+      4,
+      "S6 AR"
+    ],
+    [
+      52,
+      -29,
+      8,
+      2,
+      4,
+      "S6 AR"
+    ],
+    [
+      52,
+      -25,
+      8,
+      2,
+      4,
+      "S6 AR"
+    ],
+    [
+      52,
+      -21,
+      8,
+      2,
+      4,
+      "S6 AR"
+    ],
+    [
+      52,
+      -17,
+      8,
+      2,
+      4,
+      "S6 AR"
+    ],
+    [
+      52,
+      -13,
+      8,
+      2,
+      4,
+      "S6 AR"
+    ],
+    [
+      52,
+      -9,
+      8,
+      2,
+      4,
+      "S6 AR"
+    ],
+    [
+      52,
+      -5,
+      8,
+      2,
+      4,
+      "S6 AR"
+    ],
+    [
+      52,
+      -1,
+      8,
+      2,
+      4,
+      "S6 AR"
+    ],
+    [
+      52,
+      3,
+      8,
+      2,
+      4,
+      "S6 AR"
+    ],
+    [
+      55,
+      -33,
+      8,
+      2,
+      4,
+      "S6 AR"
+    ],
+    [
+      55,
+      -29,
+      8,
+      2,
+      4,
+      "S6 AR"
+    ],
+    [
+      55,
+      -25,
+      8,
+      2,
+      4,
+      "S6 AR"
+    ],
+    [
+      55,
+      -21,
+      8,
+      2,
+      4,
+      "S6 AR"
+    ],
+    [
+      55,
+      -17,
+      8,
+      2,
+      4,
+      "S6 AR"
+    ],
+    [
+      55,
+      -13,
+      8,
+      2,
+      4,
+      "S6 AR"
+    ],
+    [
+      55,
+      -9,
+      8,
+      2,
+      4,
+      "S6 AR"
+    ],
+    [
+      55,
+      -5,
+      8,
+      2,
+      4,
+      "S6 AR"
+    ],
+    [
+      55,
+      -1,
+      8,
+      2,
+      4,
+      "S6 AR"
+    ],
+    [
+      55,
+      3,
+      8,
+      2,
+      4,
+      "S6 AR"
+    ],
+    [
+      57,
+      -33,
+      8,
+      2,
+      4,
+      "S6 AR"
+    ],
+    [
+      57,
+      -29,
+      8,
+      2,
+      4,
+      "S6 AR"
+    ],
+    [
+      57,
+      -25,
+      8,
+      2,
+      4,
+      "S6 AR"
+    ],
+    [
+      57,
+      -21,
+      8,
+      2,
+      4,
+      "S6 AR"
+    ],
+    [
+      57,
+      -17,
+      8,
+      2,
+      4,
+      "S6 AR"
+    ],
+    [
+      57,
+      -13,
+      8,
+      2,
+      4,
+      "S6 AR"
+    ],
+    [
+      57,
+      -9,
+      8,
+      2,
+      4,
+      "S6 AR"
+    ],
+    [
+      57,
+      -5,
+      8,
+      2,
+      4,
+      "S6 AR"
+    ],
+    [
+      57,
+      -1,
+      8,
+      2,
+      4,
+      "S6 AR"
+    ],
+    [
+      57,
+      3,
+      8,
+      2,
+      4,
+      "S6 AR"
+    ],
+    [
+      59,
+      -33,
+      8,
+      2,
+      4,
+      "S6 AR"
+    ],
+    [
+      59,
+      -29,
+      8,
+      2,
+      4,
+      "S6 AR"
+    ],
+    [
+      59,
+      -25,
+      8,
+      2,
+      4,
+      "S6 AR"
+    ],
+    [
+      59,
+      -21,
+      8,
+      2,
+      4,
+      "S6 AR"
+    ],
+    [
+      59,
+      -17,
+      8,
+      2,
+      4,
+      "S6 AR"
+    ],
+    [
+      59,
+      -13,
+      8,
+      2,
+      4,
+      "S6 AR"
+    ],
+    [
+      59,
+      -9,
+      8,
+      2,
+      4,
+      "S6 AR"
+    ],
+    [
+      59,
+      -5,
+      8,
+      2,
+      4,
+      "S6 AR"
+    ],
+    [
+      59,
+      -1,
+      8,
+      2,
+      4,
+      "S6 AR"
+    ],
+    [
+      59,
+      3,
+      8,
+      2,
+      4,
+      "S6 AR"
+    ],
+    [
+      48,
+      10,
+      8,
+      2,
+      4,
+      "S6 AV"
+    ],
+    [
+      48,
+      14,
+      8,
+      2,
+      4,
+      "S6 AV"
+    ],
+    [
+      48,
+      18,
+      8,
+      2,
+      4,
+      "S6 AV"
+    ],
+    [
+      48,
+      22,
+      8,
+      2,
+      4,
+      "S6 AV"
+    ],
+    [
+      48,
+      26,
+      8,
+      2,
+      4,
+      "S6 AV"
+    ],
+    [
+      48,
+      30,
+      8,
+      2,
+      4,
+      "S6 AV"
+    ],
+    [
+      48,
+      34,
+      8,
+      2,
+      4,
+      "S6 AV"
+    ],
+    [
+      48,
+      38,
+      8,
+      2,
+      4,
+      "S6 AV"
+    ],
+    [
+      48,
+      42,
+      8,
+      2,
+      4,
+      "S6 AV"
+    ],
+    [
+      48,
+      46,
+      8,
+      2,
+      4,
+      "S6 AV"
+    ],
+    [
+      50,
+      10,
+      8,
+      2,
+      4,
+      "S6 AV"
+    ],
+    [
+      50,
+      14,
+      8,
+      2,
+      4,
+      "S6 AV"
+    ],
+    [
+      50,
+      18,
+      8,
+      2,
+      4,
+      "S6 AV"
+    ],
+    [
+      50,
+      22,
+      8,
+      2,
+      4,
+      "S6 AV"
+    ],
+    [
+      50,
+      26,
+      8,
+      2,
+      4,
+      "S6 AV"
+    ],
+    [
+      50,
+      30,
+      8,
+      2,
+      4,
+      "S6 AV"
+    ],
+    [
+      50,
+      34,
+      8,
+      2,
+      4,
+      "S6 AV"
+    ],
+    [
+      50,
+      38,
+      8,
+      2,
+      4,
+      "S6 AV"
+    ],
+    [
+      50,
+      42,
+      8,
+      2,
+      4,
+      "S6 AV"
+    ],
+    [
+      50,
+      46,
+      8,
+      2,
+      4,
+      "S6 AV"
+    ],
+    [
+      52,
+      10,
+      8,
+      2,
+      4,
+      "S6 AV"
+    ],
+    [
+      52,
+      14,
+      8,
+      2,
+      4,
+      "S6 AV"
+    ],
+    [
+      52,
+      18,
+      8,
+      2,
+      4,
+      "S6 AV"
+    ],
+    [
+      52,
+      22,
+      8,
+      2,
+      4,
+      "S6 AV"
+    ],
+    [
+      52,
+      26,
+      8,
+      2,
+      4,
+      "S6 AV"
+    ],
+    [
+      52,
+      30,
+      8,
+      2,
+      4,
+      "S6 AV"
+    ],
+    [
+      52,
+      34,
+      8,
+      2,
+      4,
+      "S6 AV"
+    ],
+    [
+      52,
+      38,
+      8,
+      2,
+      4,
+      "S6 AV"
+    ],
+    [
+      52,
+      42,
+      8,
+      2,
+      4,
+      "S6 AV"
+    ],
+    [
+      52,
+      46,
+      8,
+      2,
+      4,
+      "S6 AV"
+    ],
+    [
+      55,
+      10,
+      8,
+      2,
+      4,
+      "S6 AV"
+    ],
+    [
+      55,
+      14,
+      8,
+      2,
+      4,
+      "S6 AV"
+    ],
+    [
+      55,
+      18,
+      8,
+      2,
+      4,
+      "S6 AV"
+    ],
+    [
+      55,
+      22,
+      8,
+      2,
+      4,
+      "S6 AV"
+    ],
+    [
+      55,
+      26,
+      8,
+      2,
+      4,
+      "S6 AV"
+    ],
+    [
+      55,
+      30,
+      8,
+      2,
+      4,
+      "S6 AV"
+    ],
+    [
+      55,
+      34,
+      8,
+      2,
+      4,
+      "S6 AV"
+    ],
+    [
+      55,
+      38,
+      8,
+      2,
+      4,
+      "S6 AV"
+    ],
+    [
+      55,
+      42,
+      8,
+      2,
+      4,
+      "S6 AV"
+    ],
+    [
+      55,
+      46,
+      8,
+      2,
+      4,
+      "S6 AV"
+    ],
+    [
+      57,
+      10,
+      8,
+      2,
+      4,
+      "S6 AV"
+    ],
+    [
+      57,
+      14,
+      8,
+      2,
+      4,
+      "S6 AV"
+    ],
+    [
+      57,
+      18,
+      8,
+      2,
+      4,
+      "S6 AV"
+    ],
+    [
+      57,
+      22,
+      8,
+      2,
+      4,
+      "S6 AV"
+    ],
+    [
+      57,
+      26,
+      8,
+      2,
+      4,
+      "S6 AV"
+    ],
+    [
+      57,
+      30,
+      8,
+      2,
+      4,
+      "S6 AV"
+    ],
+    [
+      57,
+      34,
+      8,
+      2,
+      4,
+      "S6 AV"
+    ],
+    [
+      57,
+      38,
+      8,
+      2,
+      4,
+      "S6 AV"
+    ],
+    [
+      57,
+      42,
+      8,
+      2,
+      4,
+      "S6 AV"
+    ],
+    [
+      57,
+      46,
+      8,
+      2,
+      4,
+      "S6 AV"
+    ],
+    [
+      59,
+      10,
+      8,
+      2,
+      4,
+      "S6 AV"
+    ],
+    [
+      59,
+      14,
+      8,
+      2,
+      4,
+      "S6 AV"
+    ],
+    [
+      59,
+      18,
+      8,
+      2,
+      4,
+      "S6 AV"
+    ],
+    [
+      59,
+      22,
+      8,
+      2,
+      4,
+      "S6 AV"
+    ],
+    [
+      59,
+      26,
+      8,
+      2,
+      4,
+      "S6 AV"
+    ],
+    [
+      59,
+      30,
+      8,
+      2,
+      4,
+      "S6 AV"
+    ],
+    [
+      59,
+      34,
+      8,
+      2,
+      4,
+      "S6 AV"
+    ],
+    [
+      59,
+      38,
+      8,
+      2,
+      4,
+      "S6 AV"
+    ],
+    [
+      59,
+      42,
+      8,
+      2,
+      4,
+      "S6 AV"
+    ],
+    [
+      59,
+      46,
+      8,
+      2,
+      4,
+      "S6 AV"
+    ],
+    [
+      -16,
+      -32,
+      0,
+      2,
+      4,
+      "PZV"
+    ],
+    [
+      -14,
+      -32,
+      0,
+      2,
+      4,
+      "PZV"
+    ],
+    [
+      -12,
+      -32,
+      0,
+      2,
+      4,
+      "PZV"
+    ],
+    [
+      -10,
+      -32,
+      0,
+      2,
+      4,
+      "PZV"
+    ],
+    [
+      -8,
+      -32,
+      0,
+      2,
+      4,
+      "PZV"
+    ],
+    [
+      -6,
+      -32,
+      0,
+      2,
+      4,
+      "PZV"
+    ],
+    [
+      -4,
+      -32,
+      0,
+      2,
+      4,
+      "PZV"
+    ],
+    [
+      3,
+      -32,
+      0,
+      2,
+      4,
+      "SZV"
+    ],
+    [
+      5,
+      -32,
+      0,
+      2,
+      4,
+      "SZV"
+    ],
+    [
+      7,
+      -32,
+      0,
+      2,
+      4,
+      "SZV"
+    ],
+    [
+      9,
+      -32,
+      0,
+      2,
+      4,
+      "SZV"
+    ],
+    [
+      11,
+      -32,
+      0,
+      2,
+      4,
+      "SZV"
+    ],
+    [
+      13,
+      -32,
+      0,
+      2,
+      4,
+      "SZV"
+    ],
+    [
+      15,
+      -32,
+      0,
+      2,
+      4,
+      "SZV"
+    ],
+    [
+      -14,
+      -25,
+      -12,
+      2,
+      4,
+      "PNA"
+    ],
+    [
+      -12,
+      -25,
+      -12,
+      2,
+      4,
+      "PNA"
+    ],
+    [
+      -10,
+      -25,
+      -12,
+      2,
+      4,
+      "PNA"
+    ],
+    [
+      -8,
+      -25,
+      -12,
+      2,
+      4,
+      "PNA"
+    ],
+    [
+      -6,
+      -25,
+      -12,
+      2,
+      4,
+      "PNA"
+    ],
+    [
+      -4,
+      -25,
+      -12,
+      2,
+      4,
+      "PNA"
+    ],
+    [
+      3,
+      -25,
+      -12,
+      2,
+      4,
+      "SNA"
+    ],
+    [
+      5,
+      -25,
+      -12,
+      2,
+      4,
+      "SNA"
+    ],
+    [
+      7,
+      -25,
+      -12,
+      2,
+      4,
+      "SNA"
+    ],
+    [
+      9,
+      -25,
+      -12,
+      2,
+      4,
+      "SNA"
+    ],
+    [
+      11,
+      -25,
+      -12,
+      2,
+      4,
+      "SNA"
+    ],
+    [
+      13,
+      -25,
+      -12,
+      2,
+      4,
+      "SNA"
+    ]
+  ]
+}

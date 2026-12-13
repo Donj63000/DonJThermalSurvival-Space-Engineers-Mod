@@ -42,7 +42,8 @@ public sealed class VenusReliefsTests
     public void LandmarksAreDistinctUnitDirectionsAndOnlyMaatIntersectsTheVent()
     {
         var sites = VenusReliefs.Sites;
-        Assert.Equal(10, sites.Select(site => site.Name).Distinct().Count());
+        Assert.Equal(13, sites.Length);
+        Assert.Equal(sites.Length, sites.Select(site => site.Name).Distinct().Count());
         foreach (var site in sites)
         {
             Assert.Equal(1.0, site.X * site.X + site.Y * site.Y + site.Z * site.Z, 10);

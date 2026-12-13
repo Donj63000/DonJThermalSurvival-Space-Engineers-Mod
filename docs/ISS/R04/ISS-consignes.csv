@@ -1,0 +1,23 @@
+﻿Phase;Fonction;Lieu ou seuil;Consigne
+À quai;Plein et charge;CS01 à CS03;Station alimentée, propulseurs coupés. Charger par lots. Mettre les réservoirs des capsules en stockage pendant la recharge. Vérifier les stocks localement.
+Départ;Essai au quai;Pilote;Identifier sa baie au terminal. Tester les deux sens de poussée ionique hors équipage avant mise en service. Confirmer les deux freins opérationnels et la disponibilité des commandes de retour en pression.
+Départ;État de vol;Chaque capsule;Quatre places au plus. Masse réelle ≤ 75 t. H₂, O₂ et batteries ≥ 90 %. Vérifier 10 toiles en trappes, bouteilles, vivres, GPS et dégagement du trajet.
+Départ;Embarquement;H01 à H03;Portail fermé, baie en pression. Franchir les deux portes de la station. Garder le casque fermé durant la transition de grille. Cycler le sas propre à la capsule sans ouvrir ses deux portes ensemble.
+Départ;Isolement;Hangar;Confirmer les deux portes SG et les deux portes LG fermées. Couper la commande des accès fermés. Vérifier 100 % dans la cabine, autonomie et places occupées avant de vider le hangar.
+Départ;Récupération;Hangar;Garder au moins 3 000 L disponibles dans les réservoirs O₂ de la station. Vider la baie. Si le niveau ne descend pas ou si une confirmation manque, garder le portail fermé et reprendre le cycle.
+Départ;Ouverture;Hangar;À 0 % confirmé, ouvrir les 10 éléments du portail. Vérifier ouverture complète, seuil vide et vue extérieure. Ne jamais autoriser le départ sur minuterie seule.
+Départ;Séparation;Pilote;Batteries Auto, gaz en distribution, amortisseurs coupés, poussée nulle. Libérer uniquement le connecteur de cette capsule et désactiver son attraction. Vérifier la séparation.
+Départ;Translation;Pilote;Activer les deux paires ioniques, H₂ coupé. Vérifier le freinage à très basse vitesse. Tenir 1 m/s au plus jusqu’à la sortie complète, ensuite 5 m/s au plus et 45 m libres devant le nez.
+Départ;Dégagement;Pilote;Franchir le repère pilote à 185 m, vérifier la poupe au-delà de 170 m et le couloir libre. Activer ensuite H₂ et amortisseurs avant rotation. Une seule baie en mouvement.
+Navigation;Route;Pilote;Choisir une destination habitable vérifiée. Suivre les GPS préparés. Contrôler obstacles et distance restante. En espace dégagé, croisière inertielle à 90 m/s, corrections manuelles.
+Retour;Entrée;Pilote;Vérifier la cible, la masse et le temps prévu avant engagement. Patins en bas, vitesse au plus 80 m/s à l’entrée. Objectif de 900 s maximum sous gravité.
+Retour;Approche;Pilote;Alerte à 3 000 m. Viser 36 m/s à 1 500 m. Annuler la dérive et choisir le terrain avant ouverture. Viser 7 m/s à 1 000 m puis 6 à 200 m, 2 à 20 m et 1 au contact. Freinage motorisé disponible.
+Retour;Installation;Équipage;Immobiliser et contrôler les patins, couper les propulseurs. Garder un évent actif. Confirmer l’air respirable, la température et les réserves avant de sortir par le sas.
+Incident;Annuler le cycle;Pilote à quai;Avant séparation, rester connecté. Fermer tout le portail après dégagement du seuil. Rétablir la pression, puis seulement à 100 % réautoriser le passage. Ne jamais ignorer un retour manquant.
+Alerte H₂;Gas Tank Filled %;≤ 35 %;Avertissement anticipé possible pendant une descente normale. Comparer les litres restants au temps de descente et à la réserve de 200 000 L.
+Alerte O₂;Gas Tank Filled %;≤ 40 %;Contrôler les fuites et la glace avant de lancer un générateur.
+Alerte Batteries;Stored Power %;≤ 30 %;Délester et préserver ventilation et pilotage.
+Alerte Altitude;Altitude;≤ 3 000 m;Alerte sonore et lumineuse, contrôle des patins et du freinage.
+Alerte Portes;Door Opened;Une porte ouverte;Signaler le sas en cycle. Confirmer les deux fermetures avant de partir.
+Alerte Connecteur;Connector Connected;Verrouillé;Inhiber les propulseurs au quai. Aucun allumage automatique au déverrouillage.
+Alerte Parachutes;Auto deploy;1 000 m;Dix inventaires garnis et vérifiés séparément. Prévoir le déclenchement manuel. Ne pas compter sur la direction après ouverture.

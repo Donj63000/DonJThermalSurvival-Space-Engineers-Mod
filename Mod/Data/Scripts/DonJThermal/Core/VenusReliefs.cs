@@ -39,7 +39,12 @@ namespace DonJThermal.Core
             new Site("Lakshmi Planum", "Plaine volcanique d’altitude", 68.6, 339.3),
             new Site("Cléopâtre", "Cratère d’impact du massif de Maxwell", 65.815, 7.077),
             new Site("Venera 13", "Zone d’atterrissage estimée, dalles et régolithe", -7.5, 303.0),
-            new Site("Venera 14", "Zone d’atterrissage estimée, plaine basaltique", -13.25, 310.0)
+            new Site("Venera 14", "Zone d’atterrissage estimée, plaine basaltique", -13.25, 310.0),
+            // J'ai retenu des vues dégagées à hauteur d'homme sur les cartes de Brume.
+            // Le cap est un angle compté vers l'est depuis le nord géographique.
+            new Site("Panorama · Maxwell", "Cap 170° · Crêtes successives au sud", 64.729412, 359.934265),
+            new Site("Gorge · Devana", "Cap 140° · Versants du rift au sud-est", 19.73, 281.068706),
+            new Site("Dalles · Venera 14", "Cap 230° · Plaine de basalte au sud-ouest", -12.95, 309.93836)
         };
 
         internal static double HeatFraction(string subtype, double x, double y, double z)

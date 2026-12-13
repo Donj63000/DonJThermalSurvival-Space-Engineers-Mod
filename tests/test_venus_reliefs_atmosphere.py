@@ -49,11 +49,12 @@ class VenusReliefsAtmosphereTests(unittest.TestCase):
 
     def test_golden_haze_does_not_change_gameplay(self):
         color = tuple(round(float(self.weather.findtext("FogColor/" + channel)) * 255) for channel in "XYZ")
-        self.assertEqual(color, (221, 191, 18))
-        self.assertEqual(float(self.weather.findtext("FogDensity")), 0.00175)
-        self.assertEqual(float(self.weather.findtext("FogMultiplier")), 0.87)
+        self.assertEqual(color, (240, 201, 23))
+        self.assertEqual(float(self.weather.findtext("FogDensity")), 0.0034)
+        self.assertEqual(float(self.weather.findtext("FogAtmoMultiplier")), 1.014)
+        self.assertEqual(float(self.weather.findtext("FogMultiplier")), 0.97)
         self.assertEqual(float(self.weather.findtext("FogSkyboxMultiplier")), 1)
-        self.assertTrue(0.7 <= float(self.weather.findtext("ShadowFadeout")) < 1.0)
+        self.assertTrue(0.97 <= float(self.weather.findtext("ShadowFadeout")) < 1.0)
         self.assertTrue(0 < float(self.weather.findtext("SunIntensity")) < 6)
         for tag in ("WindOutputModifier", "FoliageWindModifier", "SolarOutputModifier",
                     "TemperatureModifier", "OxygenLevelModifier"):
@@ -64,6 +65,18 @@ class VenusReliefsAtmosphereTests(unittest.TestCase):
             self.assertEqual(float(self.weather.findtext(tag)), 0.0, tag)
         for tag in ("HealthHazard", "RadiationHazard", "HazardNotification", "Lightning", "EffectName"):
             self.assertIsNone(self.weather.find(tag), tag)
+
+    def test_rock_lighting_is_warm_and_consistent_when_weather_takes_over(self):
+        atmosphere = self.planet.find("AtmosphereSettings")
+        for field in ("SunColor", "SunSpecularColor"):
+            rgb = [float(atmosphere.findtext(field + "/" + c)) for c in "XYZ"]
+            self.assertEqual(rgb, [float(self.weather.findtext(field + "/" + c)) for c in "XYZ"])
+            red, green, blue = rgb
+            self.assertTrue(red > green >= 0.82 * red)
+            self.assertTrue(0.30 * red <= blue < 0.52 * red)
+        for field in ("RayleighScattering", "MieColorScattering"):
+            red, green, blue = [float(atmosphere.findtext(field + "/" + c)) for c in "XYZ"]
+            self.assertTrue(0 < red < green < blue < 3 * red)
 
     def test_scaled_heights_and_westward_rotation(self):
         maximum = float(self.planet.find("HillParams").get("Max")) * 6051000.0

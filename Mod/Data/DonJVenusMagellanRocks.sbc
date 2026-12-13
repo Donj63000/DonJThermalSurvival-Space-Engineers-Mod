@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <!-- Ces volumes ont été sculptés puis sérialisés par tools/DonJVenus.Rocks. -->
+  <VoxelMapStorages>
+    <VoxelMapStorage>
+      <Id>
+        <TypeId>VoxelMapStorageDefinition</TypeId>
+        <SubtypeId>DonJVenusMagellanSlab01</SubtypeId>
+      </Id>
+      <StorageFile>VoxelMaps\DonJVenusMagellan\Slab01.vx2</StorageFile>
+    </VoxelMapStorage>
+    <VoxelMapStorage>
+      <Id>
+        <TypeId>VoxelMapStorageDefinition</TypeId>
+        <SubtypeId>DonJVenusMagellanSlab02</SubtypeId>
+      </Id>
+      <StorageFile>VoxelMaps\DonJVenusMagellan\Slab02.vx2</StorageFile>
+    </VoxelMapStorage>
+    <VoxelMapStorage>
+      <Id>
+        <TypeId>VoxelMapStorageDefinition</TypeId>
+        <SubtypeId>DonJVenusMagellanSlab03</SubtypeId>
+      </Id>
+      <StorageFile>VoxelMaps\DonJVenusMagellan\Slab03.vx2</StorageFile>
+    </VoxelMapStorage>
+    <VoxelMapStorage>
+      <Id>
+        <TypeId>VoxelMapStorageDefinition</TypeId>
+        <SubtypeId>DonJVenusMagellanShards01</SubtypeId>
+      </Id>
+      <StorageFile>VoxelMaps\DonJVenusMagellan\Shards01.vx2</StorageFile>
+    </VoxelMapStorage>
+    <VoxelMapStorage>
+      <Id>
+        <TypeId>VoxelMapStorageDefinition</TypeId>
+        <SubtypeId>DonJVenusMagellanShards02</SubtypeId>
+      </Id>
+      <StorageFile>VoxelMaps\DonJVenusMagellan\Shards02.vx2</StorageFile>
+    </VoxelMapStorage>
+    <VoxelMapStorage>
+      <Id>
+        <TypeId>VoxelMapStorageDefinition</TypeId>
+        <SubtypeId>DonJVenusMagellanShards03</SubtypeId>
+      </Id>
+      <StorageFile>VoxelMaps\DonJVenusMagellan\Shards03.vx2</StorageFile>
+    </VoxelMapStorage>
+    <VoxelMapStorage>
+      <Id>
+        <TypeId>VoxelMapStorageDefinition</TypeId>
+        <SubtypeId>DonJVenusMagellanRidge01</SubtypeId>
+      </Id>
+      <StorageFile>VoxelMaps\DonJVenusMagellan\Ridge01.vx2</StorageFile>
+    </VoxelMapStorage>
+    <VoxelMapStorage>
+      <Id>
+        <TypeId>VoxelMapStorageDefinition</TypeId>
+        <SubtypeId>DonJVenusMagellanRidge02</SubtypeId>
+      </Id>
+      <StorageFile>VoxelMaps\DonJVenusMagellan\Ridge02.vx2</StorageFile>
+    </VoxelMapStorage>
+    <VoxelMapStorage>
+      <Id>
+        <TypeId>VoxelMapStorageDefinition</TypeId>
+        <SubtypeId>DonJVenusMagellanOutcrop01</SubtypeId>
+      </Id>
+      <StorageFile>VoxelMaps\DonJVenusMagellan\Outcrop01.vx2</StorageFile>
+    </VoxelMapStorage>
+    <VoxelMapStorage>
+      <Id>
+        <TypeId>VoxelMapStorageDefinition</TypeId>
+        <SubtypeId>DonJVenusMagellanOutcrop02</SubtypeId>
+      </Id>
+      <StorageFile>VoxelMaps\DonJVenusMagellan\Outcrop02.vx2</StorageFile>
+    </VoxelMapStorage>
+  </VoxelMapStorages>
+  <Definition xsi:type="VR.EI.VoxelMapCollection">
+    <Id Type="MyObjectBuilder_VoxelMapCollectionDefinition" Subtype="DonJVenusMagellanBasaltRocks" />
+    <Modifier>DonJVenusBasaltRockMaterial</Modifier>
+    <Storage Storage="DonJVenusMagellanSlab01" Probability="0.24" />
+    <Storage Storage="DonJVenusMagellanSlab02" Probability="0.23" />
+    <Storage Storage="DonJVenusMagellanSlab03" Probability="0.21" />
+    <Storage Storage="DonJVenusMagellanShards01" Probability="0.10" />
+    <Storage Storage="DonJVenusMagellanShards02" Probability="0.08" />
+    <Storage Storage="DonJVenusMagellanShards03" Probability="0.07" />
+    <Storage Storage="DonJVenusMagellanOutcrop01" Probability="0.04" />
+    <Storage Storage="DonJVenusMagellanOutcrop02" Probability="0.03" />
+  </Definition>
+  <Definition xsi:type="VR.EI.VoxelMapCollection">
+    <Id Type="MyObjectBuilder_VoxelMapCollectionDefinition" Subtype="DonJVenusMagellanLavaFlowRocks" />
+    <Modifier>DonJVenusReliefVolcanicRockMaterial</Modifier>
+    <Storage Storage="DonJVenusMagellanSlab01" Probability="0.25" />
+    <Storage Storage="DonJVenusMagellanSlab02" Probability="0.19" />
+    <Storage Storage="DonJVenusMagellanSlab03" Probability="0.29" />
+    <Storage Storage="DonJVenusMagellanShards01" Probability="0.06" />
+    <Storage Storage="DonJVenusMagellanShards02" Probability="0.09" />
+    <Storage Storage="DonJVenusMagellanShards03" Probability="0.07" />
+    <Storage Storage="DonJVenusMagellanOutcrop01" Probability="0.03" />
+    <Storage Storage="DonJVenusMagellanOutcrop02" Probability="0.02" />
+  </Definition>
+  <Definition xsi:type="VR.EI.VoxelMapCollection">
+    <Id Type="MyObjectBuilder_VoxelMapCollectionDefinition" Subtype="DonJVenusMagellanRegolithRocks" />
+    <Modifier>DonJVenusBasaltRockMaterial</Modifier>
+    <Storage Storage="DonJVenusMagellanSlab01" Probability="0.04" />
+    <Storage Storage="DonJVenusMagellanSlab02" Probability="0.05" />
+    <Storage Storage="DonJVenusMagellanSlab03" Probability="0.06" />
+    <Storage Storage="DonJVenusMagellanShards01" Probability="0.28" />
+    <Storage Storage="DonJVenusMagellanShards02" Probability="0.34" />
+    <Storage Storage="DonJVenusMagellanShards03" Probability="0.23" />
+  </Definition>
+  <Definition xsi:type="VR.EI.VoxelMapCollection">
+    <Id Type="MyObjectBuilder_VoxelMapCollectionDefinition" Subtype="DonJVenusMagellanTalusRocks" />
+    <Modifier>DonJVenusReliefTalusRockMaterial</Modifier>
+    <Storage Storage="DonJVenusMagellanSlab01" Probability="0.03" />
+    <Storage Storage="DonJVenusMagellanSlab02" Probability="0.06" />
+    <Storage Storage="DonJVenusMagellanSlab03" Probability="0.05" />
+    <Storage Storage="DonJVenusMagellanShards01" Probability="0.22" />
+    <Storage Storage="DonJVenusMagellanShards02" Probability="0.18" />
+    <Storage Storage="DonJVenusMagellanShards03" Probability="0.24" />
+    <Storage Storage="DonJVenusMagellanRidge01" Probability="0.07" />
+    <Storage Storage="DonJVenusMagellanRidge02" Probability="0.06" />
+    <Storage Storage="DonJVenusMagellanOutcrop01" Probability="0.05" />
+    <Storage Storage="DonJVenusMagellanOutcrop02" Probability="0.04" />
+  </Definition>
+  <Definition xsi:type="VR.EI.VoxelMapCollection">
+    <Id Type="MyObjectBuilder_VoxelMapCollectionDefinition" Subtype="DonJVenusMagellanHighlandsRocks" />
+    <Modifier>DonJVenusHighlandRockMaterial</Modifier>
+    <Storage Storage="DonJVenusMagellanSlab01" Probability="0.11" />
+    <Storage Storage="DonJVenusMagellanSlab02" Probability="0.14" />
+    <Storage Storage="DonJVenusMagellanSlab03" Probability="0.09" />
+    <Storage Storage="DonJVenusMagellanShards01" Probability="0.07" />
+    <Storage Storage="DonJVenusMagellanShards02" Probability="0.09" />
+    <Storage Storage="DonJVenusMagellanShards03" Probability="0.08" />
+    <Storage Storage="DonJVenusMagellanRidge01" Probability="0.13" />
+    <Storage Storage="DonJVenusMagellanRidge02" Probability="0.16" />
+    <Storage Storage="DonJVenusMagellanOutcrop01" Probability="0.06" />
+    <Storage Storage="DonJVenusMagellanOutcrop02" Probability="0.07" />
+  </Definition>
+  <Definition xsi:type="VR.EI.VoxelMapCollection">
+    <Id Type="MyObjectBuilder_VoxelMapCollectionDefinition" Subtype="DonJVenusMagellanTesseraRocks" />
+    <Modifier>DonJVenusReliefTectonicRockMaterial</Modifier>
+    <Storage Storage="DonJVenusMagellanSlab01" Probability="0.06" />
+    <Storage Storage="DonJVenusMagellanSlab02" Probability="0.09" />
+    <Storage Storage="DonJVenusMagellanSlab03" Probability="0.05" />
+    <Storage Storage="DonJVenusMagellanShards01" Probability="0.05" />
+    <Storage Storage="DonJVenusMagellanShards02" Probability="0.05" />
+    <Storage Storage="DonJVenusMagellanShards03" Probability="0.08" />
+    <Storage Storage="DonJVenusMagellanRidge01" Probability="0.26" />
+    <Storage Storage="DonJVenusMagellanRidge02" Probability="0.24" />
+    <Storage Storage="DonJVenusMagellanOutcrop01" Probability="0.07" />
+    <Storage Storage="DonJVenusMagellanOutcrop02" Probability="0.05" />
+  </Definition>
+  <Definition xsi:type="VR.EI.VoxelMapCollection">
+    <Id Type="MyObjectBuilder_VoxelMapCollectionDefinition" Subtype="DonJVenusMagellanCalderaRocks" />
+    <Modifier>DonJVenusReliefVolcanicRockMaterial</Modifier>
+    <Storage Storage="DonJVenusMagellanSlab01" Probability="0.17" />
+    <Storage Storage="DonJVenusMagellanSlab02" Probability="0.12" />
+    <Storage Storage="DonJVenusMagellanSlab03" Probability="0.16" />
+    <Storage Storage="DonJVenusMagellanShards01" Probability="0.11" />
+    <Storage Storage="DonJVenusMagellanShards02" Probability="0.09" />
+    <Storage Storage="DonJVenusMagellanShards03" Probability="0.12" />
+    <Storage Storage="DonJVenusMagellanRidge01" Probability="0.05" />
+    <Storage Storage="DonJVenusMagellanRidge02" Probability="0.07" />
+    <Storage Storage="DonJVenusMagellanOutcrop01" Probability="0.06" />
+    <Storage Storage="DonJVenusMagellanOutcrop02" Probability="0.05" />
+  </Definition>
+  <Definition xsi:type="VR.EI.VoxelMapCollection">
+    <Id Type="MyObjectBuilder_VoxelMapCollectionDefinition" Subtype="DonJVenusMagellanScarpRocks" />
+    <Modifier>DonJVenusReliefTectonicRockMaterial</Modifier>
+    <Storage Storage="DonJVenusMagellanSlab02" Probability="0.04" />
+    <Storage Storage="DonJVenusMagellanSlab03" Probability="0.05" />
+    <Storage Storage="DonJVenusMagellanShards01" Probability="0.12" />
+    <Storage Storage="DonJVenusMagellanShards02" Probability="0.15" />
+    <Storage Storage="DonJVenusMagellanShards03" Probability="0.12" />
+    <Storage Storage="DonJVenusMagellanRidge01" Probability="0.23" />
+    <Storage Storage="DonJVenusMagellanRidge02" Probability="0.19" />
+    <Storage Storage="DonJVenusMagellanOutcrop01" Probability="0.04" />
+    <Storage Storage="DonJVenusMagellanOutcrop02" Probability="0.06" />
+  </Definition>
+</Definitions>

@@ -17,6 +17,7 @@ namespace DonJThermal.Core
         public string GroundSubtypeId;
         public bool HasGroundReference;
         public double GroundK;
+        public double VentHeat;
         public double ContactK;
         public double IncidentSolarWm2;
         public IList<RadiativeContribution> PlanetRadiation;
@@ -50,6 +51,7 @@ namespace DonJThermal.Core
         public ShelterStatus ShelterStatus;
         public bool ShelterVerified;
         public bool IsVenusAtmosphere;
+        public bool VolcanicExposure;
         public double PressurePa;
 
         public bool IsMaintainedShelter { get { return ShelterStatus == ShelterStatus.Maintained; } }
@@ -166,6 +168,7 @@ namespace DonJThermal.Core
                 SunVisible = sunVisible,
                 ShelterStatus = input.ShelterStatus,
                 IsVenusAtmosphere = isVenusAtmosphere,
+                VolcanicExposure = isVenusAtmosphere && LocalHeat(input) > 0.015,
                 PressurePa = pressurePa
             };
         }
@@ -254,11 +257,17 @@ namespace DonJThermal.Core
             return Math.Min(20000.0, flux);
         }
 
+        private static double LocalHeat(ClimateInputs input)
+        {
+            return input.AtmosphereSubtypeId == VenusReliefs.SubtypeId && input.ShelterStatus == ShelterStatus.Exterior
+                ? input.VentHeat : 0;
+        }
+
         private static double CalculateAirTemperatureK(
             ClimateProfile profile, ClimateInputs input, double maximumWeatherCorrectionK)
         {
             if (profile.UseVenusAtmosphere)
-                return VenusAtmosphere.Evaluate(input.AltitudeMeters).TemperatureK;
+                return VenusAtmosphere.Evaluate(input.AltitudeMeters).TemperatureK + VenusVolcanism.AirRiseK * LocalHeat(input);
 
             double day = (1.0 + input.SunRadialDot) * 0.5;
             double latitude = Math.Abs(Math.Asin(input.LatitudeAxisDot)) / (Math.PI * 0.5);
@@ -308,6 +317,7 @@ namespace DonJThermal.Core
             ThermalLimits.Require(input.LatitudeAxisDot, -1.0, 1.0, "LatitudeAxisDot");
             ThermalLimits.Require(input.AltitudeMeters, -double.MaxValue, double.MaxValue, "AltitudeMeters");
             ThermalLimits.Require(input.AtmosphericDensity, 0.0, 100.0, "AtmosphericDensity");
+            ThermalLimits.Require(input.VentHeat, 0.0, 1.0, "VentHeat");
             ThermalLimits.Require(input.WindFactor, 0.0, 4.0, "WindFactor");
             ThermalLimits.Require(input.WeatherTemperatureDeltaK, -double.MaxValue, double.MaxValue, "WeatherTemperatureDeltaK");
             ThermalLimits.Require(input.WeatherSolarTransmission, 0.0, 1.0, "WeatherSolarTransmission");

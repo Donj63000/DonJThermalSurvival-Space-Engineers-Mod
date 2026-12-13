@@ -22,6 +22,10 @@ VOLCANOES = {
     "VOLC 100 LARGE v2 Hahn Byrne 2022": "large",
     "VOLC 5-100 INTER v2 Hahn Byrne 2022": "intermediate",
 }
+LINES = {
+    "wrinkle": ("TECT WRINkle Bilotti Suppe 1999",),
+    "valley": ("TECT VALLEY Komatsu+ 2001", "CHA WIDEVALLEY Khawja+ 2020 Baker+ 1992"),
+}
 LAYERS = {
     "plain": ("VOLC SHIELD PLAINS 05_psh Ivanov Head 2011",
               "VOLC PLAINS REG 06_rp1 Ivanov Head 2011",
@@ -34,6 +38,7 @@ LAYERS = {
     "groove": ("TECT GROOVBELT 14_gb Ivanov Head 2011",),
     "corona": ("VOLCTECT COR Price 1995r",),
     "volcano": tuple(VOLCANOES),
+    **LINES,
 }
 
 
@@ -133,11 +138,32 @@ def _draw_polygon(canvas, draw, rings, projected):
         canvas.paste(255, (left + offset, top, right + offset + 1, bottom + 1), patch)
 
 
-def _add_layer(archive, name, canvas, volcanoes):
+def _draw_line(draw, coordinates, width):
+    # Certaines rides se prolongent au-delà de ±180°. Je déroule d'abord la
+    # ligne, puis reporte sa partie hors carte sur le méridien opposé.
+    points = np.asarray(coordinates, dtype=np.float64)
+    if (points.ndim != 2 or points.shape[1] != 2 or len(points) < 2
+            or not np.isfinite(points).all() or np.max(np.abs(points[:, 1])) > 90):
+        raise ValueError("Tracé géologique invalide.")
+    longitude = points[:, 0]
+    if np.ptp(longitude) > 180:
+        longitude = np.unwrap(longitude, period=360)
+    x = (longitude + 180) * (width / 360)
+    y = (90 - points[:, 1]) * (width / 360)
+    for cell in range(math.floor(x.min() / width), math.floor(x.max() / width) + 1):
+        draw.line(np.column_stack((x - cell * width, y)).ravel().tolist(), fill=255)
+
+
+def _add_layer(archive, name, canvas, volcanoes, linear):
     features = _features(archive, name)
     draw = ImageDraw.Draw(canvas)
     for feature in features:
         geometry = feature["geometry"]
+        if linear:
+            if geometry["type"] != "LineString":
+                raise ValueError("Tracé attendu dans la couche " + name)
+            _draw_line(draw, geometry["coordinates"], canvas.width)
+            continue
         if name in VOLCANOES:
             volcanoes.append(_volcano(feature, VOLCANOES[name]))
         if geometry["type"] == "Polygon":
@@ -175,10 +201,10 @@ class VenusGIS:
                 canvas = Image.new("L", (WIDTH, WIDTH // 2))
                 for name in names:
                     # Je libère les coordonnées de chaque couche avant de lire la suivante.
-                    counts[name] = _add_layer(archive, name, canvas, volcanoes)
+                    counts[name] = _add_layer(archive, name, canvas, volcanoes, key in LINES)
                 # Les limites cartographiques sont incertaines à quelques pixels près.
                 # Je fonds les bords en longitude sans raccorder les deux pôles.
-                self._masks[key] = ndimage.gaussian_filter(np.asarray(canvas), 1.25,
+                self._masks[key] = ndimage.gaussian_filter(np.asarray(canvas), 0.65 if key in LINES else 1.25,
                                                           mode=("nearest", "wrap"))
         self.volcanoes = tuple(volcanoes)
         self.metadata = {

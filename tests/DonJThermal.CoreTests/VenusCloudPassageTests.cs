@@ -11,17 +11,20 @@ public sealed class VenusCloudPassageTests
         {
             var sample = VenusCloudPassage.SampleReliefs(height, 0, 0, 1, 150, 1);
             double attenuation = sample.Atmosphere * (1 - Math.Exp(-1000.0 * sample.Density));
-            Assert.InRange(attenuation, 0.96499, 0.96501);
+            Assert.InRange(attenuation, 0.96499, 0.98001);
+            if (height <= 42000)
+                Assert.InRange(attenuation, 0.97999, 0.98001);
         }
-        Assert.Equal(0.90f, VenusCloudPassage.SampleReliefs(76999.99, 0, 0, 1, 0, 1).Atmosphere);
+        Assert.Equal(1.014f, VenusCloudPassage.SampleReliefs(76999.99, 0, 0, 1, 0, 1).Atmosphere);
         Assert.Equal(0f, VenusCloudPassage.SampleReliefs(77000, 0, 0, 1, 0, 1).Atmosphere);
         Assert.Equal(0f, VenusCloudPassage.Sample(57000, 0).Atmosphere);
     }
 
     [Theory]
-    [InlineData(-3000, 214, 184, 1)]
-    [InlineData(0, 221, 191, 18)]
-    [InlineData(42000, 231, 205, 93)]
+    [InlineData(-3000, 231, 187, 16)]
+    [InlineData(0, 240, 201, 23)]
+    [InlineData(12000, 242, 207, 46)]
+    [InlineData(42000, 244, 214, 121)]
     [InlineData(70000, 243, 232, 205)]
     public void ReliefsUsesGoldenHazeAndCreamCloudsInDaylight(double altitude, int red, int green, int blue)
     {
@@ -45,9 +48,49 @@ public sealed class VenusCloudPassageTests
             double density = VenusCloudPassage.SampleReliefs(0, 1, 0, 0, time, 1).Density;
             double next = VenusCloudPassage.SampleReliefs(0, 1, 0, 0, time + 1, 1).Density;
             Assert.True(Math.Abs(next - density) < 0.000004);
-            Assert.True(0.87 * (1.0 - Math.Exp(-25.0 * density)) < 0.05);
-            Assert.InRange(0.87 * (1.0 - Math.Exp(-1000.0 * density)), 0.65, 0.76);
+            Assert.True(0.97 * (1.0 - Math.Exp(-20.0 * density)) < 0.068);
+            Assert.InRange(0.97 * (1.0 - Math.Exp(-1000.0 * density)), 0.93, 0.945);
             Assert.True(VenusCloudPassage.SampleReliefs(10000, 1, 0, 0, time, 1).Density < density);
+        }
+    }
+
+    [Fact]
+    public void VeneraKeepsNearRocksVisibleAndSeparatesRidgesWithoutChangingOtherWorlds()
+    {
+        var plain = VenusCloudPassage.SampleReliefs(0, 1, 0, 0, 0, 1);
+        Assert.Equal(0.97f, plain.Multiplier);
+        Assert.Equal(0f, VenusCloudPassage.Sample(50000, 0).Multiplier);
+        Assert.Equal(0f, VenusCloudPassage.SampleReliefs(77000, 1, 0, 0, 0, 1).Multiplier);
+        Assert.InRange(plain.Density, 0.00322f, 0.00358f);
+        var basin = VenusCloudPassage.SampleReliefs(-3000, 1, 0, 0, 0, 1);
+        var high = VenusCloudPassage.SampleReliefs(12000, 1, 0, 0, 0, 1);
+        Assert.Equal(0.0006f, basin.Density - plain.Density, 6);
+        Assert.Equal(0.0008f, plain.Density - high.Density, 6);
+        Func<double, double> veil = d => plain.Multiplier * (1 - Math.Exp(-Math.Min(d, 1000) * plain.Density));
+        Assert.InRange(veil(20), 0.060, 0.068);
+        Assert.InRange(veil(200), 0.459, 0.50);
+        Assert.InRange(veil(500), 0.775, 0.81);
+        Assert.Equal(veil(1000), veil(2000));
+    }
+
+    [Fact]
+    public void TwilightWarmsTheLowlandsWithoutTintingCloudsOrCreatingBands()
+    {
+        var noon = VenusCloudPassage.SampleReliefs(0, 1, 0, 0, 0, 1);
+        var dusk = VenusCloudPassage.SampleReliefs(0, 1, 0, 0, 0, 0);
+        Assert.True(dusk.Blue / dusk.Red < noon.Blue / noon.Red);
+        Assert.Equal(noon.Density, dusk.Density);
+        foreach (double altitude in new[] { -3000, 0, 12000, 42000, 53500, 70000, 76999 })
+        {
+            var before = VenusCloudPassage.SampleReliefs(altitude - 0.1, 0, 0, 1, 12, 0);
+            var after = VenusCloudPassage.SampleReliefs(altitude + 0.1, 0, 0, 1, 12, 0);
+            Assert.InRange(Math.Abs(after.Density - before.Density), 0f, 0.000001f);
+            Assert.InRange(Math.Abs(after.Blue - before.Blue), 0f, 0.0001f);
+            if (altitude >= 42000 && altitude <= 70000)
+            {
+                var day = VenusCloudPassage.SampleReliefs(altitude - 0.1, 0, 0, 1, 12, 1);
+                Assert.Equal(day.Blue / day.Red, before.Blue / before.Red, 5);
+            }
         }
     }
 
@@ -65,10 +108,10 @@ public sealed class VenusCloudPassageTests
             }
         }
         var last = VenusCloudPassage.SampleReliefs(76999.99, 0, 0, 1, 100, 1);
-        Assert.Equal(0.00175f, last.Density);
-        Assert.Equal(221f / 255, last.Red);
-        Assert.Equal(191f / 255, last.Green);
-        Assert.Equal(18f / 255, last.Blue);
+        Assert.Equal(0.0034f, last.Density);
+        Assert.Equal(240f / 255, last.Red);
+        Assert.Equal(201f / 255, last.Green);
+        Assert.Equal(23f / 255, last.Blue);
         var night = VenusCloudPassage.SampleReliefs(76999.99, 0, 0, 1, 100, -1);
         Assert.Equal(last.Red * 0.5f, night.Red);
     }

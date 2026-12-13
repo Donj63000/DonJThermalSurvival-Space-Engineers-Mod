@@ -51,7 +51,8 @@ class VenusConvectionTests(unittest.TestCase):
 
     def test_plumes_and_ripples_remain_transparent_at_the_edges_and_respect_depth(self):
         script = (PRESENTATION / "VenusVisualEnvironment.cs").read_text(encoding="utf-8")
-        for name, size in (("DonJVenusRipples", (512, 128)), ("DonJVenusMineralPlume", (256, 256))):
+        for name, size in (("DonJVenusRipples", (512, 128)), ("DonJVenusMineralPlume", (256, 256)),
+                           ("DonJVenusVapor", (256, 256)), ("DonJVenusMist", (256, 256))):
             material = self.materials[name]
             self.assertIn('MyStringId.GetOrCompute("' + name + '")', script)
             self.assertEqual(material.findtext("IgnoreDepth"), "false")

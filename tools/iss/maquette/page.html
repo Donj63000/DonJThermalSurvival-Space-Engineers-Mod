@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ISS · Maquette 3D de la R04</title>
+<style>
+:root{color-scheme:dark;--background:#071221;--foreground:#ebf3ff;--font-size-base:15px;--muted-foreground:#afc7dc;--line:#253d53;--accent:#68e0ce;font:15px/1.35 "Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--background);color:var(--foreground)}
+main{margin:auto;max-width:2300px;padding:18px clamp(12px,2.1vw,38px) 25px}
+header,footer,.viz-row,.form-check{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header{margin-bottom:18px;gap:14px}
+header h1{font-size:clamp(18px,2vw,25px);line-height:1.15;font-weight:600;letter-spacing:-.4px;margin:0}
+header .revision{letter-spacing:1px;color:var(--accent);font:500 13px Consolas,monospace;padding:6px 10px;border:1px solid var(--line);border-radius:5px}
+header button{margin-left:auto}
+footer{margin-top:16px;padding-top:13px;border-top:1px solid var(--line);justify-content:space-between;font-size:13px;color:var(--muted-foreground)}
+footer a{color:var(--accent);text-decoration:none}
+button,select{font:inherit;font-weight:500;min-height:37px;max-width:100%;padding:7px 12px;color:var(--foreground);background:#102336;border:1px solid #2d495e;border-radius:6px;cursor:pointer}
+button:hover,select:hover{background:#1d374d;border-color:#6292ad}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+button.btn-primary{background:var(--accent);color:#082326;border-color:var(--accent)}
+.form-select{width:100%;text-overflow:ellipsis}
+.form-check{cursor:pointer;flex-wrap:nowrap}
+.form-range{display:block;width:100%;margin:2px 0}
+input{accent-color:var(--accent)}
+input[type=checkbox]{width:17px;height:17px}
+.sr-only{position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.text-small{font-size:13px}
+.text-muted{color:var(--muted-foreground)}
+#iss-v04 .iss-info{min-height:32px}
+#im-name{font-weight:600;color:var(--accent)}
+main #iss-v04 .iss-world{height:clamp(360px,calc(100dvh - 274px),1400px);aspect-ratio:auto;background:#081729;border-radius:8px;overflow:hidden}
+main #iss-v04:has(#im-cycle:not([hidden]),#im-slicing:not([hidden]),#im-bank:not([hidden])) .iss-world{height:clamp(330px,calc(100dvh - 332px),1400px)}
+main #iss-v04 .iss-tools{max-width:700px}
+main #iss-v04>.iss-row:last-child{justify-content:space-between}
+#im-in,#im-out,#im-left,#im-right{min-width:42px}
+@media(max-width:750px){
+ main{padding-top:12px}
+ header{gap:7px;margin-bottom:12px}
+ header .revision{display:none}
+ main #iss-v04 .iss-world,main #iss-v04:has(#im-cycle:not([hidden]),#im-slicing:not([hidden]),#im-bank:not([hidden])) .iss-world{height:clamp(300px,54svh,600px)}
+ .viz-row{gap:5px}
+ button,select{padding:7px;font-size:14px;min-height:41px}
+ footer{font-size:12px}
+}
+</style>
+</head>
+<body>
+<main>
+<header><h1>ISS · Maquette 3D</h1><span class="revision">SPACE ENGINEERS &nbsp; / &nbsp; R04</span><button type="button" id="expand">Plein écran</button></header>
+<!--MAQUETTE-->
+<footer>
+<span>Glisser pour tourner · Molette ou pincement pour zoomer · Clic droit glissé pour déplacer · Cliquer pour identifier</span>
+<span><a href="R04/ISS-plan-A3.pdf">Plan A3</a> &nbsp;·&nbsp; <a href="R04/ISS-atlas.html">Atlas R04</a></span>
+</footer>
+</main>
+<script>
+const expand=document.getElementById('expand');
+expand.hidden=!document.fullscreenEnabled;
+expand.onclick=async()=>{
+  if(document.fullscreenElement)await document.exitFullscreen();
+  else await document.documentElement.requestFullscreen();
+};
+document.addEventListener('fullscreenchange',()=>expand.textContent=document.fullscreenElement?'Quitter le plein écran':'Plein écran');
+</script>
+</body>
+</html>

@@ -15,7 +15,8 @@ else:
 
 
 RADIUS_KM = base.REFERENCE_RADIUS_METERS / 1000
-MARGIN = 24
+MARGIN = 40
+MAX_LOCAL_GAIN = 7.0
 # Au sommet décrit par l'ESA, Mouginis-Mark mesure un complexe de 26 × 30 km.
 MAAT = Landform(math.radians(0.9), math.radians(-165.4), 30.0, "caldera", "Maat Mons")
 
@@ -78,13 +79,41 @@ def guided_folds(backscatter, confidence, fine):
 
     def stretch(y, x):
         out = fine.copy()
-        for d in (-3.0, -1.5, 1.5, 3.0):
+        for d in (-6.0, -4.0, -2.0, 2.0, 4.0, 6.0):
             out += ndimage.map_coordinates(fine, (rows + d*y, cols + d*x), order=1, mode="nearest")
-        return out * 0.31
+        return out * 0.26
 
     along, across = stretch(dy, dx), stretch(-dx, dy)
-    folds = fine + smooth(2.4 * strength) * (along - fine)
+    folds = fine + smooth(3.2 * strength) * (along - fine)
     return folds, across, smooth((np.abs(image) - 3) / 13) * valid
+
+
+def tectonic_relief(folds, cross, masks, rugged, medium, broad):
+    """Je distingue les arêtes comprimées, les blocs basculés et les fossés."""
+    # La trace d'une faille suit une ligne de niveau du champ orienté. Une
+    # marche étroite et son revers incliné donnent des versants dissymétriques.
+    field = folds + 0.41 * medium - 0.18 * broad
+    strike = np.tanh(6.5 * field)
+    crest = np.maximum(0, 1 - np.abs(field) * 1.65)
+    scarp = strike - 0.78 * np.tanh(1.45 * field)
+    # Les tesserae portent une seconde famille de plis qui recoupe la première.
+    secondary = cross - 0.29 * medium + 0.21 * folds
+    transverse = np.maximum(0, 1 - 2.1 * np.abs(secondary))
+    uplift = 0.74 + 0.38 * rugged
+    relief = masks["mountain"] * (1450 * crest + 860 * scarp)
+    relief += masks["tessera"] * (1160 * crest + 810 * transverse + 700 * scarp)
+    # Deux lèvres et un fond plus plat entre les escarpements des grabens.
+    trough = smooth((0.39 - np.abs(field)) / 0.23)
+    shoulders = np.maximum(0, 1 - 5.2 * np.abs(np.abs(field) - 0.45))
+    tilt = 390 * strike * (1 - 0.42 * trough)
+    relief += (masks["rift"] + 0.65 * masks["groove"]) * (680 * shoulders - 1260 * trough + tilt)
+    # Les rides de compression et vallées suivent les polylignes relevées.
+    # Leur largeur effective reste limitée par le pas de la grille de hauteur.
+    relief += np.minimum(1, masks["wrinkle"] * 1.95) * (570 + 190 * np.tanh(medium))
+    relief -= np.minimum(1, masks["valley"] * 2.25) * (1190 + 300 * np.tanh(broad))
+    # Je renforce le dénivelé des structures cartographiées, en gardant
+    # l'orientation des familles de plis et la position des fonds de vallée.
+    return relief * uplift * 1.36
 
 
 def local_relief(h, rough, masks, radar, noise):
@@ -94,27 +123,46 @@ def local_relief(h, rough, masks, radar, noise):
     rift, groove = masks["rift"], masks["groove"]
     volcano, flow = masks["volcano"], masks["flow"]
     crown = masks["corona"]
-    # J'amplifie uniquement les différences avec le voisinage, à gain plafonné.
-    strength = np.maximum.reduce((tess, mountains, rift, groove * 0.85, crown * 0.56))
+    # Le gain porte sur les contrastes locaux, jamais sur le rayon moyen.
+    # Les hautes terres et les rifts réagissent davantage que les plaines.
+    strength = np.maximum.reduce((tess, mountains, rift, groove * 0.85, crown * 0.6))
     rugged = smooth((rough - 1.3) / 4.5)
-    gain = np.clip(0.06 + 0.25 * rugged + strength * (0.82 + 0.55 * rugged), 0, 1.5)
-    residual = h - ndimage.gaussian_filter(h, 4.8)
-    relief = gain * 680 * np.tanh(residual / 680)
-
-    # Les crêtes courtes suivent le radar. Deux familles se croisent en tesserae.
-    ridge = (0.44 - np.abs(folds)) * 1.55
-    fault = np.tanh(3.2 * (folds + 0.28 * medium))
-    broken = ridge + 0.84 * (0.42 - np.abs(cross)) + 0.4 * fault
-    relief += (230 + 170 * rugged) * (1.25 * mountains * ridge + tess * broken)
-    relief += (rift + 0.6 * groove) * (290 * fault + 190 * ridge)
+    gain = np.minimum(MAX_LOCAL_GAIN - 1, 0.22 + 1.28 * rugged + 0.50 * flow
+                      + strength * (2.78 + 1.86 * rugged))
+    residual = h - ndimage.gaussian_filter(h, 7.5)
+    relief = gain * 785 * np.tanh(residual / 785)
+    relief += tectonic_relief(folds, cross, masks, rugged, medium, broad)
     # Je souligne les bordures des fossés et des coronae en suivant leurs vrais contours.
-    for region, amplitude in ((rift, 450), (crown, 350)):
+    for region, amplitude in ((rift, 1430), (crown, 955)):
         belt = ndimage.gaussian_filter(region, 3.4)
         relief += amplitude * (4 * belt * (1 - belt) * (0.72 + 0.3 * folds) - 0.25 * belt)
-    relief += (flow + 0.55 * volcano) * (85 * np.tanh(2.8 * medium) + 60 * ridge)
-    relief += (25 + 52 * rugged) * fine + 30 * medium + 18 * broad
+    # Les coulées forment des langues à bord franc. Je donne de l'épaisseur
+    # aux nappes et j'accentue leur front sans bomber tout leur intérieur.
+    sheet = smooth((medium + 0.28 * folds + 0.24 * broad + 0.12) / 0.36)
+    front = 4 * sheet * (1 - sheet)
+    relief += np.maximum(flow, 0.72 * volcano) * (500 * sheet + 260 * front + 150 * line)
+    relief += 435 * 4 * flow * (1 - flow)
+    # À 120 km de diamètre, une maille du champ moyen mesure environ 337 m.
+    # Je prolonge les contreforts le long des accidents existants, sans poser
+    # de rangées de collines dans les plaines lisses ni de motifs par face.
+    foothills = ndimage.gaussian_filter(np.maximum(strength, masks["wrinkle"]), 3.0)
+    belt = np.maximum(foothills, 0.55 * rugged) * (1 - 0.65 * masks["plain"])
+    relief += 590 * belt * np.tanh(1.6 * medium + 0.62 * broad + 0.34 * folds)
+    # Le basalte rugueux se fracture par plaques. Les grandes plaines lisses
+    # gardent de longues étendues peu accidentées entre les rides mesurées.
+    blocks = np.tanh(5.5 * (medium + 0.36 * folds + 0.2 * broad))
+    relief += (42 + 235 * rugged + 84 * line) * blocks
+    relief += (13 + 75 * rugged) * fine
     # Je recentre les détails pour préserver les plateaux et les dépressions régionales.
-    relief -= ndimage.gaussian_filter(relief, 5.5)
+    relief -= ndimage.gaussian_filter(relief, 8.5)
+    # Une ride sur une haute plaine comme Lakshmi reste basse. Je réduis aussi
+    # l'influence des chaînes voisines à l'intérieur du plateau, sans effacer
+    # leurs contreforts ni les coulées qui le traversent.
+    plateau = masks["plain"] * smooth((h - 2100) / 1600)
+    relief *= 1 - 0.72 * plateau * (1 - np.maximum.reduce((strength, volcano, flow)))
+    # À l'approche des sommets mesurés je réduis le gain des deux versants
+    # pour préserver leur altitude sans découper de plateaux artificiels.
+    relief *= 1 - 0.65 * smooth((h - 7500) / 2600)
     return relief, line
 
 
@@ -167,17 +215,21 @@ def structure_profile(s, r):
     # La profondeur des autres impacts est une estimation morphologique.
     target = 2500 if f.name == "Cleopatra" else min(2150, 205 * math.sqrt(f.diameter_km))
     missing = max(0, target - max(0, s.existing_depth))
-    width = max(0.12, 1.65 / s.pixels)
-    rim = np.exp(-((r - 1) / width) ** 2)
-    floor = smooth((1.04 - r) / 0.43)
-    profile = missing * (0.33 * rim - 0.67 * floor)
+    width = max(0.095, 1.7 / s.pixels)
+    # La lèvre a une face interne raide et un tablier d'éjectas plus long
+    # vers l'extérieur. Les gradins disparaissent sur les petits cratères.
+    flank = np.where(r < 1, width, width * 1.9)
+    rim = np.maximum(0, 1 - np.abs(r - 1) / (1.7 * flank))
+    floor = smooth((1.0 - r) / 0.37)
+    bench = smooth((s.pixels - 12) / 10) * smooth((r - 0.66) / 0.07) * smooth((0.89 - r) / 0.10)
+    profile = missing * (0.42 * rim - 0.58 * floor + 0.14 * bench)
     # Je restitue les structures internes sans redoubler le creux mesuré.
     if "double" in f.kind or "multiring" in f.kind:
-        profile += target * 0.22 * np.exp(-((r - 0.51) / width) ** 2)
+        profile += target * 0.32 * np.exp(-((r - 0.51) / width) ** 2)
         if "multi" in f.kind:
             profile += target * 0.15 * np.exp(-((r - 0.75) / width) ** 2)
     elif "peak" in f.kind:
-        profile += target * 0.28 * np.exp(-(r / 0.24) ** 2)
+        profile += target * 0.36 * np.maximum(0, 1 - r / 0.36)
     return profile
 
 
@@ -217,9 +269,9 @@ def apply_structures(face, size, vectors, structures, relief, medium, masks):
             # Le nombre entier de lobes maintient la continuité à ±π.
             lobes = np.sin((5 + int(f.diameter_km) % 8) * azimuth + phase + 1.8 * radius)
             extent = 0.81 + 0.13 * lobes + 0.11 * np.sin(3 * azimuth + phase) + 0.09 * medium[patch]
-            cover = smooth((extent - radius) / 0.20) * smooth(radius / 0.32) * masks["volcano"][patch]
+            cover = smooth((extent - radius) / 0.14) * smooth(radius / 0.32) * masks["volcano"][patch]
             margins = 4 * cover * (1 - cover)
-            relief[patch] += (margins - 0.21 * cover) * min(170, 45 + f.diameter_km * 0.5)
+            relief[patch] += (margins - 0.21 * cover) * min(720, 165 + f.diameter_km * 2.4)
             masks["flow"][patch] = np.maximum(masks["flow"][patch], cover)
             continue
         if f == MAAT:
@@ -241,8 +293,31 @@ def apply_structures(face, size, vectors, structures, relief, medium, masks):
         if f == MAAT:
             weight = 1.0
         shape = structure_profile(s, r)
-        relief[patch] += weight * zone * (shape - 0.8 * relief[patch])
+        # Le bord reconstruit est plus marqué, sans redoubler une profondeur
+        # déjà présente dans les mesures de Magellan.
+        relief[patch] += weight * zone * (1.25 * shape - 0.8 * relief[patch])
     return caldera, ejecta
+
+
+def valley_relief(vectors, h, relief, masks, noise):
+    """Je dessine des versants de plusieurs centaines de mètres entre les reliefs résolus."""
+    broad, medium, fine = noise
+    province = spherical_noise(vectors, 19, 2093)
+    spine = spherical_noise(vectors, 94, 2101)
+    # Les plis se ramifient. Une arête étroite domine un versant plus long,
+    # les sillons à fond large laissent des passages entre les massifs.
+    fold = ndimage.gaussian_filter(spine + 0.49 * broad + 0.24 * medium, 1.15)
+    crest = np.exp(-((fold - 0.21) / np.where(fold < 0.21, 0.48, 0.29)) ** 2)
+    foot = np.tanh(1.65 * broad + 0.65 * medium)
+    profile = (crest - 0.27) * (3200 + 500 * foot) + 1080 * foot
+    profile += crest * (275 * medium + 140 * fine)
+    # Les provinces calmes, sommets mesurés et dépressions profondes gardent
+    # leur profil. Les plis s'effacent aussi dans les massifs déjà accidentés.
+    active = smooth((province + 0.02 - 0.21 * masks["plain"]) / 0.40)
+    bounds = smooth((h + 2450) / 1150) * smooth((3600 - h) / 1350)
+    detail = ndimage.gaussian_filter(np.abs(relief), 7.0)
+    available = 1 - smooth((detail - 540) / 840)
+    return profile * active * bounds * available
 
 
 def bounded_elevation(h, relief):

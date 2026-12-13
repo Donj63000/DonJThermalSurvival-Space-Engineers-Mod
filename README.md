@@ -15,7 +15,7 @@
 
 - **Surveillez votre température.** Le HUD affiche en °C l’air, la surface estimée, l’équilibre passif, la combinaison et le corps.
 - **Gérez la batterie de la combinaison.** Elle alimente le chauffage et le refroidissement. Une fois la charge épuisée, les échanges passifs continuent et la température corporelle évolue progressivement.
-- **Explorez Vénus.** Choisissez **Venus** dans le menu des planètes puis tapez `/djvenus` à proximité pour situer dix sites, des plaines de Venera aux crêtes de Maxwell Montes.
+- **Explorez Vénus.** Choisissez **Venus** dans le menu des planètes puis tapez `/djvenus` à proximité pour situer treize sites, des plaines de Venera aux crêtes de Maxwell Montes. Utilisez `/djvenus volcans` pour trouver les fumerolles proches et un grand panache.
 
 ## Installer sur une copie de monde
 
@@ -42,7 +42,7 @@ DonJ Thermal Survival est un mod indépendant pour *Space Engineers*, jeu de Kee
 
 Dans une copie de monde, créez **Venus** avec un diamètre de **120 km**. C’est la seule entrée publique du mod pour cette planète. Son identifiant interne est `DonJVenusReliefs`. Les anciens générateurs `DonJVenus` et `DonJVenusRelief` restent disponibles pour charger les sauvegardes. Le mod conserve leurs terrains et peut actualiser l’apparence de leurs matériaux partagés.
 
-Les grandes altitudes suivent les mesures de Magellan. Les crêtes de Maxwell, les failles de Devana et les plis des tesserae sont accentués localement. Les contours de Venus GIS guident les coulées, les cratères et les huit types de sol. Le rendu de jour vise un ciel jaune soufre, des ombres douces et des roches brun olive. Trois couches de nuages crème enveloppent la planète. La brume varie lentement avec la position, l’altitude et la lumière.
+Les grandes altitudes suivent les mesures de Magellan. Les crêtes de Maxwell, les failles de Devana et les plis des tesserae sont accentués localement. Les tracés de Venus GIS guident les rides de compression, les vallées, les coulées et les cratères. Au sol, des dalles de basalte fissurées et des éclats anguleux se détachent sous une lumière jaune doré. Plus dense dans les fossés, la brume révèle plusieurs lignes de crêtes avant de s’éclaircir sur les hauts plateaux.
 
 La gravité vaut **0,904 g au sol** et cesse avant **20 km d’altitude** pour une Venus de 120 km. Si votre monde contient déjà `DonJVenusReliefs`, utilisez la [copie protégée](docs/Venus.md#préparer-une-copie-protégée) pour appliquer la nouvelle gravité et préserver le terrain autour des bases et des excavations. Le remplacement direct du mod peut déplacer le sol et laisser l’ancienne gravité en mémoire dans la sauvegarde.
 
@@ -115,7 +115,7 @@ Les valeurs du tableau sont des références de jeu à l’équateur, au niveau 
 | `DonJVenusReliefs` | ≈ +466 / +466 | ≈ +466 / +466 hors évent | 2 601,3 avant atténuation |
 | Profil générique | −30 / +25 | −50 / +50 | 1 361 |
 
-**Venus** utilise par défaut le profil `DonJVenus`. L’altitude détermine la température de l’air, sa pression et sa densité. La température du terrain suit son élévation, avec une anomalie thermique locale à Maat Mons. L’assombrissement visuel de la nuit laisse ce profil inchangé.
+**Venus** utilise par défaut le profil `DonJVenus`. L’altitude détermine la température de l’air, sa pression et sa densité. La température du terrain suit son élévation, avec une anomalie thermique locale à Maat Mons. En survie, les évents actifs chauffent aussi l’air et le sol à courte distance. La ligne **Évent actif** du panneau signale l’exposition. L’assombrissement visuel de la nuit laisse ce profil inchangé.
 
 Une densité positive renvoyée par le jeu suffit à indiquer le gaz. Un identifiant de générateur inconnu utilise `GenericProfile` et affiche « Profil générique ». Le générateur Workshop observé `RSS_Europa` utilise le profil `Europa` en l’absence d’un profil défini sous son propre identifiant. Les références physiques inspirent la calibration de jeu, avec des observations de surface pour Mars, la Lune et Europa. [Mars, relevés autour de Perseverance](https://science.nasa.gov/solar-system/temperatures-across-our-solar-system/) · [Lune, températures de surface](https://science.nasa.gov/moon/facts/) · [Europa, fiche du JPL](https://www.jpl.nasa.gov/press-kits/europa-clipper/quick-facts/)
 

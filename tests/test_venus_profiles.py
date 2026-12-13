@@ -2,6 +2,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 import xml.etree.ElementTree as ET
 
 import numpy as np
@@ -59,6 +60,24 @@ class VenusProfileTests(unittest.TestCase):
             (folder / "front.png").write_bytes(b"partial")
             with self.assertRaisesRegex(ValueError, "incohérente"):
                 profiles.load_heights(folder, revised=True)
+            manifest["relief"] = {"max_local_gain": 2.5}
+            path.write_text(json.dumps(manifest), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "incohérente"):
+                profiles.load_heights(folder, revised=False)
+            manifest["relief"]["max_local_gain"] = 5.0
+            path.write_text(json.dumps(manifest), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "incohérente"):
+                profiles.load_heights(folder, revised=False)
+            manifest["relief"]["max_local_gain"] = 7.0
+            path.write_text(json.dumps(manifest), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "Édition"):
+                profiles.load_heights(folder, revised=False)
+
+    def test_equal_terrain_is_never_labelled_as_a_change(self):
+        faces = {name: np.zeros((3, 3), dtype=np.uint16) for name in profiles.base.FACE_NAMES}
+        with patch.object(profiles, "load_heights", return_value=faces):
+            with self.assertRaisesRegex(ValueError, "mêmes cartes"):
+                profiles.compare(Path("before"), Path("after"))
 
     def test_diagram_uses_common_scales_and_both_series_per_site(self):
         previous = profiles.DISTANCES * 0.01

@@ -37,9 +37,13 @@ def write_catalogue(path):
                                          "Name": "Test", "Degradatio": "f1 slightly fractured"})
     caldera = feature("Point", [-50, -38], {"Diam min w": "60", "Diam max /": "100", "Confidence": "?"})
     entries = {gis.CRATERS: crater, gis.CALDERAS: caldera}
-    for names in gis.LAYERS.values():
+    for key, names in gis.LAYERS.items():
         for name in names:
-            entries[name] = volcano if name in gis.VOLCANOES else shell
+            if key in gis.LINES:
+                # Deux notations distinctes pour le même franchissement du méridien.
+                entries[name] = feature("LineString", [[176, 12], [-176 if key == "wrinkle" else 184, 12]])
+            else:
+                entries[name] = volcano if name in gis.VOLCANOES else shell
     with ZipFile(path, "w") as archive:
         for name, item in entries.items():
             contents = json.dumps({"type": "FeatureCollection", "features": [item]})
@@ -61,11 +65,19 @@ class VenusGISTests(unittest.TestCase):
         lon = np.deg2rad([0, 166, -166, 175, -175, 180, -180, 45, 405, 0, 0])
         data = self.maps.sample(lat, lon)
         self.assertEqual(set(data), set(gis.LAYERS))
-        for key in data.keys() - {"volcano"}:
+        for key in data.keys() - {"volcano"} - gis.LINES.keys():
             self.assertEqual(data[key].dtype, np.float32)
             np.testing.assert_allclose(data[key], [0, 1, 1, 0, 0, 1, 1, 1, 1, 0, 0], atol=0.02)
         self.assertGreater(float(self.maps.sample(0, math.radians(160))["plain"]), 0)
         self.assertLess(float(self.maps.sample(0, math.radians(160))["plain"]), 1)
+
+    def test_linear_features_cross_the_dateline_without_spanning_the_world(self):
+        samples = self.maps.sample(np.deg2rad(12), np.deg2rad([0, -178, 178, 180, -180]))
+        np.testing.assert_array_equal(samples["wrinkle"], samples["valley"])
+        self.assertEqual(samples["valley"][0], 0)
+        self.assertTrue(np.all(samples["wrinkle"][1:] > 0.3))
+        with self.assertRaisesRegex(ValueError, "Tracé"):
+            gis._draw_line(None, [[12, 4], [13, 118]], 720)
 
     def test_projected_volcanoes_and_geographic_centres(self):
         weights = self.maps.sample(np.deg2rad([[30], [0]]), np.deg2rad([20, 380, 0]))["volcano"]
@@ -109,6 +121,8 @@ class VenusGISTests(unittest.TestCase):
         maps = gis.VenusGIS(SOURCE)
         self.assertEqual((len(maps.craters), len(maps.volcanoes), len(maps.calderas)), (961, 849, 97))
         self.assertEqual(sum(site.uncertain for site in maps.calderas), 14)
+        self.assertEqual(maps.metadata["layers"][gis.LINES["wrinkle"][0]], 66031)
+        self.assertEqual(sum(maps.metadata["layers"][key] for key in gis.LINES["valley"]), 332)
         cleopatra = next(site for site in maps.craters if site.name == "Cleopatra")
         self.assertEqual((cleopatra.kind, cleopatra.diameter_km), ("double-ring basin", 105))
         patera = next(site for site in maps.calderas if site.name == "Vovchok Patera")

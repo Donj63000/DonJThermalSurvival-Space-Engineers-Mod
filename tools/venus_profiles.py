@@ -37,7 +37,9 @@ SITES = (
 
 def load_heights(folder, *, revised):
     manifest = json.loads((folder / "provenance.json").read_text(encoding="utf-8"))
-    if bool(manifest.get("geology")) != revised:
+    # Je peux comparer Brume aux deux éditions précédentes, Magellan et Venera.
+    previous_magellan = manifest.get("relief", {}).get("max_local_gain") in (2.5, 5.0)
+    if (revised and not manifest.get("geology")) or (not revised and manifest.get("geology") and not previous_magellan):
         raise ValueError(f"Édition de Venus incorrecte pour {'la nouvelle' if revised else 'l’ancienne'} carte.")
     if (manifest["planet_subtype"] != FOLDER.name or manifest["heightmap_resolution"] != 2048
             or manifest["heightmap_bits"] != 16 or manifest["vertical_exaggeration"] != 1
@@ -91,6 +93,8 @@ def number(x):
 def compare(before, after):
     new = load_heights(after, revised=True)
     old = load_heights(before, revised=False)
+    if all(np.array_equal(new[face], old[face]) for face in base.FACE_NAMES):
+        raise ValueError("Les deux éditions ont les mêmes cartes de hauteur.")
     profiles = []
     for name, kind, lat, lon in SITES:
         points = transect(lat, lon)

@@ -159,47 +159,47 @@
     {
       "path": "Textures/DonJVenus/Surface/Basalt_add.dds",
       "bytes": 5592580,
-      "sha256": "af5c6fb695141082919574b0b52a137db2b6e0bcd6fbcf40b336ed74a6ca079b"
+      "sha256": "0512cdc74f142f25a15669880fe6cd29b5f2e9efd26260363f01df358acd5486"
     },
     {
       "path": "Textures/DonJVenus/Surface/Basalt_cm.dds",
       "bytes": 5592580,
-      "sha256": "788c65dfe1a423daf1df60ca091f36c4daa0c8c492f30f69ddd9f354b867111a"
+      "sha256": "0ea24746ba1561c053ac52a2c0df15b9bed503fdb085523e2c2d891d0ffaec3e"
     },
     {
       "path": "Textures/DonJVenus/Surface/Basalt_ng.dds",
       "bytes": 5592580,
-      "sha256": "14e0b96a8e7f0354db5d64866d94b0d6a5a09b997cde3a4fc49d83c42b2f5509"
+      "sha256": "b5de6ffa861d2e1c6e8398a136c61268b84c37a0102977347a012a40a7d58c50"
     },
     {
       "path": "Textures/DonJVenus/Surface/Highlands_add.dds",
       "bytes": 5592580,
-      "sha256": "785e3543d73b0a91d8f67302794e205ef1dcbbc39507ca0c81a409188c2b3310"
+      "sha256": "cd24be6e6c8ab5c28e4f7e02d78f830f12e34126da6783d3989893fd3e26cd06"
     },
     {
       "path": "Textures/DonJVenus/Surface/Highlands_cm.dds",
       "bytes": 5592580,
-      "sha256": "4f20ff592ed794c544c9698d64ffd5b5e0c1a122658d6ff81ea150e34c402c97"
+      "sha256": "ef03fc4c5d15d557f2deb252e3ae5f4b55c637f77bdfd8acf97c573d125cc524"
     },
     {
       "path": "Textures/DonJVenus/Surface/Highlands_ng.dds",
       "bytes": 5592580,
-      "sha256": "48904c103d96fed05f14fd2caf9cdd031904e8ee533df0491aa40df16bef384c"
+      "sha256": "66f8c5c9c300d4bb695c7aecb085d3eb6e3cfeb94a86cf393d4c4a5427d65959"
     },
     {
       "path": "Textures/DonJVenus/Surface/Regolith_add.dds",
       "bytes": 5592580,
-      "sha256": "3903fd33ff4941a36a02fd9222ef75204e870f50cafa8649cd76a3e9a4984957"
+      "sha256": "8deffac4dbc277c5b521e82fa1fb5a0fd39d2e94118f20a7b00f8f37221533c9"
     },
     {
       "path": "Textures/DonJVenus/Surface/Regolith_cm.dds",
       "bytes": 5592580,
-      "sha256": "bc128962f7084f4ec1f5a73df7c8f541174cf0ef709be9a87e22f48f91ce7abf"
+      "sha256": "2f9edb00158750ce4af4ca8970a88677a9336bf8918b139c95d53be9732f4b23"
     },
     {
       "path": "Textures/DonJVenus/Surface/Regolith_ng.dds",
       "bytes": 5592580,
-      "sha256": "6d180f737ddc6c31c7369a5d11dc29a570f1917ce9f0631b3ef2b84e4f8b2476"
+      "sha256": "95b6b21a4f83982b1fe65192c5f79042b987a1d09f3673e64db0c28b4ccc803b"
     }
   ]
 }

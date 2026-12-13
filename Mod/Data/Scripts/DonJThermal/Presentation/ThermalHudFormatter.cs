@@ -20,6 +20,7 @@ namespace DonJThermal.Presentation
         public bool InSun;
         public bool GenericProfile;
         public bool IsVenusAtmosphere;
+        public bool VolcanicExposure;
         public ShelterStatus Shelter;
         public ThermalRegulation Regulation;
     }
@@ -114,7 +115,9 @@ namespace DonJThermal.Presentation
             string profileNote = data.GenericProfile ? "Profil générique" : null;
             if (data.IsVenusAtmosphere)
                 profileNote = "Vénus · " + FormatPressure(data.PressurePa) + " · Non respirable";
-            string shelterNote = data.Shelter == ShelterStatus.Indeterminate ? "Abri indéterminé" : null;
+            string shelterNote = data.Shelter == ShelterStatus.Indeterminate ? "Abri indéterminé"
+                : data.VolcanicExposure && data.IsVenusAtmosphere && data.Shelter == ShelterStatus.Exterior
+                    ? "Évent actif · Chaleur intense" : null;
 
             ThermalHudSeverity severity;
             string warning = GetWarning(data.CoreK, out severity);
